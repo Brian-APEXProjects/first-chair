@@ -70,3 +70,10 @@ from . import skivermont
 for _id, _name in {"stratton-vt": "Stratton", "sugarbush-vt": "Sugarbush", "smugglers-notch-vt": "Smugglers\u2019 Notch Resort",
                    "magic-vt": "Magic Mountain", "middlebury-snowbowl-vt": "Middlebury Snowbowl", "quechee-vt": "Quechee"}.items():
     REGISTRY[_id] = (lambda name: lambda get: skivermont.parse(get, name))(_name)
+
+# New Hampshire areas with no readable report of their own (Mount Sunapee and Crotched publish an
+# empty terrain feed on their own sites): what they send Ski NH.
+from . import skinh
+for _id, _name in {"waterville-valley-nh": "Waterville Valley Resort", "whaleback-nh": "Whaleback Mountain", "dartmouth-skiway-nh": "Dartmouth Skiway",
+                   "mount-sunapee-nh": "Mount Sunapee", "crotched-nh": "Crotched Mountain"}.items():
+    REGISTRY[_id] = (lambda name: lambda get: skinh.parse(get, name))(_name)
