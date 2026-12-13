@@ -34,8 +34,14 @@ struct TrailMapView: View {
             OrientationLock.set(.allButUpsideDown)
             // Screenshot hook: -mapLandscape YES turns the map sideways, as rotating the phone would.
             if UserDefaults.standard.bool(forKey: "mapLandscape") {
-                for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-                    scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(2))      // after the map is fully on screen
+                    OrientationLock.set(.allButUpsideDown)
+                    for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                        scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight)) { error in
+                            print("mapLandscape hook: \(error.localizedDescription)")
+                        }
+                    }
                 }
             }
         }

@@ -9,7 +9,12 @@ enum OrientationLock {
     @MainActor static func set(_ new: UIInterfaceOrientationMask) {
         mask = new
         for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-            scene.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+            // Tell every screen in the stack, including the one presented on top, that the rule changed.
+            var controller = scene.keyWindow?.rootViewController
+            while let current = controller {
+                current.setNeedsUpdateOfSupportedInterfaceOrientations()
+                controller = current.presentedViewController
+            }
             // Leaving the map while sideways: turn the rest of the app upright again.
             if new == .portrait { scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) }
         }
