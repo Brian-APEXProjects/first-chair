@@ -101,6 +101,8 @@ struct Resort: Codable, Identifiable, Hashable {
     var passes: [PassLink]?
     /// 10-day outlook for the area's town. A forecast, never a report.
     var forecast: [ForecastDay]?
+    /// The map image or PDF itself, for the in-app viewer.
+    var trailMapFileURL: String?
 }
 
 struct ForecastDay: Codable, Hashable {

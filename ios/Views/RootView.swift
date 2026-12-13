@@ -5,6 +5,7 @@ struct RootView: View {
     @EnvironmentObject private var model: BoardViewModel
     @State private var tab = Tab.today
     @State private var todayPath: [String] = []
+    @State private var mapResortID: String?
 
     enum Tab: Hashable { case today, deals, favorites }
 
@@ -32,6 +33,9 @@ struct RootView: View {
             .tabItem { Label("Favorites", systemImage: "star.fill") }
             .tag(Tab.favorites)
         }
+        .fullScreenCover(item: $mapResortID) { id in
+            if let resort = model.resort(id: id), let file = resort.trailMapFile { TrailMapView(title: resort.name, file: file) }
+        }
         .onAppear {
             // Screenshot runs pass "-route resort/<id>", "-route deals" or "-route favorites" at launch.
             if let route = UserDefaults.standard.string(forKey: "route") { open(route) }
@@ -46,6 +50,10 @@ struct RootView: View {
         if route.hasPrefix("resort/") {
             tab = .today
             todayPath = [String(route.dropFirst("resort/".count))]
+        } else if route.hasPrefix("map/") {      // screenshot route: a mountain's map, opened in the viewer
+            tab = .today
+            todayPath = []
+            mapResortID = String(route.dropFirst("map/".count))
         } else if route.hasPrefix("search/") {
             tab = .today
             todayPath = []

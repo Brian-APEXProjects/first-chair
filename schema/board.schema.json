@@ -86,7 +86,8 @@
         "websiteKind",
         "trailMapURL",
         "passes",
-        "forecast"
+        "forecast",
+        "trailMapFileURL"
       ],
       "properties": {
         "id": {
@@ -270,6 +271,14 @@
             "$ref": "#/$defs/forecastDay"
           },
           "description": "Open-Meteo 10-day outlook for the area's town (not the summit, not a resort report). null when it could not be fetched today."
+        },
+        "trailMapFileURL": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "The map image or PDF itself on the resort's server, shown in the app's own viewer; null when only a page is known."
         }
       },
       "allOf": [

@@ -246,6 +246,46 @@ TRAIL_MAP = {
  "labrador-ny": "https://www.skicny.com/labrador/trail-map/",
  "titus-ny": "https://www.titusmountain.com/trail-map",
 }
+# The map file itself (image or PDF), as linked from the resort's own trail map page on 2026-12-13.
+# The app loads it from the resort's server and shows it in its own zoomable viewer; nothing is
+# copied into this repo. Areas with only an interactive map page keep TRAIL_MAP and no file.
+TRAIL_MAP_FILE = {
+ "killington-vt": "https://killington.com/client_media/files/mountain_maps/KillingtonWinterTrailMap2627.pdf",
+ "pico-vt": "https://picomountain.com/client_media/files/mountain_maps/PicoWinterTrailMap2627.pdf",
+ "stowe-vt": "https://www.stowe.com/-/aemasset/digital-experience-assets-library/regional-east-resorts/stowe/mountain-operations/winter-2026-2027/20261116_ST_WinterTrailMap-2page_001.pdf",
+ "mount-snow-vt": "https://www.mountsnow.com/-/aemasset/sitecore/mount-snow/maps/winter-2025-2026/20251103_SO_winter-trail_map_001.pdf",
+ "hunter-ny": "https://www.huntermtn.com/-/aemasset/sitecore/hunter/maps/winter-2025-2026/20251122_HU_winter-trail_map_001.pdf",
+ "smugglers-notch-vt": "https://www.smuggs.com/wp-content/uploads/2024/05/trail-map.jpg",
+ "mad-river-glen-vt": "https://www.madriverglen.com/wp-content/uploads/2025/06/2025-Mad-River-Glen-Trail-Map-2048x2038.png",
+ "bolton-valley-vt": "https://www.boltonvalley.com/wp-content/uploads/2024/12/BV-trail-map-for-web-24-25.jpg",
+ "bromley-vt": "https://admin.bromley.com/publicFiles/documents/Bromley_TrailMap_2026_WEBSITE.pdf",
+ "magic-vt": "https://www.magicmtn.com/quality_auto/Magic_Trail%20Map_2026_site.jpg",
+ "middlebury-snowbowl-vt": "https://middleburysnowbowl.com/wp-content/uploads/2025/04/SB_MAP_FINAL-6edd3b4c0594abce.pdf",
+ "saskadena-six-vt": "https://saskadenasix.com/sites/default/files/2025-11/S6%20Trail%20Map%202025-26.pdf",
+ "northeast-slopes-vt": "https://northeastslopes.org/wp-content/uploads/2018/01/Northeast-Slopes-Trail-Map.pdf",
+ "lyndon-outing-club-vt": "https://www.skilyndon.com/wp-content/uploads/2020/03/trailmap01.jpg",
+ "wachusett-ma": "https://www.wachusett.com/wp-content/uploads/2025/11/Trailmap2025_1296x1256px.jpg",
+ "berkshire-east-ma": "https://berkshireeast.com/images/2026%20updated%20map.pdf",
+ "butternut-ma": "https://skibutternut.com/uploads/images/Trails-Conditions/2025-butternut-trail-map-final-web-2.webp",
+ "bousquet-ma": "https://bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf",
+ "nashoba-valley-ma": "https://skinashoba.com/wp-content/uploads/2020/12/Nashoba-Trail-Map-2015.jpg",
+ "ski-bradford-ma": "https://skibradford.com/wp-content/uploads/2024/10/skimap.jpg",
+ "otis-ridge-ma": "https://otisridge.com/or5/wp-content/uploads/2026/10/map-web.jpg",
+ "plattekill-ny": "https://plattekill.com/wp-content/uploads/2024/11/plattekill_trailmap_2025-LARGE-1-scaled.jpg",
+ "mount-peter-ny": "https://mtpeter.com/wp-content/uploads/2026/12/mtpeter_trailmap_2027_web-scaled.jpg",
+ "thunder-ridge-ny": "https://thunderridgeski.com/wp-content/uploads/2026/11/thunder_ridge_kids_map_2027_web.jpg",
+ "titus-ny": "https://www.titusmountain.com/quality_auto/Titus%20Mountain%20Trail%20Map%20(NEW).jpg",
+ "snow-ridge-ny": "https://snowridge.com/wp/wp-content/uploads/2023/01/Trail-Map_MapOnly_101022.jpg",
+ "greek-peak-ny": "https://www.greekpeak.net/wp-content/uploads/2026/10/GPwintertrailmap26-27_full.png",
+ "song-mountain-ny": "https://www.skicny.com/wp-content/uploads/2016/11/songmtmaplg.jpg",
+ "labrador-ny": "https://www.skicny.com/wp-content/uploads/2023/06/TrailMap_Labrador_Web-2048x1571.jpg",
+ "cazenovia-ski-club-ny": "https://skicaz.com/wp-content/uploads/2025/01/scott_trail-map.png",
+ "bristol-ny": "https://www.bristolmountain.com/wp-content/uploads/2024/12/Bristol-Mountain-Trail-Map-Web-Version-24-25.jpg",
+ "swain-ny": "https://swain.com/wp-content/uploads/2025/01/Swain-Trail-Map-2019web.jpg",
+ "buffalo-ski-center-ny": "https://www.buffaloskicenter.com/wp-content/uploads/2019/11/BSC-map-111319.jpg",
+}
+assert set(TRAIL_MAP_FILE) <= set(TRAIL_MAP)
+for a in areas: a["trailMapFileURL"] = TRAIL_MAP_FILE.get(a["id"])
 assert set(TRAIL_MAP) <= {a["id"] for a in areas}
 for a in areas:
     a["trailMapURL"] = TRAIL_MAP.get(a["id"])

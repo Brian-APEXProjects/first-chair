@@ -39,7 +39,8 @@
           "websiteURL",
           "websiteKind",
           "trailMapURL",
-          "passes"
+          "passes",
+          "trailMapFileURL"
         ],
         "properties": {
           "id": {
@@ -155,6 +156,14 @@
                 }
               }
             }
+          },
+          "trailMapFileURL": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "The map image or PDF itself on the resort's server, shown in the app's own viewer; null when only a page is known."
           }
         }
       }

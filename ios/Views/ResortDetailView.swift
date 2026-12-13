@@ -5,6 +5,7 @@ struct ResortDetailView: View {
     let resortID: String
     @EnvironmentObject private var model: BoardViewModel
     @State private var trailMap: URL?
+    @State private var showMap = false
 
     var body: some View {
         if let resort = model.resort(id: resortID) {
@@ -31,18 +32,19 @@ struct ResortDetailView: View {
                     if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
                     if let note = resort.statusNote { Text(note).font(.footnote).foregroundStyle(.secondary) }
                 }
-                if let map = resort.trailMapLink {
+                if resort.trailMapFile != nil || resort.trailMapLink != nil {
                     Section {
-                        Button { trailMap = map } label: {
+                        Button {
+                            if resort.trailMapFile != nil { showMap = true } else { trailMap = resort.trailMapLink }
+                        } label: {
                             Label("Trail map", systemImage: "map.fill").font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
-                        .accessibilityHint("Opens the trail map from the \(resort.name) website")
                     } footer: {
-                        Text("Opens the full map straight from the resort's own website.")
+                        Text(resort.trailMapFile != nil ? "Opens the resort's full map here in the app. Pinch to zoom." : "This mountain only publishes an interactive map, so it opens from the resort's site.")
                     }
                 }
                 Section("Links") {
@@ -117,6 +119,9 @@ struct ResortDetailView: View {
                 }
             }
             .sheet(item: $trailMap) { SafariView(url: $0).ignoresSafeArea() }
+            .fullScreenCover(isPresented: $showMap) {
+                if let file = resort.trailMapFile { TrailMapView(title: resort.name, file: file) }
+            }
             .navigationTitle(resort.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

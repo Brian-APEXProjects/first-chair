@@ -102,6 +102,7 @@ extension Resort {
 
     /// Every area links out: its own website, else the page its data comes from.
     var websiteLink: URL? { websiteURL.flatMap(URL.init(string:)) ?? sourceLink }
+    var trailMapFile: URL? { trailMapFileURL.flatMap(URL.init(string:)) }
     var trailMapLink: URL? { trailMapURL.flatMap(URL.init(string:)) }
     var websiteIsListing: Bool { websiteKind == "listing" }
 

@@ -105,7 +105,7 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parser
         row = dict(row)
         price_outcome = add_price(row, area, board_date, price_parsers, get or polite_get)
         # Website comes from the catalog every run, including on carried-over rows.
-        row = {**row, "websiteURL": area["websiteURL"], "websiteKind": area["websiteKind"], "trailMapURL": area["trailMapURL"], "passes": area["passes"]}
+        row = {**row, "websiteURL": area["websiteURL"], "websiteKind": area["websiteKind"], "trailMapURL": area["trailMapURL"], "trailMapFileURL": area["trailMapFileURL"], "passes": area["passes"]}
         # No deal goes out without a link: its own page, else the ticket page, else the website.
         fallback = area["ticketsURL"] or area["websiteURL"]
         row["discounts"] = [{"conditions": None, "endDate": None, **d, "sourceURL": d.get("sourceURL") or fallback}
