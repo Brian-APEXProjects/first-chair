@@ -48,6 +48,7 @@ jobs:
           go 2d-detail-pass-light -route resort/sugarbush-vt -myPassesArg "Ikon Pass"
           go 2-detail-light -route resort/stowe-vt
           go 2b-map-light -route map/mad-river-glen-vt
+          go 2e-map-landscape -route map/mad-river-glen-vt -mapLandscape YES
           go 2c-forecast-light -route resort/stowe-vt -scrollTo forecast
           go 3-deals-light -route deals
           go 3b-favorites-light -route favorites

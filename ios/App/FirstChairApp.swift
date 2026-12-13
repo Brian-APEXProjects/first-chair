@@ -2,8 +2,29 @@ import SwiftUI
 import BackgroundTasks
 import WidgetKit
 
+/// The app stays upright everywhere except the trail map, which turns with the phone.
+enum OrientationLock {
+    static var mask: UIInterfaceOrientationMask = .portrait
+
+    @MainActor static func set(_ new: UIInterfaceOrientationMask) {
+        mask = new
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            scene.keyWindow?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+            // Leaving the map while sideways: turn the rest of the app upright again.
+            if new == .portrait { scene.requestGeometryUpdate(.iOS(interfaceOrientations: .portrait)) }
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        OrientationLock.mask
+    }
+}
+
 @main
 struct FirstChairApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = BoardViewModel()
     @Environment(\.scenePhase) private var scenePhase
 

@@ -30,6 +30,16 @@ struct TrailMapView: View {
             }
         }
         .task { await load() }
+        .onAppear {
+            OrientationLock.set(.allButUpsideDown)
+            // Screenshot hook: -mapLandscape YES turns the map sideways, as rotating the phone would.
+            if UserDefaults.standard.bool(forKey: "mapLandscape") {
+                for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                    scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
+                }
+            }
+        }
+        .onDisappear { OrientationLock.set(.portrait) }
     }
 
     private func load() async {
@@ -81,20 +91,23 @@ struct MapDocumentView: UIViewRepresentable {
     func updateUIView(_ view: PDFView, context: Context) {}
 }
 
-/// Starts with the whole map visible, then lets you zoom in a long way.
+/// Starts with the whole map visible, then lets you zoom in a long way. When the phone turns,
+/// the whole map is fitted to the new shape; a map the skier has zoomed into keeps its zoom.
 final class FittingPDFView: PDFView {
-    private var fitted = false
+    private var fittedSize: CGSize = .zero
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        guard !fitted, bounds.width > 0, let page = document?.page(at: 0) else { return }
+        guard bounds.size != fittedSize, bounds.width > 0, let page = document?.page(at: 0) else { return }
         let size = page.bounds(for: .mediaBox).size
         guard size.width > 0, size.height > 0 else { return }
-        let fit = min(bounds.width / size.width, (bounds.height - safeAreaInsets.top - safeAreaInsets.bottom) / size.height)
+        let wasFitted = fittedSize == .zero || scaleFactor <= minScaleFactor * 1.02
+        let fit = min((bounds.width - safeAreaInsets.left - safeAreaInsets.right) / size.width,
+                      (bounds.height - safeAreaInsets.top - safeAreaInsets.bottom) / size.height)
+        fittedSize = bounds.size
         minScaleFactor = fit
         maxScaleFactor = max(fit * 12, 4)
-        scaleFactor = fit
-        fitted = true
+        if wasFitted || scaleFactor < fit { scaleFactor = fit }
     }
 }
 
