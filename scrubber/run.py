@@ -13,6 +13,7 @@ from .parsers import REGISTRY
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NUMERIC = ["trailsOpen", "trailsTotal", "liftsOpen", "liftsTotal", "newSnow24hIn", "newSnow48hIn", "baseDepthIn", "baseDepthMaxIn"]
 HOST_DELAY_S = 2
+STALE_AFTER_REFUSAL_DAYS = 2
 
 def iso(dt): return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -40,7 +41,13 @@ def scrub_area(area, previous, now, board_date, parsers, get):
     try:
         data = parser(get)
     except fetch.Blocked as e:
-        # Source forbids or refuses automated access. Not evaded: show "not reported" and link out.
+        # Source forbids or refuses automated access. Not evaded: no retry, no other route in.
+        # If the server only turned this one request away and the last good report is recent,
+        # that report stays up with its own timestamp, flagged stale. A published rule against
+        # us, or nothing recent to show, is "not reported" with a link out.
+        if getattr(e, "refused", False) and previous and previous["status"] != "notReported" \
+                and now - datetime.fromisoformat(previous["updatedAt"].replace("Z", "+00:00")) <= timedelta(days=STALE_AFTER_REFUSAL_DAYS):
+            return {**previous, "stale": True}, f"refused this run, carried over stale: {e}"
         return blank_row(area, now, "Source does not allow automated access; check the resort's page."), f"blocked: {e}"
     except Exception as e:
         if previous:            # keep yesterday's row, untouched timestamp, flagged stale
@@ -88,7 +95,14 @@ def add_price(row, area, board_date, price_parsers, get):
     row.update(ticketPriceUSD=price, ticketPriceType=kind, ticketPriceCheckedDate=board_date.isoformat())
     return "ok"
 
-def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parsers=None):
+def reusable(previous, now, board_date, hours):
+    """A row read successfully earlier the same day, recent enough that asking the resort again
+    would be a second fetch for the same answer."""
+    if not previous or not hours or previous["stale"] or previous["status"] == "notReported": return False
+    read_at = datetime.fromisoformat(previous["updatedAt"].replace("Z", "+00:00"))
+    return now - read_at <= timedelta(hours=hours) and read_at.astimezone(ZoneInfo("America/New_York")).date() == board_date
+
+def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parsers=None, reuse_hours=0):
     price_parsers = prices.REGISTRY if price_parsers is None else price_parsers
     board_date = now.astimezone(ZoneInfo("America/New_York")).date()
     prev = {r["id"]: r for r in (previous_board or {}).get("resorts", [])}
@@ -107,9 +121,13 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parser
     rows, report = [], []
     for area in catalog["areas"]:
         if area["proposed"] != "track": continue
-        row, outcome = scrub_area(area, prev.get(area["id"]), now, board_date, parsers, get or polite_get)
-        row = dict(row)
-        price_outcome = add_price(row, area, board_date, price_parsers, get or polite_get)
+        if reusable(prev.get(area["id"]), now, board_date, reuse_hours):
+            # Already read today (this run was started by a code change, not the daily schedule).
+            row, outcome, price_outcome = dict(prev[area["id"]]), "ok, read earlier today", "kept from earlier today"
+        else:
+            row, outcome = scrub_area(area, prev.get(area["id"]), now, board_date, parsers, get or polite_get)
+            row = dict(row)
+            price_outcome = add_price(row, area, board_date, price_parsers, get or polite_get)
         # Website comes from the catalog every run, including on carried-over rows.
         row = {**row, "websiteURL": area["websiteURL"], "websiteKind": area["websiteKind"], "trailMapURL": area["trailMapURL"], "trailMapFileURL": area["trailMapFileURL"], "passes": area["passes"]}
         # No deal goes out without a link: its own page, else the ticket page, else the website.
@@ -150,9 +168,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--previous", default=str(ROOT / "public" / "board.json"))
     ap.add_argument("--out", default=str(ROOT / "public"))
+    ap.add_argument("--reuse-hours", type=float, default=0, help="keep rows read successfully within this many hours instead of fetching again")
     a = ap.parse_args()
     catalog = json.loads((ROOT / "catalog" / "catalog.json").read_text())
-    board, report = build(catalog, load_previous(a.previous), datetime.now(timezone.utc))
+    board, report = build(catalog, load_previous(a.previous), datetime.now(timezone.utc), reuse_hours=a.reuse_hours)
     try:
         import jsonschema
         jsonschema.validate(board, json.loads((ROOT / "schema" / "board.schema.json").read_text()))

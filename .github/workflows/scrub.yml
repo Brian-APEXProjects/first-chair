@@ -22,7 +22,9 @@ jobs:
       - run: pip install jsonschema
       - run: python tests/test_stale.py
       # Yesterday's published board feeds the stale carry-over.
-      - run: rm -f public/*.json && python -m scrubber.run --previous "$BOARD_URL"
+      # The daily run reads every source once. A run started by a code change keeps what was
+      # already read in the last 12 hours, so a resort is not asked twice for the same report.
+      - run: rm -f public/*.json && python -m scrubber.run --previous "$BOARD_URL" --reuse-hours "${{ github.event_name == 'push' && '12' || '0' }}"
       - name: Publish board to the "board" branch
         run: |
           cd public

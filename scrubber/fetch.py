@@ -9,7 +9,14 @@ TIMEOUT = 25
 _robots = {}
 
 class Blocked(Exception):
-    """Source forbids or refuses automated access. Never worked around."""
+    """Source forbids or refuses automated access. Never worked around.
+
+    refused=True means the server turned this one request away (HTTP 401/403/429) rather than
+    publishing a rule against it. The run still stops there; it only changes what the board shows.
+    """
+    def __init__(self, message, refused=False):
+        super().__init__(message)
+        self.refused = refused
 
 def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/json;q=0.9,*/*;q=0.5"})
@@ -25,8 +32,9 @@ def allowed(url):
             _, body = _get(root + "/robots.txt")
             rp.parse(body.splitlines())
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
-                rp.disallow_all = True      # robots.txt itself refused: treat as "no"
+            if e.code in (401, 403, 429):
+                # robots.txt itself refused: that is a "no" for this run. Not remembered as a rule.
+                raise Blocked(f"robots.txt request refused (HTTP {e.code}) at {root}", refused=True)
             else:
                 rp.allow_all = True         # 404 etc: no robots file, nothing forbidden
         _robots[root] = rp
@@ -46,6 +54,6 @@ def fetch(url):
         status, body = _get(url)
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429, 451):
-            raise Blocked(f"HTTP {e.code} from {url}")
+            raise Blocked(f"HTTP {e.code} from {url}", refused=e.code != 451)
         raise
     return body
