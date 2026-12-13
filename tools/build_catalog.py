@@ -258,6 +258,8 @@ for a in areas:
 # The resort's own trail map page or file, taken from links on its own site (2026-12-13).
 # The app opens this page; it never copies the map. None = no map link found on the site yet.
 TRAIL_MAP = {
+ "dartmouth-skiway-nh": "https://dartmouthskiway.com/mountain-2/",
+ "black-mountain-me": "https://skiblackmountain.org/mountain-report",
  "waterville-valley-nh": "https://www.waterville.com/snow-report-maps",
  "ragged-nh": "https://www.raggedmountainresort.com/mountain-report-cams/#trails",
  "big-moose-me": "https://skibigmoose.com/trail-map",
@@ -325,6 +327,12 @@ TRAIL_MAP = {
 # The app loads it from the resort's server and shows it in its own zoomable viewer; nothing is
 # copied into this repo. Areas with only an interactive map page keep TRAIL_MAP and no file.
 TRAIL_MAP_FILE = {
+ "dartmouth-skiway-nh": "https://dartmouthskiway.com/files/2022/12/DSW_22-23-Final-Map.png",
+ "black-mountain-me": "https://images.squarespace-cdn.com/content/v1/6239f187acd93328188c9223/f763df67-6493-4ae6-939c-17106f1bc7c9/AlpineMapNew.png?format=1500w",
+ "waterville-valley-nh": "https://www.waterville.com/s/Alpine-Trail-Map-With-Night-Ski_Brochure-Front_2526-sgba.jpg",
+ "ragged-nh": "https://www.raggedmountainresort.com/wp-content/uploads/2023/07/20-21-Ragged-Mtn-Trail-Map.jpg",
+ "gunstock-nh": "https://www.gunstock.com/upload/photos/alpine_map-blank-2027.jpg",
+ "tenney-nh": "https://skitenney.com/wp-content/uploads/2024/12/Screenshot-2024-12-16-at-9.51.19%20AM.png",
  "attitash-nh": "https://www.attitash.com/-/aemasset/sitecore/attitash/maps/winter-2025-2026/20251226_AT_winter-trail_map_001.pdf",
  "black-mountain-nh": "https://static.wixstatic.com/media/ff21a4_e8bb95ca1f6d4fb0964a440c96819a38~mv2.jpg",
  "bretton-woods-nh": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",

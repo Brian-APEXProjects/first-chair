@@ -2714,8 +2714,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://dartmouthskiway.com/files/2022/12/DSW_22-23-Final-Map.png",
+      "trailMapURL": "https://dartmouthskiway.com/mountain-2/",
       "websiteURL": "https://dartmouthskiway.com/",
       "websiteKind": "official"
     },
@@ -2736,7 +2736,7 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
+      "trailMapFileURL": "https://www.gunstock.com/upload/photos/alpine_map-blank-2027.jpg",
       "trailMapURL": "https://www.gunstock.com/discover/resort-maps/",
       "websiteURL": "https://www.gunstock.com/",
       "websiteKind": "official"
@@ -2829,7 +2829,7 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
+      "trailMapFileURL": "https://www.raggedmountainresort.com/wp-content/uploads/2023/07/20-21-Ragged-Mtn-Trail-Map.jpg",
       "trailMapURL": "https://www.raggedmountainresort.com/mountain-report-cams/#trails",
       "websiteURL": "https://www.raggedmountainresort.com/",
       "websiteKind": "official"
@@ -2851,7 +2851,7 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
+      "trailMapFileURL": "https://skitenney.com/wp-content/uploads/2024/12/Screenshot-2024-12-16-at-9.51.19%20AM.png",
       "trailMapURL": "https://skitenney.com/trail-map/",
       "websiteURL": "https://skitenney.com/",
       "websiteKind": "official"
@@ -2873,7 +2873,7 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
+      "trailMapFileURL": "https://www.waterville.com/s/Alpine-Trail-Map-With-Night-Ski_Brochure-Front_2526-sgba.jpg",
       "trailMapURL": "https://www.waterville.com/snow-report-maps",
       "websiteURL": "https://www.waterville.com/",
       "websiteKind": "official"
@@ -3147,8 +3147,8 @@
       "proposed": "track",
       "state": "ME",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://images.squarespace-cdn.com/content/v1/6239f187acd93328188c9223/f763df67-6493-4ae6-939c-17106f1bc7c9/AlpineMapNew.png?format=1500w",
+      "trailMapURL": "https://skiblackmountain.org/mountain-report",
       "websiteURL": "https://skiblackmountain.org/",
       "websiteKind": "official"
     },
