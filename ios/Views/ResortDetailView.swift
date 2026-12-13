@@ -70,6 +70,19 @@ struct ResortDetailView: View {
                     row("Price", resort.priceText)
                     row("Pass", resort.passAffiliation ?? "none")
                 }
+                if let passes = resort.passes, !passes.isEmpty {
+                    Section {
+                        ForEach(passes, id: \.self) { pass in
+                            if let link = pass.link {
+                                Link(destination: link) { Label(pass.name, systemImage: "person.text.rectangle") }
+                            }
+                        }
+                    } header: {
+                        Text("Passes and memberships")
+                    } footer: {
+                        Text("Links go to the resort's or the pass's own page. Prices and terms are theirs.")
+                    }
+                }
                 Section("Deals") {
                     let deals = resort.activeDiscounts(on: model.today)
                     if deals.isEmpty { Text("none found").foregroundStyle(.secondary) }
@@ -154,11 +167,14 @@ struct DealsView: View {
                                     Text("\(resort.town), \(resort.state)").font(.subheadline).foregroundStyle(.secondary)
                                 }
                             }
-                            if let link = resort.buyTicketsLink ?? resort.websiteLink {
-                                Link(destination: link) {
-                                    Label(resort.buyTicketsLink == nil ? resort.websiteLabel : "Tickets and pass details", systemImage: "arrow.up.right.square")
-                                }
-                                .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                            let passes = (resort.passes ?? []).filter { $0.link != nil }
+                            ForEach(passes, id: \.self) { pass in
+                                Link(destination: pass.link!) { Label(pass.name, systemImage: "arrow.up.right.square") }
+                                    .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                            }
+                            if passes.isEmpty, let link = resort.buyTicketsLink ?? resort.websiteLink {
+                                Link(destination: link) { Label(resort.websiteLabel, systemImage: "arrow.up.right.square") }
+                                    .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
                             }
                         }
                         .padding(.vertical, 2)

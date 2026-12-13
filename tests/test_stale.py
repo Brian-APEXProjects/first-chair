@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from scrubber import run, fetch
 
 AREA = lambda i, s="VT": {"id": i, "name": i, "town": "T", "state": s, "passAffiliation": None, "conditionsURL": "https://example.com/" + i,
-                          "ticketsURL": None, "websiteURL": "https://example.com/", "websiteKind": "official", "trailMapURL": None, "evidence": ["https://example.com"], "proposed": "track"}
+                          "ticketsURL": None, "websiteURL": "https://example.com/", "websiteKind": "official", "trailMapURL": None, "passes": [], "evidence": ["https://example.com"], "proposed": "track"}
 CAT = {"coverageNote": "test", "areas": [AREA("a-vt"), AREA("b-vt"), AREA("c-ny", "NY"), AREA("d-ma", "MA")]}
 def boom(get): raise ValueError("site redesigned")
 def blocked(get): raise fetch.Blocked("robots")

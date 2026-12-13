@@ -84,7 +84,8 @@
         "statusNote",
         "websiteURL",
         "websiteKind",
-        "trailMapURL"
+        "trailMapURL",
+        "passes"
       ],
       "properties": {
         "id": {
@@ -237,6 +238,27 @@
           ],
           "format": "uri",
           "description": "The resort's own trail map page or file. The app opens it; it is never copied."
+        },
+        "passes": {
+          "type": "array",
+          "description": "Season passes, memberships and multi-resort passes for this area, each with its link.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
         }
       },
       "allOf": [

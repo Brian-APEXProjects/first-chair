@@ -97,4 +97,12 @@ struct Resort: Codable, Identifiable, Hashable {
     var websiteKind: String?
     /// The resort's own trail map page or file, when its site has one.
     var trailMapURL: String?
+    /// Season passes, memberships and multi-resort passes, each with its link.
+    var passes: [PassLink]?
+}
+
+struct PassLink: Codable, Hashable {
+    var name: String
+    var url: String
+    var link: URL? { URL(string: url) }
 }

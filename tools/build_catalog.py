@@ -154,6 +154,58 @@ WEBSITE = {
  "camillus-ny": ("https://www.iskiny.com/mountains/camillus-ski-association/", "listing"),
  "indian-lake-ny": ("https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/", "listing"),
 }
+# Passes and memberships. Each link was found on the resort's own site (2026-12-13), except the
+# multi-resort pass home pages. (name, url) pairs; an area with nothing found gets an empty list.
+SEASON_PASS = {
+ "berkshire-east-ma": "https://berkshireeast.com/winter/season-passes", "blue-hills-ma": "https://bluehillsboston.com/season-passes/",
+ "bolton-valley-vt": "https://www.boltonvalley.com/winter/tickets-passes/season-passes/", "bousquet-ma": "https://bousquetmountain.com/season-passes/",
+ "bromley-vt": "https://bromley.com/season-passes", "burke-vt": "https://skiburke.com/tickets-passes/winter-season-pass",
+ "butternut-ma": "https://skibutternut.com/tickets-passes/season-passes", "cochrans-vt": "https://cochranskiarea.com/fsp/",
+ "dry-hill-ny": "https://www.skidryhill.com/winter/season-passes", "greek-peak-ny": "https://www.greekpeak.net/ski-ride/season-pass-details-perks/",
+ "holiday-mountain-ny": "https://skiholidaymtn.com/season-passes/", "holiday-valley-ny": "https://holidayvalley.com/season-passes/",
+ "jiminy-peak-ma": "https://www.jiminypeak.com/skiing-riding/tickets-passes/season-passes/", "killington-vt": "https://killington.com/winter-passes",
+ "mad-river-glen-vt": "https://www.madriverglen.com/season_passes/", "magic-vt": "https://www.magicmtn.com/season-pass-info",
+ "middlebury-snowbowl-vt": "https://middleburysnowbowl.com/season-passes/", "mount-peter-ny": "https://mtpeter.com/season-pass/",
+ "nashoba-valley-ma": "https://skinashoba.com/season-passes/", "otis-ridge-ma": "https://otisridge.com/season-passes/",
+ "peek-n-peak-ny": "https://www.pknpk.com/season-passes/", "pico-vt": "https://picomountain.com/winter-passes",
+ "plattekill-ny": "https://plattekill.com/passes/", "quechee-vt": "https://quecheeclub.com/season-passes-and-daily-rates",
+ "saskadena-six-vt": "https://shop.saskadenasix.com/en/catalogue/category/1000-season-passes_2/", "ski-ward-ma": "https://skiward.com/tickets-rentals/season-passes/",
+ "smugglers-notch-vt": "https://www.smuggs.com/tickets-passes/season-passes/", "snow-ridge-ny": "https://snowridge.com/season-passes/",
+ "sugarbush-vt": "https://www.sugarbush.com/plan-your-trip/season-passes", "swain-ny": "https://swain.com/season-passes/",
+ "thunder-ridge-ny": "https://thunderridgeski.com/plan-your-trip/season-passes/", "wachusett-ma": "https://www.wachusett.com/tickets-passes/season-passes/season-passes/",
+ "willard-ny": "https://www.willardmountain.com/season-special-passes", "woods-valley-ny": "https://woodsvalleyskiarea.com/season-pass/",
+ "song-mountain-ny": "https://www.skicny.com/season-passes-winter/", "labrador-ny": "https://www.skicny.com/season-passes-winter/",
+ "titus-ny": "https://www.titusmountain.com/seasonpasses", "maple-ski-ridge-ny": "https://www.mapleskiridge.com/tickets-passes",
+ "lyndon-outing-club-vt": "https://www.skilyndon.com/skiing-and-riding/tickets-and-passes/",
+}
+MEMBERSHIP = {
+ "buffalo-ski-center-ny": "https://www.buffaloskicenter.com/bsc-membership/", "cazenovia-ski-club-ny": "https://skicaz.com/membership/",
+ "hermitage-club-vt": "https://www.hermitageclub.com/membership", "windham-ny": "https://www.windhammountainclub.com/membership/",
+ "pico-vt": "https://picomountain.com/membership-and-daily-rates",
+}
+EPIC = ("stowe-vt", "okemo-vt", "mount-snow-vt", "hunter-ny")   # the resort's own Epic pass pages
+EPIC_SITE = {"stowe-vt": "https://www.stowe.com", "okemo-vt": "https://www.okemo.com", "mount-snow-vt": "https://www.mountsnow.com", "hunter-ny": "https://www.huntermtn.com"}
+INDY_PAGE = {  # the resort's own "how Indy works here" page, where it has one
+ "berkshire-east-ma": "https://berkshireeast.com/winter/indy-pass", "bolton-valley-vt": "https://www.boltonvalley.com/winter/tickets-passes/indy-pass/",
+ "bousquet-ma": "https://bousquetmountain.com/indy-pass/", "burke-vt": "https://skiburke.com/the-mountain/indy-pass",
+ "cazenovia-ski-club-ny": "https://skicaz.com/indy-pass/", "greek-peak-ny": "https://www.greekpeak.net/ski-ride/indy-pass/",
+ "saskadena-six-vt": "https://saskadenasix.com/indy-pass", "smugglers-notch-vt": "https://www.smuggs.com/tickets-passes/indy-pass/",
+ "snow-ridge-ny": "https://snowridge.com/indy-pass/", "swain-ny": "https://swain.com/indy-pass/", "maple-ski-ridge-ny": "https://www.mapleskiridge.com/indy",
+ "titus-ny": "https://www.titusmountain.com/general-6",
+}
+MULTI_HOME = {"Epic": "https://www.epicpass.com/", "Ikon": "https://www.ikonpass.com/", "Indy": "https://www.indyskipass.com/"}
+for a in areas:
+    i, out = a["id"], []
+    if i in SEASON_PASS: out.append(("Season pass", SEASON_PASS[i]))
+    if i in MEMBERSHIP: out.append(("Membership", MEMBERSHIP[i]))
+    if i in EPIC:
+        for label, page in (("Epic Pass", "epic-pass"), ("Epic Local Pass", "epic-local-pass"), ("Northeast Value Pass", "northeast-value-pass"), ("Northeast Midweek Pass", "northeast-midweek-pass")):
+            out.append((label, f"{EPIC_SITE[i]}/plan-your-trip/lift-access/passes/{page}.aspx"))
+    brand = (a["passAffiliation"] or "").split(" ")[0]
+    if brand == "Indy" and i in INDY_PAGE: out.append(("Indy Pass at this mountain", INDY_PAGE[i]))
+    if brand in MULTI_HOME and i not in EPIC: out.append((f"{brand} Pass", MULTI_HOME[brand]))
+    a["passes"] = [{"name": n, "url": u} for n, u in out]
+
 # The resort's own trail map page or file, taken from links on its own site (2026-12-13).
 # The app opens this page; it never copies the map. None = no map link found on the site yet.
 TRAIL_MAP = {
