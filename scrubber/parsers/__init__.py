@@ -77,3 +77,24 @@ from . import skinh
 for _id, _name in {"waterville-valley-nh": "Waterville Valley Resort", "whaleback-nh": "Whaleback Mountain", "dartmouth-skiway-nh": "Dartmouth Skiway",
                    "mount-sunapee-nh": "Mount Sunapee", "crotched-nh": "Crotched Mountain"}.items():
     REGISTRY[_id] = (lambda name: lambda get: skinh.parse(get, name))(_name)
+
+# Areas whose own page has nothing current to read right now (not open yet, or last season's
+# report still up): fall back to what they sent their state association.
+def _or_association(own, association):
+    from datetime import date, timedelta
+    def read(get):
+        try: data = own(get)
+        except Exception: data = {}
+        dated = data.get("reportedOn")
+        current = not dated or dated >= date.today() - timedelta(days=1)
+        useful = data.get("declaredStatus") or any(data.get(k) is not None for k in ("trailsOpen", "liftsOpen"))
+        return data if (useful and current) else (association(get) or data)
+    return read
+
+for _id, _name in {"bromley-vt": "Bromley Mountain Resort"}.items():
+    REGISTRY[_id] = _or_association(REGISTRY[_id], (lambda name: lambda get: skivermont.parse(get, name))(_name))
+for _id, (_region, _name) in {"plattekill-ny": ("catskills-region", "Plattekill Mountain"), "greek-peak-ny": ("central-ny-region", "Greek Peak Mountain Resort"),
+                              "song-mountain-ny": ("central-ny-region", "Song Mountain"), "labrador-ny": ("central-ny-region", "Labrador Mountain"),
+                              "bristol-ny": ("western-ny-region", "Bristol Mountain"), "holimont-ny": ("western-ny-region", "Holimont"),
+                              "buffalo-ski-center-ny": ("western-ny-region", "Buffalo Ski Center")}.items():
+    REGISTRY[_id] = _or_association(REGISTRY[_id], (lambda region, name: lambda get: iskiny.parse(get, region, name))(_region, _name))
