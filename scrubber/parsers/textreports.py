@@ -225,3 +225,37 @@ def mount_peter(get):
         rows = re.findall(r"\b(Open|Closed) (?:Easiest|More difficult|Most difficult)", m.group(1))
         if rows: out.update(trailsOpen=rows.count("Open"), trailsTotal=len(rows))
     return out
+
+def kissing_bridge(get):
+    t = text(get("https://kbski.com/on-the-slopes/slope-conditions")); out = {}
+    out["liftsOpen"], out["liftsTotal"] = grab(r"Open Lifts (\d+) ?/ ?(\d+)", t, 1, 2)
+    out["trailsOpen"], out["trailsTotal"] = grab(r"Open Trails (\d+) ?/ ?(\d+)", t, 1, 2)
+    if out["liftsOpen"]:        # the off-season page prints a placeholder 0; only trust snowfall while operating
+        (out["newSnow24hIn"],) = grab(r'Snowfall Last 24 Hours ([\d.]+) "', t, 1)
+    _range(r'Base Depth ([\d.]+) ?"(?: ?- ?([\d.]+) ?")?', t, out)
+    return out
+
+def catamount(get):
+    return _stated(text(get("https://catamountski.com/winter/the-mountain/mountain-conditions")),
+                   r"Watch for announcements about our opening day for the 2026/27 winter season", "Resort says: opening day not announced.")
+
+def mt_pisgah(get):
+    return _stated(text(get("https://saranaclakeny.gov/mt-pisgah/")),
+                   r"exact opening day for Pisgah is yet to be announced", "Village says: opening day not announced.")
+
+def erie_park(park):
+    """Erie County's winter status table: one row per park, a Downhill column, and an Updated stamp."""
+    def parse(get):
+        page = get("https://www3.erie.gov/parks/winter-sports-activities"); out = {}
+        cells = lambda row: [text(c).strip() for c in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
+        rows = [cells(r) for r in re.findall(r"<tr\b[^>]*>(.*?)</tr>", page, re.S | re.I)]
+        head = next((r for r in rows if "Downhill Skiing/Snowboarding" in r), None)
+        row = next((r for r in rows if r and r[0] == park), None)
+        if not head or not row or len(row) != len(head): return out
+        status, stamp = row[head.index("Downhill Skiing/Snowboarding")], row[head.index("Updated")]
+        m = re.match(r"(\d{2}/\d{2}/\d{4}) - ([\d:]+ [ap]m)", stamp)
+        if status not in ("Open", "Closed") or not m: return out
+        out["reportedOn"] = datetime.strptime(m.group(1), "%m/%d/%Y").date(); out["sourceReportedAt"] = stamp
+        out["declaredStatus"] = status.lower(); out["statusNote"] = f"Erie County Parks says downhill skiing is {status.lower()}."
+        return out
+    return parse

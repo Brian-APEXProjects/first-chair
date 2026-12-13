@@ -1313,7 +1313,7 @@
       "town": "Hillsdale",
       "access": "public",
       "operating": "yes",
-      "conditionsURL": "https://catamountski.com/winter/mountain-conditions",
+      "conditionsURL": "https://catamountski.com/winter/the-mountain/mountain-conditions",
       "ticketsURL": "https://catamountski.com/winter/lift-tickets",
       "passAffiliation": "Indy",
       "verified": true,
@@ -2357,12 +2357,12 @@
       "town": "Glenwood",
       "access": "public",
       "operating": "yes",
-      "conditionsURL": "https://kbski.com/snow-report",
+      "conditionsURL": "https://kbski.com/on-the-slopes/slope-conditions",
       "ticketsURL": null,
       "passAffiliation": null,
       "verified": true,
       "evidence": [
-        "https://kbski.com/snow-report"
+        "https://kbski.com/on-the-slopes/slope-conditions"
       ],
       "notes": "New ownership. Ticket URL not confirmed.",
       "proposed": "track",

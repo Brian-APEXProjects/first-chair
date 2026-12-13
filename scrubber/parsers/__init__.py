@@ -40,4 +40,6 @@ REGISTRY = {
     "northeast-slopes-vt": tr.northeast_slopes, "holimont-ny": tr.holimont,
     "greek-peak-ny": tr.greek_peak, "bristol-ny": tr.bristol,
     "mount-peter-ny": tr.mount_peter,
+    "kissing-bridge-ny": tr.kissing_bridge, "catamount-ny": tr.catamount, "mt-pisgah-ny": tr.mt_pisgah,
+    "emery-park-ny": tr.erie_park("Emery Park"), "chestnut-ridge-ny": tr.erie_park("Chestnut Ridge"),
 }
