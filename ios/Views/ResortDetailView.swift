@@ -9,6 +9,7 @@ struct ResortDetailView: View {
 
     var body: some View {
         if let resort = model.resort(id: resortID) {
+            ScrollViewReader { proxy in
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
@@ -43,7 +44,7 @@ struct ResortDetailView: View {
                 let outlook = resort.upcomingForecast(from: model.today)
                 if !outlook.isEmpty {
                     Section {
-                        ForecastStrip(days: outlook)
+                        ForecastStrip(days: outlook).id("forecast")
                             .listRowInsets(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
                     } header: {
                         Text("\(outlook.count)-day outlook")
@@ -117,6 +118,14 @@ struct ResortDetailView: View {
                     if let reported = resort.sourceReportedAt { row("Resort's report", reported) }
                     row("Checked", Fmt.dateTime(resort.updatedAt))
                 }
+            }
+            .task {
+                // Screenshot runs pass "-scrollTo forecast" to bring that section into view.
+                if UserDefaults.standard.string(forKey: "scrollTo") == "forecast" {
+                    try? await Task.sleep(for: .seconds(1))
+                    proxy.scrollTo("forecast", anchor: .center)
+                }
+            }
             }
             .sheet(item: $trailMap) { SafariView(url: $0).ignoresSafeArea() }
             .fullScreenCover(isPresented: $showMap) {

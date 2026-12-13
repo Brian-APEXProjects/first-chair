@@ -81,7 +81,7 @@ struct TopPick: Identifiable {
             TopPick(id: "snow", title: "Most new snow (24h)", symbol: "snowflake", resort: snow,
                     detail: snow.map { "\(Fmt.inches($0.newSnow24hIn)) in 24h" } ?? "No new snow reported in the last 24 hours"),
             TopPick(id: "price", title: "Cheapest ticket found", symbol: "ticket.fill", resort: cheapest,
-                    detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label + ($0.status == .open ? "" : ", status not reported") } ?? "No verified ticket prices today"),
+                    detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label } ?? "No verified ticket prices today"),
         ]
     }
 }

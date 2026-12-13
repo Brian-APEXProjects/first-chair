@@ -43,7 +43,7 @@ jobs:
           go 1b-rows-light -route search/k
           go 2-detail-light -route resort/stowe-vt
           go 2b-map-light -route map/mad-river-glen-vt
-          go 2c-forecast-light -route resort/bromley-vt
+          go 2c-forecast-light -route resort/stowe-vt -scrollTo forecast
           go 3-deals-light -route deals
           go 3b-favorites-light -route favorites
           xcrun simctl ui "$DEST" appearance dark
