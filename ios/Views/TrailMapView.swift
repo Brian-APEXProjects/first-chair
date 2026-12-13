@@ -71,16 +71,31 @@ struct MapDocumentView: UIViewRepresentable {
     static func canShow(_ data: Data) -> Bool { document(data) != nil }
 
     func makeUIView(context: Context) -> PDFView {
-        let view = PDFView()
-        view.autoScales = true
+        let view = FittingPDFView()
         view.displayMode = .singlePageContinuous
         view.backgroundColor = .systemBackground
         view.document = Self.document(data)
-        view.maxScaleFactor = 8
         return view
     }
 
     func updateUIView(_ view: PDFView, context: Context) {}
+}
+
+/// Starts with the whole map visible, then lets you zoom in a long way.
+final class FittingPDFView: PDFView {
+    private var fitted = false
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard !fitted, bounds.width > 0, let page = document?.page(at: 0) else { return }
+        let size = page.bounds(for: .mediaBox).size
+        guard size.width > 0, size.height > 0 else { return }
+        let fit = min(bounds.width / size.width, (bounds.height - safeAreaInsets.top - safeAreaInsets.bottom) / size.height)
+        minScaleFactor = fit
+        maxScaleFactor = max(fit * 12, 4)
+        scaleFactor = fit
+        fitted = true
+    }
 }
 
 extension String: @retroactive Identifiable { public var id: String { self } }

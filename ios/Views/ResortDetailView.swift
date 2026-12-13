@@ -32,34 +32,6 @@ struct ResortDetailView: View {
                     if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
                     if let note = resort.statusNote { Text(note).font(.footnote).foregroundStyle(.secondary) }
                 }
-                if resort.trailMapFile != nil || resort.trailMapLink != nil {
-                    Section {
-                        Button {
-                            if resort.trailMapFile != nil { showMap = true } else { trailMap = resort.trailMapLink }
-                        } label: {
-                            Label("Trail map", systemImage: "map.fill").font(.headline)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                    } footer: {
-                        Text(resort.trailMapFile != nil ? "Opens the resort's full map here in the app. Pinch to zoom." : "This mountain only publishes an interactive map, so it opens from the resort's site.")
-                    }
-                }
-                Section("Links") {
-                    if let link = resort.websiteLink {
-                        Link(destination: link) {
-                            Label(resort.websiteIsListing ? "Listing page: \(resort.websiteLabel)" : "Visit \(resort.websiteLabel)", systemImage: "globe")
-                        }
-                    }
-                    if let link = resort.sourceLink, link != resort.websiteLink {
-                        Link(destination: link) { Label("Today's conditions page", systemImage: "snowflake") }
-                    }
-                    if let link = resort.buyTicketsLink {
-                        Link(destination: link) { Label("Lift tickets", systemImage: "ticket") }
-                    }
-                }
                 Section("Today") {
                     row("Trails open", resort.trailsText)
                     row("Lifts open", resort.liftsText)
@@ -77,6 +49,21 @@ struct ResortDetailView: View {
                         Text("\(outlook.count)-day outlook")
                     } footer: {
                         Text("Forecast for \(resort.town), not the summit, from Open-Meteo. It is a forecast, not the resort's report.")
+                    }
+                }
+                if resort.trailMapFile != nil || resort.trailMapLink != nil {
+                    Section {
+                        Button {
+                            if resort.trailMapFile != nil { showMap = true } else { trailMap = resort.trailMapLink }
+                        } label: {
+                            Label("Trail map", systemImage: "map.fill").font(.headline)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                    } footer: {
+                        Text(resort.trailMapFile != nil ? "Opens the resort's full map here in the app. Pinch to zoom." : "This mountain only publishes an interactive map, so it opens from the resort's site.")
                     }
                 }
                 Section("Adult lift ticket") {
@@ -108,6 +95,19 @@ struct ResortDetailView: View {
                                     .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
                             }
                         }
+                    }
+                }
+                Section("Links") {
+                    if let link = resort.websiteLink {
+                        Link(destination: link) {
+                            Label(resort.websiteIsListing ? "Listing page: \(resort.websiteLabel)" : "Visit \(resort.websiteLabel)", systemImage: "globe")
+                        }
+                    }
+                    if let link = resort.sourceLink, link != resort.websiteLink {
+                        Link(destination: link) { Label("Today's conditions page", systemImage: "snowflake") }
+                    }
+                    if let link = resort.buyTicketsLink {
+                        Link(destination: link) { Label("Lift tickets", systemImage: "ticket") }
                     }
                 }
                 Section("Source") {

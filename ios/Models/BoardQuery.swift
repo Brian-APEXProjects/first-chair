@@ -71,7 +71,8 @@ struct TopPick: Identifiable {
         let trails = open.filter { ($0.trailsOpen ?? 0) > 0 }.max { ($0.trailsOpen ?? 0) < ($1.trailsOpen ?? 0) }
         let terrain = open.filter { ($0.terrainShare ?? 0) > 0 }.max { ($0.terrainShare ?? 0) < ($1.terrainShare ?? 0) }
         let snow = open.filter { ($0.newSnow24hIn ?? 0) > 0 }.max { ($0.newSnow24hIn ?? 0) < ($1.newSnow24hIn ?? 0) }
-        let cheapest = open.filter { $0.verifiedPrice != nil }.min { ($0.verifiedPrice ?? 0) < ($1.verifiedPrice ?? 0) }
+        // A price is worth showing unless the mountain is known to be closed.
+        let cheapest = resorts.filter { $0.status != .closed && !$0.stale && $0.verifiedPrice != nil }.min { ($0.verifiedPrice ?? 0) < ($1.verifiedPrice ?? 0) }
         return [
             TopPick(id: "trails", title: "Most trails open", symbol: "figure.skiing.downhill", resort: trails,
                     detail: trails.map { "\($0.trailsText.replacingOccurrences(of: " / ", with: " of ")) trails" } ?? "No open resort is reporting trails today"),
@@ -80,7 +81,7 @@ struct TopPick: Identifiable {
             TopPick(id: "snow", title: "Most new snow (24h)", symbol: "snowflake", resort: snow,
                     detail: snow.map { "\(Fmt.inches($0.newSnow24hIn)) in 24h" } ?? "No new snow reported in the last 24 hours"),
             TopPick(id: "price", title: "Cheapest ticket found", symbol: "ticket.fill", resort: cheapest,
-                    detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label } ?? "No verified ticket prices today"),
+                    detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label + ($0.status == .open ? "" : ", status not reported") } ?? "No verified ticket prices today"),
         ]
     }
 }
