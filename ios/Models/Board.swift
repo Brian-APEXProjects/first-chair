@@ -95,4 +95,6 @@ struct Resort: Codable, Identifiable, Hashable {
     var websiteURL: String?
     /// "official" or "listing".
     var websiteKind: String?
+    /// The resort's own trail map page or file, when its site has one.
+    var trailMapURL: String?
 }

@@ -115,10 +115,11 @@ struct Hero: View {
     var body: some View {
         let open = board.resorts.filter { $0.status == .open }.count
         ZStack(alignment: .bottomLeading) {
-            LinearGradient(colors: [Color(red: 0.09, green: 0.17, blue: 0.36), Color(red: 0.93, green: 0.47, blue: 0.35), Color(red: 1.0, green: 0.78, blue: 0.47)],
-                           startPoint: .top, endPoint: .bottom)
-            Ridge().fill(Color(red: 0.07, green: 0.20, blue: 0.17))
-            LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
+            Color.clear
+                .overlay { Image("Hero").resizable().scaledToFill() }
+                .clipped()
+                .accessibilityHidden(true)
+            LinearGradient(colors: [.clear, .black.opacity(0.70)], startPoint: UnitPoint(x: 0.5, y: 0.45), endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
                 Text("VT \u{00B7} MA \u{00B7} NY ski board").font(.title2.weight(.heavy))
                 Text("\(Fmt.boardDay(board.boardDate)) \u{00B7} \(open) of \(board.resorts.count) areas reporting open").font(.subheadline.weight(.medium))
@@ -126,23 +127,8 @@ struct Hero: View {
             .foregroundStyle(.white)
             .padding(16)
         }
-        .frame(minHeight: 150)
+        .frame(minHeight: 230)
         .accessibilityElement(children: .combine)
-    }
-
-    private struct Ridge: Shape {
-        func path(in r: CGRect) -> Path {
-            var p = Path()
-            p.move(to: CGPoint(x: 0, y: r.maxY))
-            p.addLine(to: CGPoint(x: 0, y: r.height * 0.70))
-            p.addLine(to: CGPoint(x: r.width * 0.22, y: r.height * 0.42))
-            p.addLine(to: CGPoint(x: r.width * 0.40, y: r.height * 0.62))
-            p.addLine(to: CGPoint(x: r.width * 0.66, y: r.height * 0.28))
-            p.addLine(to: CGPoint(x: r.width, y: r.height * 0.66))
-            p.addLine(to: CGPoint(x: r.width, y: r.maxY))
-            p.closeSubpath()
-            return p
-        }
     }
 }
 

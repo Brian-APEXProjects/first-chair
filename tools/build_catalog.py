@@ -154,6 +154,49 @@ WEBSITE = {
  "camillus-ny": ("https://www.iskiny.com/mountains/camillus-ski-association/", "listing"),
  "indian-lake-ny": ("https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/", "listing"),
 }
+# The resort's own trail map page or file, taken from links on its own site (2026-12-13).
+# The app opens this page; it never copies the map. None = no map link found on the site yet.
+TRAIL_MAP = {
+ "berkshire-east-ma": "https://berkshireeast.com/plan/trail-maps",
+ "bolton-valley-vt": "https://www.boltonvalley.com/winter/trail-maps-snow-reports/trail-maps/",
+ "bousquet-ma": "https://bousquetmountain.com/wp-content/uploads/2025/10/Trail-Map-1.pdf",
+ "bristol-ny": "https://www.bristolmountain.com/trail-map/",
+ "bromley-vt": "https://bromley.com/trail-map",
+ "buffalo-ski-center-ny": "https://www.buffaloskicenter.com/trail-map/",
+ "butternut-ma": "https://skibutternut.com/the-mountain/trails-conditions/trail-map-videos",
+ "cazenovia-ski-club-ny": "https://skicaz.com/trail-map/",
+ "greek-peak-ny": "https://www.greekpeak.net/wp-content/uploads/2026/10/GPwintertrailmap26-27_full.png",
+ "hunter-ny": "https://www.huntermtn.com/the-mountain/about-the-mountain/trail-map.aspx",
+ "jay-peak-vt": "https://jaypeakresort.com/skiing-riding/snow-report-maps/trail-map",
+ "killington-vt": "https://killington.com/winter-trail-map",
+ "lyndon-outing-club-vt": "https://www.skilyndon.com/skiing-and-riding/trail-map/",
+ "mad-river-glen-vt": "https://www.madriverglen.com/trail-maps/",
+ "magic-vt": "https://www.magicmtn.com/trail-map",
+ "middlebury-snowbowl-vt": "https://middleburysnowbowl.com/trail-map/",
+ "mount-peter-ny": "https://mtpeter.com/trail-map/",
+ "mount-snow-vt": "https://www.mountsnow.com/the-mountain/about-the-mountain/trail-maps.aspx",
+ "nashoba-valley-ma": "https://skinashoba.com/trail-map/",
+ "northeast-slopes-vt": "https://northeastslopes.org/wp-content/uploads/2018/01/Northeast-Slopes-Trail-Map.pdf",
+ "okemo-vt": "https://www.okemo.com/the-mountain/about-the-mountain/trail-maps.aspx",
+ "otis-ridge-ma": "https://otisridge.com/trailmap/",
+ "pico-vt": "https://picomountain.com/winter-trail-map",
+ "plattekill-ny": "https://plattekill.com/wp-content/uploads/2024/11/plattekill_trailmap_2025-LARGE-1-scaled.jpg",
+ "saskadena-six-vt": "https://saskadenasix.com/sites/default/files/2025-11/S6%20Trail%20Map%202025-26.pdf",
+ "ski-bradford-ma": "https://skibradford.com/trail-map/",
+ "smugglers-notch-vt": "https://www.smuggs.com/conditions-stats/trail-map/",
+ "snow-ridge-ny": "https://snowridge.com/trail-mapstats/",
+ "stowe-vt": "https://www.stowe.com/the-mountain/about-the-mountain/trail-maps.aspx",
+ "swain-ny": "https://swain.com/trail-map/",
+ "thunder-ridge-ny": "https://thunderridgeski.com/the-mountain/trail-map/",
+ "wachusett-ma": "https://www.wachusett.com/the-mountain/about-wachusett/trail-map/",
+ "woods-valley-ny": "https://woodsvalleyskiarea.com/trail-map/",
+ "song-mountain-ny": "https://www.skicny.com/song/trail-map/",
+ "labrador-ny": "https://www.skicny.com/labrador/trail-map/",
+ "titus-ny": "https://www.titusmountain.com/trail-map",
+}
+assert set(TRAIL_MAP) <= {a["id"] for a in areas}
+for a in areas:
+    a["trailMapURL"] = TRAIL_MAP.get(a["id"])
 for a in areas:
     if a["id"] in WEBSITE:
         a["websiteURL"], a["websiteKind"] = WEBSITE[a["id"]]

@@ -83,7 +83,8 @@
         "sourceReportedAt",
         "statusNote",
         "websiteURL",
-        "websiteKind"
+        "websiteKind",
+        "trailMapURL"
       ],
       "properties": {
         "id": {
@@ -228,6 +229,14 @@
             "official",
             "listing"
           ]
+        },
+        "trailMapURL": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "description": "The resort's own trail map page or file. The app opens it; it is never copied."
         }
       },
       "allOf": [

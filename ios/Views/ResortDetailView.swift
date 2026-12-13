@@ -1,8 +1,10 @@
 import SwiftUI
+import SafariServices
 
 struct ResortDetailView: View {
     let resortID: String
     @EnvironmentObject private var model: BoardViewModel
+    @State private var trailMap: URL?
 
     var body: some View {
         if let resort = model.resort(id: resortID) {
@@ -13,16 +15,35 @@ struct ResortDetailView: View {
                         Text("\(resort.town), \(resort.state)").font(.subheadline.weight(.medium))
                     }
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 96, alignment: .bottomLeading)
+                    .frame(maxWidth: .infinity, minHeight: 130, alignment: .bottomLeading)
                     .padding(16)
-                    .background(LinearGradient(colors: [Color(red: 0.09, green: 0.17, blue: 0.36), Color(red: 0.80, green: 0.42, blue: 0.38)],
-                                               startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .background {
+                        ZStack {
+                            Image("Hero").resizable().scaledToFill()
+                            LinearGradient(colors: [.black.opacity(0.10), .black.opacity(0.70)], startPoint: .top, endPoint: .bottom)
+                        }
+                    }
+                    .clipped()
                     .listRowInsets(EdgeInsets())
                     .accessibilityElement(children: .combine)
                     .accessibilityAddTraits(.isHeader)
                     StatusBadge(status: resort.status)
                     if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
                     if let note = resort.statusNote { Text(note).font(.footnote).foregroundStyle(.secondary) }
+                }
+                if let map = resort.trailMapLink {
+                    Section {
+                        Button { trailMap = map } label: {
+                            Label("Trail map", systemImage: "map.fill").font(.headline)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                        .accessibilityHint("Opens the trail map from the \(resort.name) website")
+                    } footer: {
+                        Text("Opens the full map straight from the resort's own website.")
+                    }
                 }
                 Section("Links") {
                     if let link = resort.websiteLink {
@@ -71,6 +92,7 @@ struct ResortDetailView: View {
                     row("Checked", Fmt.dateTime(resort.updatedAt))
                 }
             }
+            .sheet(item: $trailMap) { SafariView(url: $0).ignoresSafeArea() }
             .navigationTitle(resort.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -151,4 +173,13 @@ struct DealsView: View {
         .navigationTitle("Ways to pay less")
         .refreshable { await model.refresh() }
     }
+}
+
+extension URL: @retroactive Identifiable { public var id: String { absoluteString } }
+
+/// The resort's own page, shown inside the app. Used for trail maps: the map stays the resort's.
+struct SafariView: UIViewControllerRepresentable {
+    let url: URL
+    func makeUIViewController(context: Context) -> SFSafariViewController { SFSafariViewController(url: url) }
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }

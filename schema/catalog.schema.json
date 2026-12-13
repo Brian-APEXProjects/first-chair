@@ -13,7 +13,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "town", "state", "access", "operating", "conditionsURL", "ticketsURL", "passAffiliation", "verified", "evidence", "notes", "proposed", "websiteURL", "websiteKind"],
+        "required": ["id", "name", "town", "state", "access", "operating", "conditionsURL", "ticketsURL", "passAffiliation", "verified", "evidence", "notes", "proposed", "websiteURL", "websiteKind", "trailMapURL"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+-(vt|ma|ny)$" },
           "name": { "type": "string" },
@@ -26,6 +26,7 @@
           "passAffiliation": { "type": ["string", "null"] },
           "websiteURL": { "type": "string", "format": "uri", "description": "The area's own website, or the best listing page when it has none." },
           "websiteKind": { "enum": ["official", "listing"] },
+          "trailMapURL": { "type": ["string", "null"], "format": "uri", "description": "The resort's own trail map page or file; null when none was found on its site." },
           "verified": { "type": "boolean", "description": "Existence and operation confirmed from a current source." },
           "evidence": { "type": "array", "items": { "type": "string" } },
           "notes": { "type": ["string", "null"] },
