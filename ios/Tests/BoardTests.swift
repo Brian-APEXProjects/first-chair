@@ -94,6 +94,17 @@ final class BoardTests: XCTestCase {
         XCTAssertTrue(picks.allSatisfy { $0.resort == nil && !$0.detail.isEmpty })
     }
 
+    func testEveryRowAndEveryDealHasALink() {
+        for resort in board.resorts {
+            XCTAssertNotNil(resort.websiteLink, resort.id)
+            for deal in resort.discounts { XCTAssertNotNil(resort.dealLink(deal), resort.id) }
+        }
+        var resort = board.resorts[0]
+        resort.websiteURL = "https://www.example-mountain.com/"
+        XCTAssertEqual(resort.websiteLabel, "example-mountain.com")
+        XCTAssertEqual(resort.dealLink(Discount(text: "x", sourceURL: "https://deal.example/")), URL(string: "https://deal.example/"))
+    }
+
     func testEasternDateFormat() {
         XCTAssertEqual(Fmt.todayEastern(Date(timeIntervalSince1970: 1_797_075_000)).count, 10)
     }

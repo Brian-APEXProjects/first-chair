@@ -5,6 +5,7 @@ Row: (id, name, town, access, operating, conditionsURL, ticketsURL, pass, verifi
 Verification method (2026-12-13): current-season web-search results only; pages were NOT loaded.
 """
 import json, pathlib
+import urllib.parse
 
 N = None
 Y, U, NO = "yes", "unknown", "no"
@@ -131,6 +132,40 @@ for state, rows in (("VT", VT), ("MA", MA), ("NY", NY)):
         areas.append(a)
 assert len({a["id"] for a in areas}) == len(areas)
 
+# Website for every area. Default: the home page of the area's own conditions/tickets domain.
+# WEBSITE holds the exceptions: (url, kind). "official" = the operator's own site or page, loaded
+# and confirmed 2026-12-13. "listing" = no working official site found; best third-party page.
+KEEP_PAGE = ("brattleboro.gov", "stalbansvt.myrec.com", "rockbf.org", "saranaclakeny.gov", "www.chesterwcny.gov",
+             "newcombny.gov", "westpoint.armymwr.com", "www3.erie.gov", "quecheeclub.com", "villaroma.com")
+WEBSITE = {
+ "jay-peak-vt": ("https://jaypeakresort.com/", "official"),
+ "kissing-bridge-ny": ("https://www.kissingbridge.com/", "official"),
+ "titus-ny": ("https://www.titusmountain.com/", "official"),
+ "powder-mills-ny": ("https://swain.com/powder-mills/", "official"),
+ "northampton-park-ny": ("https://swain.com/northampton", "official"),
+ "west-mountain-ny": ("https://westmountain.com/", "official"),
+ "oak-mountain-ny": ("https://oakmountainski.com/", "official"),
+ "brantling-ny": ("https://www.brantling.com/", "official"),
+ "skaneateles-ski-club-ny": ("https://www.skiskan.com/", "official"),
+ "maple-ski-ridge-ny": ("https://www.mapleskiridge.com/", "official"),
+ "ski-venture-ny": ("https://www.skiventure.org/", "official"),
+ "val-bialas-ny": ("https://www.cityofutica.com/departments/parks-and-recreation/parks-open-spaces/city-parks/", "official"),
+ "royal-mountain-ny": ("https://www.iskiny.com/mountains/royal-mt/", "listing"),
+ "camillus-ny": ("https://www.iskiny.com/mountains/camillus-ski-association/", "listing"),
+ "indian-lake-ny": ("https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/", "listing"),
+}
+for a in areas:
+    if a["id"] in WEBSITE:
+        a["websiteURL"], a["websiteKind"] = WEBSITE[a["id"]]
+        continue
+    own = a["conditionsURL"] or a["ticketsURL"]
+    if own:
+        u = urllib.parse.urlsplit(own)
+        a["websiteURL"] = own if u.netloc in KEEP_PAGE else f"{u.scheme}://{u.netloc}/"
+        a["websiteKind"] = "official"
+    else:
+        a["websiteURL"], a["websiteKind"] = a["evidence"][0], "listing"
+
 tracked = [a for a in areas if a["proposed"] == "track"]
 ver = sum(a["verified"] for a in tracked)
 note = (f"{len(tracked)} areas tracked; catalog checked 2026-12-13 from search results; "
@@ -145,10 +180,10 @@ md = ["# Resort catalog: VT / MA / NY, 2026-27", "", f"**Coverage:** {note}.", "
       "Checked from current-season search results; pages were not loaded. \"Confirmed\" = a 2026-27 source shows the area operating or planning to.", ""]
 for state in ("VT", "MA", "NY"):
     rows = [a for a in areas if a["state"] == state]
-    md += [f"## {state} ({len(rows)})", "", "| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Proposed | Notes |", "|---|---|---|---|---|---|---|---|---|"]
+    md += [f"## {state} ({len(rows)})", "", "| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |", "|---|---|---|---|---|---|---|---|---|---|"]
     for a in rows:
         md.append(f"| {a['name']} | {a['town']} | {a['access']} | {'yes' if a['verified'] else 'no'} | {a['passAffiliation'] or 'none'} | "
-                  f"{link(a['conditionsURL'],'page')} | {link(a['ticketsURL'],'page')} | {a['proposed']} | {a['notes'] or ''} |")
+                  f"{link(a['conditionsURL'],'page')} | {link(a['ticketsURL'],'page')} | {link(a['websiteURL'], a['websiteKind'])} | {a['proposed']} | {a['notes'] or ''} |")
     md.append("")
 md += ["## Left out", "", "| Area | State | Why |", "|---|---|---|"] + [f"| {n} | {s} | {w} |" for n, s, w in EXCLUDED] + [""]
 (root / "CATALOG.md").write_text("\n".join(md))

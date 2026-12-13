@@ -19,6 +19,28 @@ struct StatusBadge: View {
     }
 }
 
+/// Compact status for list rows: still words plus a symbol, on a soft tinted capsule.
+struct StatusPill: View {
+    let status: ResortStatus
+
+    var body: some View {
+        Label(status.label, systemImage: status.symbol)
+            .font(.caption.weight(.bold))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .foregroundStyle(color)
+            .background(color.opacity(0.14), in: Capsule())
+    }
+
+    private var color: Color {
+        switch status {
+        case .open: return Color("StatusOpen")
+        case .closed: return Color("StatusClosed")
+        case .notReported: return .secondary
+        }
+    }
+}
+
 struct StaleTag: View {
     let updatedAt: Date
 

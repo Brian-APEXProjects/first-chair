@@ -7,33 +7,54 @@ struct ResortRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(resort.name).font(.headline)
-                    Text("\(resort.town), \(resort.state)").font(.subheadline).foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
+                header
+                if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
+                if resort.status == .notReported {
+                    Text(resort.statusNote ?? "Conditions not reported.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    if let share = resort.terrainShare {
+                        ProgressView(value: share).tint(Color("StatusOpen")).accessibilityHidden(true)
+                    }
+                    stats
                 }
-                Spacer(minLength: 8)
-                if isFavorite {
-                    Image(systemName: "star.fill").foregroundStyle(.yellow).accessibilityHidden(true)
+                if !resort.activeDiscounts(on: today).isEmpty {
+                    Label("Deal available", systemImage: "tag.fill").font(.caption.weight(.semibold)).foregroundStyle(.tint)
                 }
             }
-            StatusBadge(status: resort.status)
-            if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(resort.accessibilitySummary + (isFavorite ? ". Favorite" : ""))
 
-            if resort.status == .notReported {
-                Text(resort.statusNote ?? "Conditions not reported.")
-                    .font(.footnote).foregroundStyle(.secondary)
-            } else {
-                stats
+            WebsiteLink(resort: resort)
+        }
+        .padding(.vertical, 6)
+    }
+
+    @ViewBuilder private var header: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                title
+                StatusPill(status: resort.status)
             }
-            if !resort.activeDiscounts(on: today).isEmpty {
-                Label("Deal available", systemImage: "tag.fill").font(.caption.weight(.semibold)).foregroundStyle(.tint)
+        } else {
+            HStack(alignment: .top) {
+                title
+                Spacer(minLength: 8)
+                StatusPill(status: resort.status)
             }
         }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(resort.accessibilitySummary + (isFavorite ? ". Favorite" : ""))
+    }
+
+    private var title: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Text(resort.name).font(.headline)
+                if isFavorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow) }
+            }
+            Text("\(resort.town), \(resort.state)").font(.subheadline).foregroundStyle(.secondary)
+        }
     }
 
     @ViewBuilder private var stats: some View {
@@ -49,6 +70,22 @@ struct ResortRow: View {
             HStack(alignment: .top, spacing: 8) {
                 ForEach(items, id: \.0) { Stat(title: $0.0, value: $0.1) }
             }
+        }
+    }
+}
+
+/// The tappable link out to the mountain's own website. Works inside a tappable list row.
+struct WebsiteLink: View {
+    let resort: Resort
+
+    var body: some View {
+        if let link = resort.websiteLink {
+            Link(destination: link) {
+                Label(resort.websiteLabel, systemImage: "arrow.up.right.square")
+                    .font(.footnote.weight(.semibold))
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(resort.websiteIsListing ? "Open the listing page for \(resort.name)" : "Open the \(resort.name) website")
         }
     }
 }

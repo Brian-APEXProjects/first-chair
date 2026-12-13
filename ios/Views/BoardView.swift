@@ -32,7 +32,7 @@ struct BoardView: View {
                     }
                 }
                 Section {
-                    Text("Conditions are gathered from each resort's own published report and linked on every row. First Chair does not do its own reporting. \(board.coverageNote).")
+                    Text("Conditions are gathered from each resort's own published report. Every row links to the mountain's website. First Chair does not do its own reporting. \(board.coverageNote).")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             } else if model.isRefreshing {
@@ -150,11 +150,11 @@ struct TopPicksGrid: View {
     var body: some View {
         let columns = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
         LazyVGrid(columns: columns, spacing: 8) {
-            ForEach(picks) { pick in
+            ForEach(Array(picks.enumerated()), id: \.element.id) { index, pick in
                 if let resort = pick.resort {
-                    NavigationLink(value: resort.id) { tile(pick) }.buttonStyle(.plain)
+                    NavigationLink(value: resort.id) { tile(pick, index) }.buttonStyle(.plain)
                 } else {
-                    tile(pick)
+                    tile(pick, index)
                 }
             }
         }
@@ -162,14 +162,23 @@ struct TopPicksGrid: View {
         .listRowBackground(Color.clear)
     }
 
-    private func tile(_ pick: TopPick) -> some View {
+    private static let symbols = ["figure.skiing.downhill", "mountain.2.fill", "snowflake", "dollarsign.circle.fill"]
+    private static let tints: [Color] = [.blue, .green, .cyan, .orange]
+
+    private func tile(_ pick: TopPick, _ index: Int) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(pick.title.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Image(systemName: Self.symbols[index % Self.symbols.count])
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Self.tints[index % Self.tints.count])
+                    .accessibilityHidden(true)
+                Text(pick.title.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            }
             Text(pick.resort == nil ? "None reported" : pick.detail)
                 .font(.headline).foregroundStyle(pick.resort == nil ? .secondary : .primary)
                 .fixedSize(horizontal: false, vertical: true)
             if let resort = pick.resort {
-                Text("\(resort.name) \u{00B7} \(resort.state)").font(.subheadline).foregroundStyle(.tint).underline()
+                Text("\(resort.name) \u{00B7} \(resort.state)").font(.subheadline.weight(.medium)).foregroundStyle(.tint)
             } else {
                 Text(pick.detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }

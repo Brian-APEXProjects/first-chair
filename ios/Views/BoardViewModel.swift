@@ -24,6 +24,12 @@ final class BoardViewModel: ObservableObject {
         }
     }
 
+    /// Areas on a multi-resort pass, grouped by pass name.
+    var passGroups: [(pass: String, resorts: [Resort])] {
+        let grouped = Dictionary(grouping: (board?.resorts ?? []).filter { $0.passAffiliation != nil }) { $0.passAffiliation ?? "" }
+        return grouped.keys.sorted().map { ($0, grouped[$0] ?? []) }
+    }
+
     func resort(id: String) -> Resort? { board?.resorts.first { $0.id == id } }
 
     func refresh() async {

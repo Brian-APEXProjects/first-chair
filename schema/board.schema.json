@@ -81,7 +81,9 @@
         "updatedAt",
         "stale",
         "sourceReportedAt",
-        "statusNote"
+        "statusNote",
+        "websiteURL",
+        "websiteKind"
       ],
       "properties": {
         "id": {
@@ -215,6 +217,17 @@
             "null"
           ],
           "description": "Plain-language reason a row is not reported or partial."
+        },
+        "websiteURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "The area's own website, or the best listing page when it has none. Every row has one."
+        },
+        "websiteKind": {
+          "enum": [
+            "official",
+            "listing"
+          ]
         }
       },
       "allOf": [
@@ -247,47 +260,35 @@
       ]
     },
     "discount": {
-      "description": "A plain string (as in the spec), or an object when the deal has conditions, an end date, or its own source page.",
-      "oneOf": [
-        {
-          "type": "string",
-          "minLength": 1
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "sourceURL"
+      ],
+      "description": "A deal. Every deal carries the link to the page it was found on.",
+      "properties": {
+        "text": {
+          "type": "string"
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "text"
+        "conditions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endDate": {
+          "type": [
+            "string",
+            "null"
           ],
-          "properties": {
-            "text": {
-              "type": "string",
-              "minLength": 1
-            },
-            "conditions": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "endDate": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "date",
-              "description": "Deal is dropped from the board after this date."
-            },
-            "sourceURL": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uri"
-            }
-          }
+          "format": "date"
+        },
+        "sourceURL": {
+          "type": "string",
+          "format": "uri"
         }
-      ]
+      }
     }
   }
 }

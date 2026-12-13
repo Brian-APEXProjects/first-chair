@@ -82,6 +82,21 @@ extension Resort {
     var sourceLink: URL? { URL(string: sourceURL) }
     var buyTicketsLink: URL? { buyTicketsURL.flatMap(URL.init(string:)) }
 
+    /// Every area links out: its own website, else the page its data comes from.
+    var websiteLink: URL? { websiteURL.flatMap(URL.init(string:)) ?? sourceLink }
+    var websiteIsListing: Bool { websiteKind == "listing" }
+
+    /// "killington.com" for the link text.
+    var websiteLabel: String {
+        guard let host = websiteLink?.host else { return "Website" }
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+
+    /// Where a deal sends you: its own page, else the ticket page, else the website.
+    func dealLink(_ deal: Discount) -> URL? {
+        deal.sourceURL.flatMap(URL.init(string:)) ?? buyTicketsLink ?? websiteLink
+    }
+
     /// A price only counts when it was actually confirmed.
     var verifiedPrice: Double? { ticketPriceType == .unverified ? nil : ticketPriceUSD }
 

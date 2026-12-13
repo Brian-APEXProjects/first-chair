@@ -13,7 +13,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "name", "town", "state", "access", "operating", "conditionsURL", "ticketsURL", "passAffiliation", "verified", "evidence", "notes", "proposed"],
+        "required": ["id", "name", "town", "state", "access", "operating", "conditionsURL", "ticketsURL", "passAffiliation", "verified", "evidence", "notes", "proposed", "websiteURL", "websiteKind"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+-(vt|ma|ny)$" },
           "name": { "type": "string" },
@@ -24,6 +24,8 @@
           "conditionsURL": { "type": ["string", "null"], "format": "uri" },
           "ticketsURL": { "type": ["string", "null"], "format": "uri" },
           "passAffiliation": { "type": ["string", "null"] },
+          "websiteURL": { "type": "string", "format": "uri", "description": "The area's own website, or the best listing page when it has none." },
+          "websiteKind": { "enum": ["official", "listing"] },
           "verified": { "type": "boolean", "description": "Existence and operation confirmed from a current source." },
           "evidence": { "type": "array", "items": { "type": "string" } },
           "notes": { "type": ["string", "null"] },

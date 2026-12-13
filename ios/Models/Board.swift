@@ -91,4 +91,8 @@ struct Resort: Codable, Identifiable, Hashable {
     var stale: Bool
     var sourceReportedAt: String?
     var statusNote: String?
+    /// The area's own website (or, when it has none, the best listing page). Optional so older saved boards still load.
+    var websiteURL: String?
+    /// "official" or "listing".
+    var websiteKind: String?
 }

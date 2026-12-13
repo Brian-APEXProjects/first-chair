@@ -81,6 +81,12 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None):
     for area in catalog["areas"]:
         if area["proposed"] != "track": continue
         row, outcome = scrub_area(area, prev.get(area["id"]), now, board_date, parsers, get or polite_get)
+        # Website comes from the catalog every run, including on carried-over rows.
+        row = {**row, "websiteURL": area["websiteURL"], "websiteKind": area["websiteKind"]}
+        # No deal goes out without a link: its own page, else the ticket page, else the website.
+        fallback = area["ticketsURL"] or area["websiteURL"]
+        row["discounts"] = [{"conditions": None, "endDate": None, **d, "sourceURL": d.get("sourceURL") or fallback}
+                            for d in ({"text": d} if isinstance(d, str) else d for d in row["discounts"])]
         rows.append(row); report.append({"id": area["id"], "outcome": outcome, "status": row["status"], "stale": row["stale"]})
     board = {"schemaVersion": 1, "boardDate": board_date.isoformat(), "generatedAt": iso(now),
              "coverageNote": catalog["coverageNote"], "resorts": rows}

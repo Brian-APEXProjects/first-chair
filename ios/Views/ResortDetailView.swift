@@ -8,9 +8,34 @@ struct ResortDetailView: View {
         if let resort = model.resort(id: resortID) {
             List {
                 Section {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(resort.name).font(.title2.weight(.heavy))
+                        Text("\(resort.town), \(resort.state)").font(.subheadline.weight(.medium))
+                    }
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 96, alignment: .bottomLeading)
+                    .padding(16)
+                    .background(LinearGradient(colors: [Color(red: 0.09, green: 0.17, blue: 0.36), Color(red: 0.80, green: 0.42, blue: 0.38)],
+                                               startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .listRowInsets(EdgeInsets())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityAddTraits(.isHeader)
                     StatusBadge(status: resort.status)
                     if resort.stale { StaleTag(updatedAt: resort.updatedAt) }
                     if let note = resort.statusNote { Text(note).font(.footnote).foregroundStyle(.secondary) }
+                }
+                Section("Links") {
+                    if let link = resort.websiteLink {
+                        Link(destination: link) {
+                            Label(resort.websiteIsListing ? "Listing page: \(resort.websiteLabel)" : "Visit \(resort.websiteLabel)", systemImage: "globe")
+                        }
+                    }
+                    if let link = resort.sourceLink, link != resort.websiteLink {
+                        Link(destination: link) { Label("Today's conditions page", systemImage: "snowflake") }
+                    }
+                    if let link = resort.buyTicketsLink {
+                        Link(destination: link) { Label("Lift tickets", systemImage: "ticket") }
+                    }
                 }
                 Section("Today") {
                     row("Trails open", resort.trailsText)
@@ -23,9 +48,6 @@ struct ResortDetailView: View {
                 Section("Adult lift ticket") {
                     row("Price", resort.priceText)
                     row("Pass", resort.passAffiliation ?? "none")
-                    if let link = resort.buyTicketsLink {
-                        Link(destination: link) { Label("Check today's price and buy", systemImage: "ticket") }
-                    }
                 }
                 Section("Deals") {
                     let deals = resort.activeDiscounts(on: model.today)
@@ -34,12 +56,16 @@ struct ResortDetailView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(deal.text)
                             if let conditions = deal.conditions { Text(conditions).font(.footnote).foregroundStyle(.secondary) }
+                            if let link = resort.dealLink(deal) {
+                                Link(destination: link) { Label("See this deal", systemImage: "arrow.up.right.square") }
+                                    .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                            }
                         }
                     }
                 }
                 Section("Source") {
                     if let link = resort.sourceLink {
-                        Link(destination: link) { Label("Open the resort's page", systemImage: "safari") }
+                        Link(destination: link) { Label("Where these numbers came from", systemImage: "safari") }
                     }
                     if let reported = resort.sourceReportedAt { row("Resort's report", reported) }
                     row("Checked", Fmt.dateTime(resort.updatedAt))
@@ -75,24 +101,54 @@ struct DealsView: View {
 
     var body: some View {
         List {
-            if model.deals.isEmpty {
-                ContentUnavailableView("No verified deals today", systemImage: "tag.slash",
-                                       description: Text("Deals appear here only when confirmed from a current resort source."))
+            Section("Deals found today") {
+                if model.deals.isEmpty {
+                    Text("None confirmed today. A deal shows up here only when it's on a current resort page, and it always links to that page.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                ForEach(Array(model.deals.enumerated()), id: \.offset) { _, item in
+                    VStack(alignment: .leading, spacing: 4) {
+                        NavigationLink(value: item.resort.id) { Text(item.resort.name).font(.headline) }
+                        Text(item.discount.text)
+                        if let conditions = item.discount.conditions {
+                            Text(conditions).font(.footnote).foregroundStyle(.secondary)
+                        }
+                        if let end = item.discount.endDate { Text("Ends \(end)").font(.footnote).foregroundStyle(.secondary) }
+                        if let link = item.resort.dealLink(item.discount) {
+                            Link(destination: link) { Label("See this deal", systemImage: "arrow.up.right.square") }
+                                .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
             }
-            ForEach(Array(model.deals.enumerated()), id: \.offset) { _, item in
-                VStack(alignment: .leading, spacing: 4) {
-                    NavigationLink(value: item.resort.id) { Text(item.resort.name).font(.headline) }
-                    Text(item.discount.text)
-                    if let conditions = item.discount.conditions {
-                        Text(conditions).font(.footnote).foregroundStyle(.secondary)
+            ForEach(model.passGroups, id: \.pass) { group in
+                Section {
+                    ForEach(group.resorts) { resort in
+                        VStack(alignment: .leading, spacing: 4) {
+                            NavigationLink(value: resort.id) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(resort.name).font(.headline)
+                                    Text("\(resort.town), \(resort.state)").font(.subheadline).foregroundStyle(.secondary)
+                                }
+                            }
+                            if let link = resort.buyTicketsLink ?? resort.websiteLink {
+                                Link(destination: link) {
+                                    Label(resort.buyTicketsLink == nil ? resort.websiteLabel : "Tickets and pass details", systemImage: "arrow.up.right.square")
+                                }
+                                .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
+                            }
+                        }
+                        .padding(.vertical, 2)
                     }
-                    if let end = item.discount.endDate { Text("Ends \(end)").font(.footnote).foregroundStyle(.secondary) }
-                    if let link = URL(string: item.discount.sourceURL ?? item.resort.buyTicketsURL ?? item.resort.sourceURL) {
-                        Link("Source", destination: link).font(.footnote)
-                    }
+                } header: {
+                    Text("On the \(group.pass) pass")
+                } footer: {
+                    Text("Pass lists change. Confirm on the resort's page before you go.")
                 }
             }
         }
         .navigationTitle("Ways to pay less")
+        .refreshable { await model.refresh() }
     }
 }
