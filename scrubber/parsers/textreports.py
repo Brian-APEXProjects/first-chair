@@ -189,3 +189,29 @@ def holimont(get):
     out["trailsOpen"] = int(m.group(3))
     _range(r'Average Base Depth: ([\d.]+)"(?:-([\d.]+)")?', t, out)
     return out
+
+def _marks(segment, open_mark, closed_mark):
+    o, c = segment.count(open_mark), segment.count(closed_mark)
+    return (o, o + c) if o + c else (None, None)
+
+def greek_peak(get):
+    t = text(get("https://www.greekpeak.net/ski-ride/current-conditions")); out = {}
+    m = re.search(r"Conditions Updated: \w+, (\d{1,2}/\d{1,2}) ([\d:]+[ap]m)", t)
+    if not m: return out
+    out["reportedOn"] = _this_season(m.group(1), "%m/%d"); out["sourceReportedAt"] = f"{m.group(1)} {m.group(2)}"
+    lifts = re.search(r"Times are Opening \(Day\) and Closing \(Night\)\.(.*?)What does the WEATHER", t)
+    trails = re.search(r"Trails Updated:.*?(🟢 [^🟢]*?[❌✅].*?)Surface Conditions Legend", t)
+    if lifts: out["liftsOpen"], out["liftsTotal"] = _marks(lifts.group(1), "✅", "❌")
+    if trails: out["trailsOpen"], out["trailsTotal"] = _marks(trails.group(1), "✅", "❌")
+    return out
+
+def bristol(get):
+    t = text(get("https://www.bristolmountain.com/operating-hours/")); out = {}
+    m = re.search(r"Last Updated: (\w+ \d{1,2}, \d{4}) @ ([\d:]+ [ap]m)", t)
+    if not m: return out
+    out["reportedOn"] = datetime.strptime(m.group(1), "%b %d, %Y").date(); out["sourceReportedAt"] = f"{m.group(1)} {m.group(2)}"
+    lifts = re.search(r"Lift Status Notes (.*?) Alpine Trails", t)
+    trails = re.search(r"Alpine Trails (.*?) On-Snow Experiences", t)
+    if lifts: out["liftsOpen"], out["liftsTotal"] = _marks(lifts.group(1), " OPEN", " CLOSED")
+    if trails: out["trailsOpen"], out["trailsTotal"] = _marks(trails.group(1), " OPEN", " CLOSED")
+    return out
