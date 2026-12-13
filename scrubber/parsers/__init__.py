@@ -56,3 +56,11 @@ REGISTRY = {
     "cannon-nh": ne.cannon, "black-mountain-nh": ne.black_mountain_nh, "mt-eustis-nh": ne.mt_eustis, "lost-valley-me": ne.lost_valley,
     "bretton-woods-nh": ne.bretton_woods, "ragged-nh": ne.ragged, "saddleback-me": ne.saddleback, "ski-sundown-ct": ne.ski_sundown,
 }
+
+# New York areas with no readable report of their own: what they send Ski Areas of New York.
+from . import iskiny
+_SANY = {'adirondacks-region': {'gore-ny': 'Gore Mt.', 'whiteface-ny': 'Whiteface Mt.', 'maple-ski-ridge-ny': 'Maple Ski Ridge', 'mccauley-ny': 'McCauley Mt.', 'oak-mountain-ny': 'Oak Mountain', 'royal-mountain-ny': 'Royal Mt.', 'titus-ny': 'Titus Mt.', 'west-mountain-ny': 'West Mountain', 'willard-ny': 'Willard Mt.'}, 'catskills-region': {'belleayre-ny': 'Belleayre Mt.'}, 'central-ny-region': {'camillus-ny': 'Camillus Ski Association', 'cazenovia-ski-club-ny': 'Cazenovia Ski Club', 'dry-hill-ny': 'Dry Hill Ski Area', 'skaneateles-ski-club-ny': 'Skaneateles Ski Club', 'woods-valley-ny': 'Woods Valley'}, 'western-ny-region': {'hunt-hollow-ny': 'Hunt Hollow Ski Club', 'northampton-park-ny': 'Northampton Park', 'powder-mills-ny': 'Powder Mills Park', 'swain-ny': 'Swain Resort', 'holiday-valley-ny': 'Holiday Valley Resort'}}
+for _region, _areas in _SANY.items():
+    for _id, _name in _areas.items():
+        assert _id not in REGISTRY, _id
+        REGISTRY[_id] = (lambda region, name: lambda get: iskiny.parse(get, region, name))(_region, _name)
