@@ -1,5 +1,4 @@
-ios/FirstChair.xcodeproj/
-ios/**/Info.plist
-ios/**/*.entitlements
 build.log
 __pycache__/
+ios/DD/
+xcuserdata/

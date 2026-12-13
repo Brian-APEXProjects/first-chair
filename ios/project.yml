@@ -1,6 +1,6 @@
 name: FirstChair
 options:
-  bundleIdPrefix: com.firstchair
+  bundleIdPrefix: io.github.brian-apexprojects
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
@@ -10,6 +10,7 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
 targets:
   FirstChair:
     type: application
@@ -17,7 +18,7 @@ targets:
     sources: [App, Models, Services, Views, Resources]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.brian-apexprojects.firstchair
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     info:
       path: App/Info.plist
@@ -26,13 +27,13 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [fetch]
-        BGTaskSchedulerPermittedIdentifiers: [com.firstchair.app.refresh]
+        BGTaskSchedulerPermittedIdentifiers: [io.github.brian-apexprojects.firstchair.refresh]
         CFBundleURLTypes:
           - CFBundleURLSchemes: [firstchair]
     entitlements:
       path: App/FirstChair.entitlements
       properties:
-        com.apple.security.application-groups: [group.com.firstchair.app]
+        com.apple.security.application-groups: [group.io.github.brian-apexprojects.firstchair]
     dependencies:
       - target: FirstChairWidget
     scheme:
@@ -43,7 +44,7 @@ targets:
     sources: [Widget, Models, Services, Resources]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app.widget
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.brian-apexprojects.firstchair.widget
     info:
       path: Widget/Info.plist
       properties:
@@ -53,7 +54,7 @@ targets:
     entitlements:
       path: Widget/FirstChairWidget.entitlements
       properties:
-        com.apple.security.application-groups: [group.com.firstchair.app]
+        com.apple.security.application-groups: [group.io.github.brian-apexprojects.firstchair]
   FirstChairTests:
     type: bundle.unit-test
     platform: iOS
@@ -63,4 +64,4 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app.tests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.brian-apexprojects.firstchair.tests

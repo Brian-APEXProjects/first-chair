@@ -52,6 +52,12 @@ struct BoardView: View {
                 if route == Self.dealsRoute { DealsView() } else { ResortDetailView(resortID: route) }
             }
             // firstchair://board (widget), firstchair://resort/<id>, firstchair://deals
+            .onAppear {
+                // Screenshot runs pass "-route resort/<id>" or "-route deals" at launch.
+                if let route = UserDefaults.standard.string(forKey: "route") {
+                    path = route == "deals" ? [Self.dealsRoute] : [String(route.dropFirst("resort/".count))]
+                }
+            }
             .onOpenURL { url in
                 switch url.host {
                 case "resort": path = url.pathComponents.dropFirst().first.map { [$0] } ?? []

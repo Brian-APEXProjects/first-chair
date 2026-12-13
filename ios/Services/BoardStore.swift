@@ -2,8 +2,8 @@ import Foundation
 
 enum AppConfig {
     static let boardURL = URL(string: "https://raw.githubusercontent.com/Brian-APEXProjects/first-chair/board/board.json")!
-    static let appGroup = "group.com.firstchair.app"
-    static let refreshTaskID = "com.firstchair.app.refresh"
+    static let appGroup = "group.io.github.brian-apexprojects.firstchair"
+    static let refreshTaskID = "io.github.brian-apexprojects.firstchair.refresh"
 }
 
 /// The last good board, kept in the App Group container so the widget reads the same file.
