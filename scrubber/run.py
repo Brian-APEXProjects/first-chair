@@ -7,7 +7,7 @@
 import argparse, json, pathlib, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
-from . import fetch
+from . import fetch, prices
 from .parsers import REGISTRY
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -67,11 +67,32 @@ def scrub_area(area, previous, now, board_date, parsers, get):
     row["status"] = derive_status(row)
     return row, "ok"
 
-def build(catalog, previous_board, now, parsers=REGISTRY, get=None):
+def add_price(row, area, board_date, price_parsers, get):
+    """Fresh price and deals from the resort's ticket page, or "unverified". Never carried forward."""
+    row.update(ticketPriceUSD=None, ticketPriceType="unverified", ticketPriceCheckedDate=None, discounts=[])
+    if area["id"] not in price_parsers or not area["ticketsURL"]: return "noParser"
+    try:
+        price, kind, deals = prices.read(area["id"], area["ticketsURL"], get, board_date)
+    except fetch.Blocked as e:
+        return f"blocked: {e}"
+    except Exception as e:
+        return f"failed: {type(e).__name__}: {e}"
+    row["discounts"] = deals
+    if price is None: return "ok, deals only" if deals else "ok, no clear rate for this date"
+    row.update(ticketPriceUSD=price, ticketPriceType=kind, ticketPriceCheckedDate=board_date.isoformat())
+    return "ok"
+
+def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parsers=None):
+    price_parsers = prices.REGISTRY if price_parsers is None else price_parsers
     board_date = now.astimezone(ZoneInfo("America/New_York")).date()
     prev = {r["id"]: r for r in (previous_board or {}).get("resorts", [])}
     last_hit = {}
+    pages = {}
     def polite_get(url):
+        if url in pages: return pages[url]      # two areas sharing one page: still one fetch
+        pages[url] = _polite_get(url)
+        return pages[url]
+    def _polite_get(url):
         host = urllib.parse.urlsplit(url).netloc
         wait = HOST_DELAY_S - (time.time() - last_hit.get(host, 0))
         if wait > 0: time.sleep(wait)            # never burst a single host
@@ -81,13 +102,15 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None):
     for area in catalog["areas"]:
         if area["proposed"] != "track": continue
         row, outcome = scrub_area(area, prev.get(area["id"]), now, board_date, parsers, get or polite_get)
+        row = dict(row)
+        price_outcome = add_price(row, area, board_date, price_parsers, get or polite_get)
         # Website comes from the catalog every run, including on carried-over rows.
         row = {**row, "websiteURL": area["websiteURL"], "websiteKind": area["websiteKind"]}
         # No deal goes out without a link: its own page, else the ticket page, else the website.
         fallback = area["ticketsURL"] or area["websiteURL"]
         row["discounts"] = [{"conditions": None, "endDate": None, **d, "sourceURL": d.get("sourceURL") or fallback}
                             for d in ({"text": d} if isinstance(d, str) else d for d in row["discounts"])]
-        rows.append(row); report.append({"id": area["id"], "outcome": outcome, "status": row["status"], "stale": row["stale"]})
+        rows.append(row); report.append({"id": area["id"], "outcome": outcome, "price": price_outcome, "status": row["status"], "stale": row["stale"]})
     board = {"schemaVersion": 1, "boardDate": board_date.isoformat(), "generatedAt": iso(now),
              "coverageNote": catalog["coverageNote"], "resorts": rows}
     return board, report
