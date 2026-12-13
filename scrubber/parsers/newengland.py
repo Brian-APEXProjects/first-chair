@@ -37,3 +37,39 @@ yawgoo = lambda get: _stated(text(get("https://yawgoo.com/")), r"OPERATIONS REPO
 def camden(get):
     m = re.search(r"Projected Opening Day: (\d{1,2}/\d{1,2}/\d{2})", text(get("https://camdensnowbowl.com/")))
     return {"declaredStatus": "closed", "statusNote": f"Resort says: projected opening day {m.group(1)}."} if m else {}
+
+from datetime import datetime
+from .textreports import _this_season
+
+def cannon(get):
+    t = text(get("https://www.cannonmt.com/mountain-report")); out = {}
+    m = re.search(r"Last Updated: \w+ (\w{3})\w* (\d{1,2}) at ([\d:]+ [ap])\.m\.", t)
+    if not m: return out
+    out["reportedOn"] = _this_season(f"{m.group(1)} {m.group(2)}", "%b %d")
+    out["sourceReportedAt"] = f"{m.group(1)} {m.group(2)} {m.group(3)}m"
+    out["trailsOpen"], out["liftsOpen"] = grab(r"(\d+) OPEN TRAILS (\d+) OPEN LIFTS", t, 1, 2)
+    s = re.search(r"PRIMARY SURFACE (.+?) SECONDARY SURFACE", t)
+    if s: out["surface"] = s.group(1).strip()
+    return out
+
+def black_mountain_nh(get):
+    t = text(get("https://www.blackmt.com/conditions")); out = {}
+    (out["trailsOpen"],) = grab(r"(\d+) TRAILS OPEN", t, 1)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"(\d+)/(\d+) LIFTS OPEN", t, 1, 2)
+    if out["liftsOpen"] or out["trailsOpen"]:
+        _range(r'([\d.]+)(?:-([\d.]+))?" BASE', t, out)
+        (out["newSnow24hIn"],) = grab(r'([\d.]+)" NEW 24HR', t, 1)
+        s = re.search(r"Conditions: (.+?) Open:", t)
+        if s: out["surface"] = s.group(1).strip()
+    return out
+
+def mt_eustis(get):
+    t = text(get("https://www.mteustis.org/snow-report")); out = {}
+    m = re.search(r"\w+ (\w+ \d{1,2}, \d{4}) Mt\. Eustis", t)
+    if not m: return out
+    out["reportedOn"] = datetime.strptime(m.group(1), "%B %d, %Y").date(); out["sourceReportedAt"] = m.group(1)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"(\d+)/(\d+) Lifts", t, 1, 2)
+    out["trailsOpen"], out["trailsTotal"] = grab(r"(\d+)/(\d+) Trails", t, 1, 2)
+    return out
+
+lost_valley = lambda get: _stated(text(get("https://www.lostvalleyski.com/trails-conditions/")), r"Ski Area Not yet open", "Resort says: not yet open.")

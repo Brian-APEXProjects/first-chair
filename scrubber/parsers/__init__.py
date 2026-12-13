@@ -53,4 +53,5 @@ REGISTRY = {
     "cranmore-nh": ne.cranmore, "tenney-nh": ne.tenney, "mohawk-ct": ne.mohawk, "mount-southington-ct": ne.mount_southington,
     "mcintyre-nh": ne.mcintyre, "gunstock-nh": ne.gunstock, "pats-peak-nh": ne.pats_peak, "mt-abram-me": ne.mt_abram,
     "yawgoo-valley-ri": ne.yawgoo, "camden-snow-bowl-me": ne.camden,
+    "cannon-nh": ne.cannon, "black-mountain-nh": ne.black_mountain_nh, "mt-eustis-nh": ne.mt_eustis, "lost-valley-me": ne.lost_valley,
 }
