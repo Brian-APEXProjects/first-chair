@@ -2523,8 +2523,8 @@
           "url": "https://www.epicpass.com/"
         }
       ],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.attitash.com/-/aemasset/sitecore/attitash/maps/winter-2025-2026/20251226_AT_winter-trail_map_001.pdf",
+      "trailMapURL": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx",
       "websiteURL": "https://www.attitash.com/",
       "websiteKind": "official"
     },
@@ -2550,8 +2550,8 @@
           "url": "https://www.epicpass.com/"
         }
       ],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/winter-2025-2026/20251226_WC_winter-trail_map_001.pdf",
+      "trailMapURL": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx",
       "websiteURL": "https://www.skiwildcat.com/",
       "websiteKind": "official"
     },
@@ -2578,7 +2578,7 @@
         }
       ],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.mountsunapee.com/the-mountain/about-the-mountain/trail-maps.aspx",
       "websiteURL": "https://www.mountsunapee.com/",
       "websiteKind": "official"
     },
@@ -2605,7 +2605,7 @@
         }
       ],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.crotchedmtn.com/the-mountain/about-the-mountain/trail-maps.aspx",
       "websiteURL": "https://www.crotchedmtn.com/",
       "websiteKind": "official"
     },
@@ -2626,8 +2626,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://static.wixstatic.com/media/ff21a4_e8bb95ca1f6d4fb0964a440c96819a38~mv2.jpg",
+      "trailMapURL": "https://www.blackmt.com/trail-map",
       "websiteURL": "https://www.blackmt.com/",
       "websiteKind": "official"
     },
@@ -2648,8 +2648,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+      "trailMapURL": "https://www.brettonwoods.com/plan-visit/maps/",
       "websiteURL": "https://store.brettonwoods.com/",
       "websiteKind": "official"
     },
@@ -2692,8 +2692,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://cranmore.com/assets/images/Winter/2627_Cranmore_TrailMapGuide_digital2-1.png",
+      "trailMapURL": "https://cranmore.com/trail-map",
       "websiteURL": "https://cranmore.com/",
       "websiteKind": "official"
     },
@@ -2737,7 +2737,7 @@
       "state": "NH",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.gunstock.com/discover/resort-maps/",
       "websiteURL": "https://www.gunstock.com/",
       "websiteKind": "official"
     },
@@ -2763,8 +2763,8 @@
           "url": "https://www.ikonpass.com/"
         }
       ],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
+      "trailMapURL": "https://www.loonmtn.com/mountain-maps",
       "websiteURL": "https://www.loonmtn.com/",
       "websiteKind": "official"
     },
@@ -2785,8 +2785,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.mcintyreskiarea.com/wp-content/uploads/2026/12/mcintyre_trail_map2027_web.webp",
+      "trailMapURL": "https://www.mcintyreskiarea.com/hours-mountain-report/trail-map/",
       "websiteURL": "https://www.mcintyreskiarea.com/",
       "websiteKind": "official"
     },
@@ -2807,8 +2807,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.patspeak.com/wp-content/uploads/2026/02/Pats-Peak-Trail-Map.jpg",
+      "trailMapURL": "https://www.patspeak.com/the-mountain/mountain-info/trail-map/",
       "websiteURL": "https://www.patspeak.com/",
       "websiteKind": "official"
     },
@@ -2830,7 +2830,7 @@
       "state": "NH",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.raggedmountainresort.com/mountain-report-cams/#trails",
       "websiteURL": "https://www.raggedmountainresort.com/",
       "websiteKind": "official"
     },
@@ -2852,7 +2852,7 @@
       "state": "NH",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://skitenney.com/trail-map/",
       "websiteURL": "https://skitenney.com/",
       "websiteKind": "official"
     },
@@ -2874,7 +2874,7 @@
       "state": "NH",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.waterville.com/snow-report-maps",
       "websiteURL": "https://www.waterville.com/",
       "websiteKind": "official"
     },
@@ -2895,8 +2895,8 @@
       "proposed": "track",
       "state": "NH",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://images.squarespace-cdn.com/content/v1/651486c2cf0e630db2238cfb/8af5774c-e126-4a01-977d-6b7cb90c1852/Updated%2BTrail%2BMap%2B2022.jpeg",
+      "trailMapURL": "https://www.whaleback.com/trail-map",
       "websiteURL": "https://www.whaleback.com/",
       "websiteKind": "official"
     },
@@ -2918,7 +2918,7 @@
       "state": "NH",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://www.wolfeboronh.us/ImageRepository/Document?documentID=1017",
       "websiteURL": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
       "websiteKind": "official"
     },
@@ -2966,8 +2966,8 @@
           "url": "https://www.ikonpass.com/"
         }
       ],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/8ad2db78d3f78824464f9a42c6afb133aba85c31.pdf",
+      "trailMapURL": "https://www.sugarloaf.com/mountain-info#mountainmaps",
       "websiteURL": "https://www.sugarloaf.com/",
       "websiteKind": "official"
     },
@@ -2993,8 +2993,8 @@
           "url": "https://www.ikonpass.com/"
         }
       ],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf",
+      "trailMapURL": "https://www.sundayriver.com/resort-maps",
       "websiteURL": "https://www.sundayriver.com/",
       "websiteKind": "official"
     },
@@ -3015,8 +3015,8 @@
       "proposed": "track",
       "state": "ME",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.saddlebackmaine.com/wp-content/uploads/2026/12/SDLBK_TrailMap_2027_v4_compressed.pdf",
+      "trailMapURL": "https://www.saddlebackmaine.com/trail-maps/",
       "websiteURL": "https://www.saddlebackmaine.com/",
       "websiteKind": "official"
     },
@@ -3037,8 +3037,8 @@
       "proposed": "track",
       "state": "ME",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://cdn.sanity.io/files/k8yfdmw9/pleasant-mountain/d4f973b5816a3a2329cc00cc1f3d33c6375473a1.jpg",
+      "trailMapURL": "https://www.pleasantmountain.com/trail-map",
       "websiteURL": "https://www.pleasantmountain.com/",
       "websiteKind": "official"
     },
@@ -3081,8 +3081,8 @@
       "proposed": "track",
       "state": "ME",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://camdensnowbowl.com/wp-content/uploads/2025/06/Camden-Trail-Map-8x10-2025_3.pdf",
+      "trailMapURL": "https://camdensnowbowl.com/ski-trail-map/",
       "websiteURL": "https://camdensnowbowl.com/",
       "websiteKind": "official"
     },
@@ -3103,8 +3103,8 @@
       "proposed": "track",
       "state": "ME",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.mtabram.com/wp-content/uploads/2025/12/trail-map-winter-digital-resize-scaled-1.webp",
+      "trailMapURL": "https://www.mtabram.com/winter/trail-map/",
       "websiteURL": "https://www.mtabram.com/",
       "websiteKind": "official"
     },
@@ -3170,7 +3170,7 @@
       "state": "ME",
       "passes": [],
       "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapURL": "https://skibigmoose.com/trail-map",
       "websiteURL": "https://skibigmoose.com/",
       "websiteKind": "official"
     },
@@ -3191,8 +3191,8 @@
       "proposed": "track",
       "state": "CT",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://www.mohawkmtn.com/wp-content/uploads/2025/12/MohawkMtn-SkiMap_FIN-copy-Recovered-scaled.jpg",
+      "trailMapURL": "https://www.mohawkmtn.com/trail-map/",
       "websiteURL": "https://www.mohawkmtn.com/",
       "websiteKind": "official"
     },
@@ -3213,8 +3213,8 @@
       "proposed": "track",
       "state": "CT",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://skisundown.com/wp-content/uploads/2024/05/TrailMap-Graphic-2024-6x12-1.pdf",
+      "trailMapURL": "https://skisundown.com/plan-your-trip/trail-map-statistics/",
       "websiteURL": "https://skisundown.com/",
       "websiteKind": "official"
     },
@@ -3257,8 +3257,8 @@
       "proposed": "track",
       "state": "RI",
       "passes": [],
-      "trailMapFileURL": null,
-      "trailMapURL": null,
+      "trailMapFileURL": "https://yawgoo.com/wp-content/uploads/2025/12/Trail-Map-2025large-size-820.jpg",
+      "trailMapURL": "https://yawgoo.com/winter/about/",
       "websiteURL": "https://yawgoo.com/",
       "websiteKind": "official"
     }
