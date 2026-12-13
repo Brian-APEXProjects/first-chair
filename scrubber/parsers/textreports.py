@@ -106,3 +106,44 @@ def saskadena_six(get):
     trails = re.findall(r"(?:Easy|Intermediate|Advanced|Expert) [^:]{2,40}? (Open|Closed)\b", t)
     if trails: out.update(trailsOpen=trails.count("Open"), trailsTotal=len(trails))
     return out
+
+def bolton(get):
+    t = text(get("https://snow.boltonvalley.com/snow-report/snow/snow-report/")); out = {}
+    out["newSnow24hIn"], out["newSnow48hIn"] = grab(r'Snow Fall ([\d.]+) " Last 24 Hours ([\d.]+) " Last 48 Hours', t, 1, 2)
+    out["liftsOpen"], out["trailsOpen"] = grab(r"Conditions (\d+) Lifts Open (\d+) Trails Open", t, 1, 2)
+    _range(r'Trails Open ([\d.]+)(?: - ([\d.]+))? " Base Depth', t, out)
+    m = re.search(r'Base Depth (.+?) Primary Surface', t)
+    if m: out["surface"] = m.group(1).strip()
+    m = re.search(r"Snow Report Updated (\d{1,2}/\d{1,2}/\d{4}) (\d{1,2}:\d{2}[ap]m)", t)
+    if m:
+        d = datetime.strptime(f"{m.group(1)} {m.group(2)}", "%m/%d/%Y %I:%M%p")
+        out["reportedOn"] = d.date(); out["sourceReportedAt"] = d.strftime("%B %-d, %Y %-I:%M %p")
+    return out
+
+def jiminy(get):
+    import json
+    d = json.loads(get("https://api.jiminypeak.com/api/SnowReport")); r = d.get("Report") or {}; out = {}
+    is_open = lambda x: bool((x.get("Status") or {}).get("OpenDay") or (x.get("Status") or {}).get("OpenNight"))
+    lifts = [l for l in d.get("Lifts") or [] if l.get("Active", True)]
+    trails = [x for x in d.get("Trails") or [] if x.get("Active", True)]
+    if lifts: out.update(liftsOpen=sum(map(is_open, lifts)), liftsTotal=len(lifts))
+    if trails: out.update(trailsOpen=sum(map(is_open, trails)), trailsTotal=len(trails))
+    if r.get("NewSnowTimeFrame") == 24: out["newSnow24hIn"] = r.get("NewSnow")
+    if r.get("DepthMax"): out.update(baseDepthIn=r.get("DepthMin"), baseDepthMaxIn=r["DepthMax"] if r["DepthMax"] != r.get("DepthMin") else None)
+    if r.get("PrimarySurface") and r["PrimarySurface"] != "Closed": out["surface"] = r["PrimarySurface"]
+    if r.get("UpdatedOn"):
+        u = datetime.fromisoformat(r["UpdatedOn"][:19])
+        out["reportedOn"] = u.date(); out["sourceReportedAt"] = u.strftime("%B %-d, %Y %-I:%M %p")
+    return out
+
+def _skicny(name):
+    def parse(get):
+        t = text(get("https://www.skicny.com/")); out = {}
+        m = re.search(name + r" Ski Report Date effective: (\w+ \d{1,2}, \d{4}).*?Trails Open (\d+) Lifts open day / night (\d+) / (\d+)", t)
+        if m:
+            out["reportedOn"] = datetime.strptime(m.group(1), "%b %d, %Y").date()
+            out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
+            out["trailsOpen"] = int(m.group(2)); out["liftsOpen"] = max(int(m.group(3)), int(m.group(4)))
+        return out
+    return parse
+labrador, song = _skicny("Labrador"), _skicny("Song")
