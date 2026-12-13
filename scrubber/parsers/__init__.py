@@ -64,3 +64,9 @@ for _region, _areas in _SANY.items():
     for _id, _name in _areas.items():
         assert _id not in REGISTRY, _id
         REGISTRY[_id] = (lambda region, name: lambda get: iskiny.parse(get, region, name))(_region, _name)
+
+# Vermont areas with no readable report of their own: what they send Ski Vermont.
+from . import skivermont
+for _id, _name in {"stratton-vt": "Stratton", "sugarbush-vt": "Sugarbush", "smugglers-notch-vt": "Smugglers\u2019 Notch Resort",
+                   "magic-vt": "Magic Mountain", "middlebury-snowbowl-vt": "Middlebury Snowbowl", "quechee-vt": "Quechee"}.items():
+    REGISTRY[_id] = (lambda name: lambda get: skivermont.parse(get, name))(_name)
