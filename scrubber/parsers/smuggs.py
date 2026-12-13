@@ -18,5 +18,5 @@ def parse(get):
     if m:
         d = datetime.strptime(m.group(1), "%m/%d/%Y %I:%M %p")
         out["sourceReportedAt"] = d.strftime("%B %-d, %Y %-I:%M %p")
-        out["snowReportedOn"] = d.date()
+        out["reportedOn"] = d.date()
     return out

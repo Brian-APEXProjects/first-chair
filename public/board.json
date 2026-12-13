@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardDate": "2026-12-12",
-  "generatedAt": "2026-12-13T00:30:32Z",
+  "generatedAt": "2026-12-13T00:34:26Z",
   "coverageNote": "86 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season",
   "resorts": [
     {
@@ -26,7 +26,7 @@
       "passAffiliation": "Ikon",
       "sourceURL": "https://killington.com/mountain-report",
       "buyTicketsURL": "https://killington.com/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "November 29, 2026 5:45 AM",
       "statusNote": "Source's snow report is dated; snowfall not shown."
@@ -53,7 +53,7 @@
       "passAffiliation": "Ikon",
       "sourceURL": "https://picomountain.com/mountain-report",
       "buyTicketsURL": "https://picomountain.com/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "November 29, 2026 5:45 AM",
       "statusNote": "Source's snow report is dated; snowfall not shown."
@@ -80,7 +80,7 @@
       "passAffiliation": "Epic",
       "sourceURL": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 12, 2026 at 3:19 PM EST",
       "statusNote": null
@@ -107,7 +107,7 @@
       "passAffiliation": "Epic",
       "sourceURL": "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
       "buyTicketsURL": "https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 03, 2026 at 7:55 AM EST",
       "statusNote": "Source's snow report is dated; snowfall not shown."
@@ -134,7 +134,7 @@
       "passAffiliation": "Epic",
       "sourceURL": "https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx",
       "buyTicketsURL": "https://www.mountsnow.com/plan-your-trip/lift-access/tickets.aspx",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 12, 2026 at 6:40 AM EST",
       "statusNote": null
@@ -161,7 +161,7 @@
       "passAffiliation": "Ikon",
       "sourceURL": "https://www.stratton.com/the-mountain/mountain-report",
       "buyTicketsURL": "https://www.stratton.com/plan-your-trip/lift-tickets-season-pass",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -188,7 +188,7 @@
       "passAffiliation": "Ikon",
       "sourceURL": "https://www.sugarbush.com/mountain/conditions",
       "buyTicketsURL": "https://www.sugarbush.com/plan-your-trip/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -215,7 +215,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://digital.jaypeakresort.com/conditions/snow-report/",
       "buyTicketsURL": "https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": null
@@ -242,7 +242,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.smuggs.com/conditions/winter-report/",
       "buyTicketsURL": "https://www.smuggs.com/tickets-passes/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 12, 2026 4:53 PM",
       "statusNote": null
@@ -269,7 +269,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.madriverglen.com/conditions/",
       "buyTicketsURL": "https://www.madriverglen.com/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": null
@@ -296,7 +296,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/",
       "buyTicketsURL": "https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -305,6 +305,33 @@
       "id": "burke-vt",
       "name": "Burke Mountain",
       "town": "East Burke",
+      "state": "VT",
+      "status": "open",
+      "trailsOpen": 3,
+      "trailsTotal": 41,
+      "liftsOpen": 1,
+      "liftsTotal": 5,
+      "newSnow24hIn": 0,
+      "newSnow48hIn": 0,
+      "baseDepthIn": 0,
+      "baseDepthMaxIn": 24,
+      "surface": null,
+      "ticketPriceUSD": null,
+      "ticketPriceType": "unverified",
+      "ticketPriceCheckedDate": null,
+      "discounts": [],
+      "passAffiliation": "Indy",
+      "sourceURL": "https://skiburke.com/the-mountain/weather-conditions",
+      "buyTicketsURL": "https://www.skiburke.com/tickets-passes/winter-day-tickets",
+      "updatedAt": "2026-12-13T00:34:26Z",
+      "stale": false,
+      "sourceReportedAt": "December 11, 2026",
+      "statusNote": null
+    },
+    {
+      "id": "bromley-vt",
+      "name": "Bromley",
+      "town": "Peru",
       "state": "VT",
       "status": "notReported",
       "trailsOpen": null,
@@ -320,40 +347,13 @@
       "ticketPriceType": "unverified",
       "ticketPriceCheckedDate": null,
       "discounts": [],
-      "passAffiliation": "Indy",
-      "sourceURL": "https://skiburke.com/the-mountain/weather-conditions",
-      "buyTicketsURL": "https://www.skiburke.com/tickets-passes/winter-day-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
-      "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
-    },
-    {
-      "id": "bromley-vt",
-      "name": "Bromley",
-      "town": "Peru",
-      "state": "VT",
-      "status": "closed",
-      "trailsOpen": 0,
-      "trailsTotal": 48,
-      "liftsOpen": 0,
-      "liftsTotal": 8,
-      "newSnow24hIn": null,
-      "newSnow48hIn": null,
-      "baseDepthIn": null,
-      "baseDepthMaxIn": null,
-      "surface": null,
-      "ticketPriceUSD": null,
-      "ticketPriceType": "unverified",
-      "ticketPriceCheckedDate": null,
-      "discounts": [],
       "passAffiliation": null,
       "sourceURL": "https://bromley.com/snow-report",
       "buyTicketsURL": "https://bromley.com/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 9, 2026 12:45 PM",
-      "statusNote": "Source's snow report is dated; snowfall not shown."
+      "statusNote": "Source's latest report is dated Dec 9, 2026; not shown as current."
     },
     {
       "id": "magic-vt",
@@ -377,7 +377,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.magicmtn.com/snow-report",
       "buyTicketsURL": "https://www.magicmtn.com/lift-ticket-info",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -404,7 +404,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://middleburysnowbowl.com/mountain-info/",
       "buyTicketsURL": "https://middleburysnowbowl.com/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -431,7 +431,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://saskadenasix.com/the-mountain/conditions",
       "buyTicketsURL": "https://www.saskadenasix.com/winter/lift-tickets-passes",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -458,7 +458,7 @@
       "passAffiliation": null,
       "sourceURL": "https://cochranskiarea.com/schedule-2/",
       "buyTicketsURL": "https://cochranskiarea.com/tickets-passes/tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -485,7 +485,7 @@
       "passAffiliation": null,
       "sourceURL": "https://northeastslopes.org/",
       "buyTicketsURL": "https://northeastslopes.org/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -512,7 +512,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.skilyndon.com/",
       "buyTicketsURL": "http://www.skilyndon.com/skiing-and-riding/tickets-and-passes/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -539,7 +539,7 @@
       "passAffiliation": null,
       "sourceURL": "https://quecheeclub.com/web/pages/skiquechee",
       "buyTicketsURL": "https://quecheeclub.com/season-passes-and-daily-rates",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -566,7 +566,7 @@
       "passAffiliation": null,
       "sourceURL": "https://brattleboro.gov/snow-sports",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -593,7 +593,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.hermitageclub.com/mountain",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -620,7 +620,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.ascutneyoutdoors.org/skiing/",
       "buyTicketsURL": "https://www.ascutneyoutdoors.org/skiing/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -647,7 +647,7 @@
       "passAffiliation": null,
       "sourceURL": "https://stalbansvt.myrec.com/info/activities/program_details.aspx?ProgramID=21613",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -674,7 +674,7 @@
       "passAffiliation": null,
       "sourceURL": "https://rockbf.org/recreation-1",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -701,7 +701,7 @@
       "passAffiliation": null,
       "sourceURL": "https://newenglandskihistory.com/Vermont/harringtonhill.php",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -711,16 +711,16 @@
       "name": "Wachusett Mountain",
       "town": "Princeton",
       "state": "MA",
-      "status": "closed",
-      "trailsOpen": 0,
+      "status": "notReported",
+      "trailsOpen": null,
       "trailsTotal": null,
-      "liftsOpen": 0,
+      "liftsOpen": null,
       "liftsTotal": null,
       "newSnow24hIn": null,
       "newSnow48hIn": null,
       "baseDepthIn": null,
       "baseDepthMaxIn": null,
-      "surface": "Machine Groomed",
+      "surface": null,
       "ticketPriceUSD": null,
       "ticketPriceType": "unverified",
       "ticketPriceCheckedDate": null,
@@ -728,10 +728,10 @@
       "passAffiliation": null,
       "sourceURL": "https://www.wachusett.com/the-mountain/your-visit/snow-report/",
       "buyTicketsURL": "https://www.wachusett.com/tickets-passes/lift-tickets/daily-lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "Thursday, 12:54 PM",
-      "statusNote": null
+      "statusNote": "Source's latest report is dated Dec 10, 2026; not shown as current."
     },
     {
       "id": "jiminy-peak-ma",
@@ -755,7 +755,7 @@
       "passAffiliation": "Ikon (bonus mountain, 2 days)",
       "sourceURL": "https://www.jiminypeak.com/",
       "buyTicketsURL": "https://www.jiminypeak.com/skiing-riding/tickets-passes/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -782,7 +782,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://berkshireeast.com/winter/mountain-conditions",
       "buyTicketsURL": "https://berkshireeast.com/winter/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -792,10 +792,10 @@
       "name": "Ski Butternut",
       "town": "Great Barrington",
       "state": "MA",
-      "status": "notReported",
-      "trailsOpen": null,
+      "status": "closed",
+      "trailsOpen": 0,
       "trailsTotal": null,
-      "liftsOpen": null,
+      "liftsOpen": 0,
       "liftsTotal": null,
       "newSnow24hIn": null,
       "newSnow48hIn": null,
@@ -809,10 +809,10 @@
       "passAffiliation": "Ikon (bonus mountain, 2 days)",
       "sourceURL": "https://skibutternut.com/the-mountain/trails-conditions/condition-report",
       "buyTicketsURL": "https://skibutternut.com/tickets-passes/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "statusNote": null
     },
     {
       "id": "bousquet-ma",
@@ -836,7 +836,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://bousquetmountain.com/",
       "buyTicketsURL": "https://bousquetmountain.com/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -846,8 +846,8 @@
       "name": "Nashoba Valley",
       "town": "Westford",
       "state": "MA",
-      "status": "notReported",
-      "trailsOpen": null,
+      "status": "closed",
+      "trailsOpen": 0,
       "trailsTotal": null,
       "liftsOpen": null,
       "liftsTotal": null,
@@ -863,10 +863,10 @@
       "passAffiliation": null,
       "sourceURL": "https://skinashoba.com/snow_report/",
       "buyTicketsURL": "https://skinashoba.com/product-category/tickets/ski-lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "sourceReportedAt": "Page reads: closed for the season",
+      "statusNote": null
     },
     {
       "id": "blue-hills-ma",
@@ -890,7 +890,7 @@
       "passAffiliation": null,
       "sourceURL": "https://bluehillsboston.com/know-before-you-go/",
       "buyTicketsURL": "https://bluehillsboston.com/season-passes/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -917,10 +917,10 @@
       "passAffiliation": null,
       "sourceURL": "https://skibradford.com/snow-report/",
       "buyTicketsURL": "https://skibradford.com/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "sourceReportedAt": "March 15, 2026",
+      "statusNote": "Source's latest report is dated Mar 15, 2026; not shown as current."
     },
     {
       "id": "ski-ward-ma",
@@ -944,10 +944,10 @@
       "passAffiliation": null,
       "sourceURL": "https://skiward.com/mountain-info/conditions/",
       "buyTicketsURL": "https://skiward.com/tickets-rentals/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "sourceReportedAt": "March 16, 2026",
+      "statusNote": "Source's latest report is dated Mar 16, 2026; not shown as current."
     },
     {
       "id": "otis-ridge-ma",
@@ -971,7 +971,7 @@
       "passAffiliation": null,
       "sourceURL": "https://otisridge.com/conditions/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -998,7 +998,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.newenglandskihistory.com/Massachusetts/mtgreylockskiclub.php",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1025,7 +1025,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.whiteface.com/mountain/conditions",
       "buyTicketsURL": "https://whiteface.com/tickets/lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1052,7 +1052,7 @@
       "passAffiliation": null,
       "sourceURL": "https://goremountain.com/",
       "buyTicketsURL": "https://goremountain.com/tickets-passes/winter-lift-tickets/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1079,7 +1079,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.belleayre.com/mountain/conditions-1/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1106,7 +1106,7 @@
       "passAffiliation": "Epic",
       "sourceURL": "https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": "December 12, 2026 at 5:35 PM EST",
       "statusNote": null
@@ -1116,16 +1116,16 @@
       "name": "Windham Mountain Club",
       "town": "Windham",
       "state": "NY",
-      "status": "notReported",
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "liftsOpen": null,
-      "liftsTotal": null,
+      "status": "closed",
+      "trailsOpen": 0,
+      "trailsTotal": 54,
+      "liftsOpen": 0,
+      "liftsTotal": 9,
       "newSnow24hIn": null,
       "newSnow48hIn": null,
-      "baseDepthIn": null,
+      "baseDepthIn": 12,
       "baseDepthMaxIn": null,
-      "surface": null,
+      "surface": "Corn Snow",
       "ticketPriceUSD": null,
       "ticketPriceType": "unverified",
       "ticketPriceCheckedDate": null,
@@ -1133,10 +1133,10 @@
       "passAffiliation": null,
       "sourceURL": "https://windhammountain.com/home",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "sourceReportedAt": "December 13, 2026 12:32 AM",
+      "statusNote": null
     },
     {
       "id": "plattekill-ny",
@@ -1160,10 +1160,10 @@
       "passAffiliation": null,
       "sourceURL": "https://plattekill.com/trail-report",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
-      "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "sourceReportedAt": "November 28, 2026",
+      "statusNote": "Source's latest report is dated Nov 28, 2026; not shown as current."
     },
     {
       "id": "holiday-mountain-ny",
@@ -1187,7 +1187,7 @@
       "passAffiliation": null,
       "sourceURL": "https://skiholidaymtn.com/events/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1214,7 +1214,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://catamountski.com/winter/mountain-conditions",
       "buyTicketsURL": "https://catamountski.com/winter/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1241,7 +1241,7 @@
       "passAffiliation": null,
       "sourceURL": "https://mtpeter.com/rates-pricing/",
       "buyTicketsURL": "https://shop.mtpeter.com/lifttickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1268,7 +1268,7 @@
       "passAffiliation": null,
       "sourceURL": "https://thunderridgeski.com/the-mountain/hours-of-operation/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1295,7 +1295,7 @@
       "passAffiliation": null,
       "sourceURL": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1322,7 +1322,7 @@
       "passAffiliation": null,
       "sourceURL": "https://villaroma.com/ski-snowboard",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1349,7 +1349,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.indyskipass.com/our-resorts/west-mountain",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1376,7 +1376,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.willardmountain.com/faq",
       "buyTicketsURL": "https://www.willardmountain.com/season-special-passes",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1403,7 +1403,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.mapleskiridge.com/season-passes",
       "buyTicketsURL": "https://www.mapleskiridge.com/season-passes",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1430,7 +1430,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.nelsap.org/ny/venture.html",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1457,7 +1457,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.iskiny.com/mountains/royal-mt",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1484,7 +1484,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.adktaste.com/blog/adirondack-ski-season-outlook",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1511,7 +1511,7 @@
       "passAffiliation": null,
       "sourceURL": "https://mccauleyny.com/",
       "buyTicketsURL": "https://mccauleyny.com/tickets.html",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1538,7 +1538,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.iskiny.com/mountains/titus-mt/",
       "buyTicketsURL": "https://www.titusmountain.com/rates",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1565,7 +1565,7 @@
       "passAffiliation": null,
       "sourceURL": "https://saranaclakeny.gov/mt-pisgah/",
       "buyTicketsURL": "https://saranaclakeny.gov/mt-pisgah/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1592,7 +1592,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.beartownskiarea.com/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1619,7 +1619,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.chesterwcny.gov/dynamite-hill",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1646,7 +1646,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.adksports.com/2025-11-alpine-skiing-and-riding",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1673,7 +1673,7 @@
       "passAffiliation": null,
       "sourceURL": "https://newcombny.gov/newcomb-ski-slope",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1700,7 +1700,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1727,7 +1727,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://snowridge.com",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1754,7 +1754,7 @@
       "passAffiliation": null,
       "sourceURL": "https://woodsvalleyskiarea.com/",
       "buyTicketsURL": "https://woodsvalleyskiarea.com/?p=1152",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1781,7 +1781,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.wktv.com/news/entertainment/uticas-val-bialas-ski-hill-and-ice-rink-dates-hours-for-upcoming-season/article_00e5ac2e-5623-48f4-8dbf-d0c2afa7759d.html",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1808,7 +1808,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.skidryhill.com/season-passes",
       "buyTicketsURL": "https://www.skidryhill.com/season-passes",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1835,7 +1835,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.greekpeak.net/ski-ride/current-conditions",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1862,7 +1862,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.skicny.com/daily-lift-tickets",
       "buyTicketsURL": "https://www.skicny.com/daily-lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1889,7 +1889,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.skicny.com/daily-lift-tickets",
       "buyTicketsURL": "https://www.skicny.com/daily-lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1916,7 +1916,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://skicaz.com/membership/",
       "buyTicketsURL": "https://skicaz.com/indy-pass/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1943,7 +1943,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.indyskipass.com/our-resorts/skaneateles-ski-club",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1970,7 +1970,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.iskiny.com/mountains/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -1997,7 +1997,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.bristolmountain.com/operating-hours/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2024,7 +2024,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass",
       "buyTicketsURL": "https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2051,7 +2051,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://swain.com/lift-tickets",
       "buyTicketsURL": "https://swain.com/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2078,7 +2078,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www.onthesnow.com/new-york/brantling-ski-slopes/ski-resort",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2105,7 +2105,7 @@
       "passAffiliation": null,
       "sourceURL": "https://swain.com/powder-mills/",
       "buyTicketsURL": "https://swain.com/powder-mills/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2132,7 +2132,7 @@
       "passAffiliation": null,
       "sourceURL": "https://swain.com/northampton",
       "buyTicketsURL": "https://swain.com/northampton",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2159,7 +2159,7 @@
       "passAffiliation": null,
       "sourceURL": "https://holidayvalley.com/lift-tickets",
       "buyTicketsURL": "https://holidayvalley.com/lift-tickets",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2186,7 +2186,7 @@
       "passAffiliation": null,
       "sourceURL": "https://holimont.com/resources/snow-report/",
       "buyTicketsURL": "https://holimont.com/explore/tickets-and-passes/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2213,7 +2213,7 @@
       "passAffiliation": null,
       "sourceURL": "https://kbski.com/snow-report",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2240,7 +2240,7 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.buffaloskicenter.com/history/",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2250,13 +2250,13 @@
       "name": "Peek'n Peak",
       "town": "Clymer",
       "state": "NY",
-      "status": "notReported",
-      "trailsOpen": null,
-      "trailsTotal": null,
-      "liftsOpen": null,
-      "liftsTotal": null,
-      "newSnow24hIn": null,
-      "newSnow48hIn": null,
+      "status": "closed",
+      "trailsOpen": 0,
+      "trailsTotal": 26,
+      "liftsOpen": 0,
+      "liftsTotal": 9,
+      "newSnow24hIn": 0,
+      "newSnow48hIn": 0,
       "baseDepthIn": null,
       "baseDepthMaxIn": null,
       "surface": null,
@@ -2267,10 +2267,10 @@
       "passAffiliation": "Indy",
       "sourceURL": "https://www.pknpk.com/winter-adventures/winter-rates/",
       "buyTicketsURL": "https://www.pknpk.com/winter-adventures/winter-rates/",
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
-      "statusNote": "No automated source yet; check the resort's page."
+      "statusNote": null
     },
     {
       "id": "emery-park-ny",
@@ -2294,7 +2294,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www3.erie.gov/parks/winter-sports-activities",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."
@@ -2321,7 +2321,7 @@
       "passAffiliation": null,
       "sourceURL": "https://www3.erie.gov/parks/chestnut-ridge-winter-activities",
       "buyTicketsURL": null,
-      "updatedAt": "2026-12-13T00:30:32Z",
+      "updatedAt": "2026-12-13T00:34:26Z",
       "stale": false,
       "sourceReportedAt": null,
       "statusNote": "No automated source yet; check the resort's page."

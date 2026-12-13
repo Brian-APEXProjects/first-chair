@@ -48,6 +48,13 @@ def scrub_area(area, previous, now, board_date, parsers, get):
         return blank_row(area, now, "Source could not be read today."), f"failed, no previous row: {type(e).__name__}: {e}"
     row = blank_row(area, now, None)
     snow_day = data.pop("snowReportedOn", None)
+    report_day = data.pop("reportedOn", None)
+    if report_day and (board_date - report_day).days > 1:
+        # The source's whole report is old (often last season's, left up). Showing its numbers as
+        # today's would be carrying data forward, so the row is "not reported" with the reason.
+        row = blank_row(area, now, f"Source's latest report is dated {report_day.strftime('%b %-d, %Y')}; not shown as current.")
+        row["sourceReportedAt"] = data.get("sourceReportedAt")
+        return row, f"source report dated {report_day.isoformat()}, treated as not reported"
     row.update({k: v for k, v in data.items() if k in row})
     if snow_day and (board_date - snow_day).days > 1:
         # The source's own report is older than yesterday: its snowfall figures are not "new snow" today.

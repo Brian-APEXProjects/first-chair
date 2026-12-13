@@ -1,4 +1,6 @@
 import re
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from . import text, grab
 
 URL = "https://www.wachusett.com/the-mountain/your-visit/snow-report/"
@@ -14,5 +16,12 @@ def parse(get):
     m = re.search(r"PRIMARY: (.+?) SECONDARY", t)
     if m: out["surface"] = m.group(1).strip()
     m = re.search(r"LAST UPDATED: (\w+, [\d:]+ [AP]M)", t)
-    if m: out["sourceReportedAt"] = m.group(1)
+    if m:
+        out["sourceReportedAt"] = m.group(1)
+        # Only a weekday is printed; resolve it to the most recent such day (today included).
+        days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+        wd = m.group(1).split(",")[0].lower()
+        if wd in days:
+            today = datetime.now(ZoneInfo("America/New_York")).date()
+            out["reportedOn"] = today - timedelta(days=(today.weekday() - days.index(wd)) % 7)
     return out

@@ -67,14 +67,14 @@
   },
   {
     "id": "burke-vt",
-    "outcome": "noParser",
-    "status": "notReported",
+    "outcome": "ok",
+    "status": "open",
     "stale": false
   },
   {
     "id": "bromley-vt",
-    "outcome": "ok",
-    "status": "closed",
+    "outcome": "source report dated 2026-12-09, treated as not reported",
+    "status": "notReported",
     "stale": false
   },
   {
@@ -157,8 +157,8 @@
   },
   {
     "id": "wachusett-ma",
-    "outcome": "ok",
-    "status": "closed",
+    "outcome": "source report dated 2026-12-10, treated as not reported",
+    "status": "notReported",
     "stale": false
   },
   {
@@ -175,8 +175,8 @@
   },
   {
     "id": "butternut-ma",
-    "outcome": "noParser",
-    "status": "notReported",
+    "outcome": "ok",
+    "status": "closed",
     "stale": false
   },
   {
@@ -187,8 +187,8 @@
   },
   {
     "id": "nashoba-valley-ma",
-    "outcome": "noParser",
-    "status": "notReported",
+    "outcome": "ok",
+    "status": "closed",
     "stale": false
   },
   {
@@ -199,13 +199,13 @@
   },
   {
     "id": "ski-bradford-ma",
-    "outcome": "noParser",
+    "outcome": "source report dated 2026-03-15, treated as not reported",
     "status": "notReported",
     "stale": false
   },
   {
     "id": "ski-ward-ma",
-    "outcome": "noParser",
+    "outcome": "source report dated 2026-03-16, treated as not reported",
     "status": "notReported",
     "stale": false
   },
@@ -247,13 +247,13 @@
   },
   {
     "id": "windham-ny",
-    "outcome": "noParser",
-    "status": "notReported",
+    "outcome": "ok",
+    "status": "closed",
     "stale": false
   },
   {
     "id": "plattekill-ny",
-    "outcome": "noParser",
+    "outcome": "source report dated 2026-11-28, treated as not reported",
     "status": "notReported",
     "stale": false
   },
@@ -499,8 +499,8 @@
   },
   {
     "id": "peek-n-peak-ny",
-    "outcome": "noParser",
-    "status": "notReported",
+    "outcome": "ok",
+    "status": "closed",
     "stale": false
   },
   {

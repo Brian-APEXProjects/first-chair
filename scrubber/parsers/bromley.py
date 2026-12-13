@@ -19,5 +19,5 @@ def parse(get):
     if e.get("dateUpdated"):
         d = datetime.fromisoformat(e["dateUpdated"])
         out["sourceReportedAt"] = d.strftime("%B %-d, %Y %-I:%M %p")
-        out["snowReportedOn"] = d.date()
+        out["reportedOn"] = d.date()
     return out

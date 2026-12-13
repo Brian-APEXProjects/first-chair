@@ -1,0 +1,93 @@
+"""Smaller areas whose snow report is plain text on the page. Each returns reportedOn when the page
+prints a report date, so run.py can refuse to show an old report as today's conditions."""
+import re
+from datetime import datetime, date, timedelta
+from . import text, grab
+
+def _range(pattern, t, out):
+    lo, hi = grab(pattern, t, 1, 2)
+    if lo is not None: out.update(baseDepthIn=lo, baseDepthMaxIn=hi if hi != lo else None)
+
+def burke(get):
+    t = text(get("https://skiburke.com/the-mountain/weather-conditions")); out = {}
+    out["newSnow24hIn"], out["newSnow48hIn"] = grab(r'([\d.]+)" 1 Day ([\d.]+)" 2 Days', t, 1, 2)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"(\d+)/(\d+) Lifts", t, 1, 2)
+    out["trailsOpen"], out["trailsTotal"] = grab(r"(\d+)/(\d+) Trails", t, 1, 2)
+    _range(r'([\d.]+)(?:-([\d.]+))?" Base Depth', t, out)
+    m = re.search(r"(?!N/A)([A-Z][A-Za-z ]+?) Snow Surface", t)
+    if m and "N/A" not in t[max(0, m.start() - 5):m.end()]: out["surface"] = m.group(1).strip()
+    m = re.search(r"Snow Report Updated \w+, (\w+)\.? (\d{1,2}), (\d{4})", t)
+    if m:
+        out["reportedOn"] = datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3)}", "%b %d %Y").date()
+        out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
+    return out
+
+def windham(get):
+    t = text(get("https://windhammountain.com/home")); out = {}
+    out["trailsOpen"], out["trailsTotal"] = grab(r"Trails Open (\d+)/(\d+)", t, 1, 2)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"Lifts Open (\d+)/(\d+)", t, 1, 2)
+    _range(r'Base Depth ([\d.]+)(?:\s*-\s*([\d.]+))?"', t, out)
+    m = re.search(r"Primary Surface (.+?) Secondary Surface", t)
+    if m: out["surface"] = m.group(1).strip()
+    m = re.search(r"(\w+ \d{1,2}, \d{4}) - ([\d:]+ [AP]M) \w+ \d+°F Trails Open", t)
+    if m:
+        out["reportedOn"] = datetime.strptime(m.group(1), "%B %d, %Y").date()
+        out["sourceReportedAt"] = f"{m.group(1)} {m.group(2)}"
+    return out
+
+def peek_n_peak(get):
+    t = text(get("https://www.pknpk.com/winter-adventures/winter-rates/")); out = {}
+    out["newSnow24hIn"], out["newSnow48hIn"] = grab(r"Snowfall 24 Hr ([\d.]+) IN\. 48 Hr ([\d.]+) IN\.", t, 1, 2)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"(\d+) / (\d+) Open Lifts", t, 1, 2)
+    out["trailsOpen"], out["trailsTotal"] = grab(r"(\d+) / (\d+) Open Trails", t, 1, 2)
+    _range(r"Base Depth ([\d.]+)(?:\s*-\s*([\d.]+))? IN\.", t, out)
+    return out
+
+def nashoba(get):
+    t = text(get("https://skinashoba.com/snow_report/")); out = {}
+    if re.search(r"Open Terrain CLOSED FOR SEASON", t, re.I):
+        out["trailsOpen"] = 0
+        out["sourceReportedAt"] = "Page reads: closed for the season"
+    return out
+
+def bradford(get):
+    t = text(get("https://skibradford.com/snow-report/")); out = {}
+    out["trailsOpen"], = grab(r"Total Trails Open (\d+)", t, 1)
+    out["liftsOpen"], = grab(r"Total Lifts Open (\d+)", t, 1)
+    _range(r'Base ([\d.]+)"(?: - ([\d.]+)")?', t, out)
+    m = re.search(r"Surface Condition (.+?) Base", t)
+    if m: out["surface"] = m.group(1).strip()
+    m = re.search(r"Snow Report Date (\d{4}-\d{2}-\d{2})", t)
+    if m:
+        out["reportedOn"] = date.fromisoformat(m.group(1))
+        out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
+    return out
+
+def ski_ward(get):
+    t = text(get("https://skiward.com/mountain-info/conditions/")); out = {}
+    out["trailsOpen"], out["trailsTotal"] = grab(r"Open Terrain : (\d+) of (\d+) trails", t, 1, 2)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"Lifts Open : (\d+)/(\d+)", t, 1, 2)
+    _range(r'Average Base Depth : ([\d.]+)"(?: [-–] ([\d.]+)")?', t, out)
+    m = re.search(r"Primary surface: (.+?) Average Base", t)
+    if m: out["surface"] = m.group(1).strip()
+    m = re.search(r"Day of Report : (\d{1,2} \w+ \d{4})", t)
+    if m:
+        out["reportedOn"] = datetime.strptime(m.group(1), "%d %B %Y").date()
+        out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
+    return out
+
+def butternut(get):
+    t = text(get("https://skibutternut.com/the-mountain/trails-conditions/condition-report")); out = {}
+    out["trailsOpen"], out["liftsOpen"] = grab(r"Trails: (\d+) Lifts: (\d+)", t, 1, 2)
+    _range(r'Base Depth: ([\d.]+)(?:\s*-\s*([\d.]+))?', t, out)
+    return out
+
+def plattekill(get):
+    t = text(get("https://plattekill.com/trail-report")); out = {}
+    out["trailsOpen"], out["liftsOpen"] = grab(r"(\d+) Trails (\d+) Lifts", t, 1, 2)
+    out["newSnow24hIn"], = grab(r'([\d.]+)" LAST 24 HOURS', t, 1)
+    m = re.search(r"Report for: (\d{1,2}/\d{1,2}/\d{4})", t)
+    if m:
+        out["reportedOn"] = datetime.strptime(m.group(1), "%m/%d/%Y").date()
+        out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
+    return out
