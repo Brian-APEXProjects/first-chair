@@ -1,0 +1,620 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DE4E6E4BB5EC2D8A897254F /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */; };
+		30103B3D7BAB1F5E9809BF68 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D80C0F2B821A3D5C878894 /* BoardView.swift */; };
+		36E4C9420C7C965AA9C878D9 /* ResortDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */; };
+		39449CB6A5BD0A8857D45880 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E5F0DACEC9E16615ABC206 /* Board.swift */; };
+		6E7DC0E4E0D15FA585195F24 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24D43D01A6AC7A48669438C6 /* Components.swift */; };
+		8243C591C40C90F014689047 /* BoardQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447370D8186277032F869B0F /* BoardQuery.swift */; };
+		85FB620112210DC9CC20C9B8 /* ResortRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35DF435A173666BEA04E8533 /* ResortRow.swift */; };
+		90BE57B461519AD72ABC856C /* BoardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0276D7DEC095109A8558C530 /* BoardStore.swift */; };
+		988A728BD3B92CF12EBD2E34 /* BoardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0276D7DEC095109A8558C530 /* BoardStore.swift */; };
+		9EF1C395F54D722039904444 /* FirstChairWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C4C663FBC50177828D403998 /* BoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929B3C9BC713CBE206913449 /* BoardTests.swift */; };
+		C5C75B52D5A8149200971542 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */; };
+		C9C4D024E3BD259B576726B6 /* FirstChairApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60F068B3CD44BC97C34EA918 /* FirstChairApp.swift */; };
+		CD8926A869273DF3520BD202 /* ResortDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */; };
+		D3A3708A324FB878EE6D11ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */; };
+		D409934EEF6ECBF0197F3029 /* FirstChairWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */; };
+		D4717C9EC5FA7AA7F57E82A1 /* BoardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */; };
+		E918246B33EEE71CDFAB7858 /* BoardQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447370D8186277032F869B0F /* BoardQuery.swift */; };
+		F5649F8192E3FE9B2B5975E9 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E5F0DACEC9E16615ABC206 /* Board.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		68ED5859813B11A25F29CF9F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B7F1C11420236A28F9FCE6E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 646CB82295447C258694108C;
+			remoteInfo = FirstChairWidget;
+		};
+		B20A575A4CDB8180394D43AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2B7F1C11420236A28F9FCE6E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6F04E88BD48CDBD59DB3C702;
+			remoteInfo = FirstChair;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D595F43CAFB19A6A586EFFB5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9EF1C395F54D722039904444 /* FirstChairWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0276D7DEC095109A8558C530 /* BoardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardStore.swift; sourceTree = "<group>"; };
+		1D201489C0C06A916F9BD777 /* FirstChair.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FirstChair.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		24D43D01A6AC7A48669438C6 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		2B0AF16FB14FEFB0F1B2EC1E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		35DF435A173666BEA04E8533 /* ResortRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortRow.swift; sourceTree = "<group>"; };
+		39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortDetailView.swift; sourceTree = "<group>"; };
+		3CD47DD836ED2DD1CD067EA0 /* FirstChair.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FirstChair.entitlements; sourceTree = "<group>"; };
+		447370D8186277032F869B0F /* BoardQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardQuery.swift; sourceTree = "<group>"; };
+		47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResortDisplay.swift; sourceTree = "<group>"; };
+		60F068B3CD44BC97C34EA918 /* FirstChairApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairApp.swift; sourceTree = "<group>"; };
+		7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairWidget.swift; sourceTree = "<group>"; };
+		929B3C9BC713CBE206913449 /* BoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardTests.swift; sourceTree = "<group>"; };
+		9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardViewModel.swift; sourceTree = "<group>"; };
+		B0F38417E57568300D2C09CA /* FirstChairTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FirstChairTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C0D80C0F2B821A3D5C878894 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		E9E5F0DACEC9E16615ABC206 /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
+		EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FirstChairWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F09AD27FE74932E61519F160 /* FirstChairWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FirstChairWidget.entitlements; sourceTree = "<group>"; };
+		F2C375DFFD47F92E0BD7622B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0C806D99D28BC4329DE28DFC /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F09AD27FE74932E61519F160 /* FirstChairWidget.entitlements */,
+				7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */,
+				2B0AF16FB14FEFB0F1B2EC1E /* Info.plist */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		58435EBE99BF47A82300D798 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C0D80C0F2B821A3D5C878894 /* BoardView.swift */,
+				9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */,
+				24D43D01A6AC7A48669438C6 /* Components.swift */,
+				39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */,
+				35DF435A173666BEA04E8533 /* ResortRow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		78613E94C03FFAF7F4EBA4FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1D201489C0C06A916F9BD777 /* FirstChair.app */,
+				B0F38417E57568300D2C09CA /* FirstChairTests.xctest */,
+				EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		98987E6DCB32AED82FD6BDFD = {
+			isa = PBXGroup;
+			children = (
+				A267FDF316AFBD25B187A73A /* App */,
+				AC90439E9E00BB8365E9436F /* Models */,
+				EBB491D5DBB65207240F2305 /* Resources */,
+				B19F01F877487A6E951DCEEC /* Services */,
+				CEE1947B6DA55BD0C8CDBE12 /* Tests */,
+				58435EBE99BF47A82300D798 /* Views */,
+				0C806D99D28BC4329DE28DFC /* Widget */,
+				78613E94C03FFAF7F4EBA4FF /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A267FDF316AFBD25B187A73A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3CD47DD836ED2DD1CD067EA0 /* FirstChair.entitlements */,
+				60F068B3CD44BC97C34EA918 /* FirstChairApp.swift */,
+				F2C375DFFD47F92E0BD7622B /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC90439E9E00BB8365E9436F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E9E5F0DACEC9E16615ABC206 /* Board.swift */,
+				447370D8186277032F869B0F /* BoardQuery.swift */,
+				47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B19F01F877487A6E951DCEEC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0276D7DEC095109A8558C530 /* BoardStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CEE1947B6DA55BD0C8CDBE12 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				929B3C9BC713CBE206913449 /* BoardTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		EBB491D5DBB65207240F2305 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		646880E03C7E1FF087058E21 /* FirstChairTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E8A21DCA369FD461410979A /* Build configuration list for PBXNativeTarget "FirstChairTests" */;
+			buildPhases = (
+				AF85E6C5A80AF10431985634 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				53D7D0AD4AB9425B715369F5 /* PBXTargetDependency */,
+			);
+			name = FirstChairTests;
+			packageProductDependencies = (
+			);
+			productName = FirstChairTests;
+			productReference = B0F38417E57568300D2C09CA /* FirstChairTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		646CB82295447C258694108C /* FirstChairWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 69D789072ADCEB385A24FE48 /* Build configuration list for PBXNativeTarget "FirstChairWidget" */;
+			buildPhases = (
+				950518E33076A8353A13F431 /* Sources */,
+				0FFA3601592EA42402748892 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FirstChairWidget;
+			packageProductDependencies = (
+			);
+			productName = FirstChairWidget;
+			productReference = EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6F04E88BD48CDBD59DB3C702 /* FirstChair */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23B210F313FD71C196F61E3C /* Build configuration list for PBXNativeTarget "FirstChair" */;
+			buildPhases = (
+				987C89BEE57EAC03AF757F55 /* Sources */,
+				99272453FC9D2359B1158C24 /* Resources */,
+				D595F43CAFB19A6A586EFFB5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBAC042E8F04E8C723BF52DC /* PBXTargetDependency */,
+			);
+			name = FirstChair;
+			packageProductDependencies = (
+			);
+			productName = FirstChair;
+			productReference = 1D201489C0C06A916F9BD777 /* FirstChair.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2B7F1C11420236A28F9FCE6E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					646880E03C7E1FF087058E21 = {
+						ProvisioningStyle = Automatic;
+					};
+					646CB82295447C258694108C = {
+						ProvisioningStyle = Automatic;
+					};
+					6F04E88BD48CDBD59DB3C702 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9588536D82FC02968C97CDFF /* Build configuration list for PBXProject "FirstChair" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 98987E6DCB32AED82FD6BDFD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 78613E94C03FFAF7F4EBA4FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6F04E88BD48CDBD59DB3C702 /* FirstChair */,
+				646CB82295447C258694108C /* FirstChairWidget */,
+				646880E03C7E1FF087058E21 /* FirstChairTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0FFA3601592EA42402748892 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D3A3708A324FB878EE6D11ED /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		99272453FC9D2359B1158C24 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5C75B52D5A8149200971542 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		950518E33076A8353A13F431 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5649F8192E3FE9B2B5975E9 /* Board.swift in Sources */,
+				E918246B33EEE71CDFAB7858 /* BoardQuery.swift in Sources */,
+				988A728BD3B92CF12EBD2E34 /* BoardStore.swift in Sources */,
+				D409934EEF6ECBF0197F3029 /* FirstChairWidget.swift in Sources */,
+				36E4C9420C7C965AA9C878D9 /* ResortDisplay.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		987C89BEE57EAC03AF757F55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39449CB6A5BD0A8857D45880 /* Board.swift in Sources */,
+				8243C591C40C90F014689047 /* BoardQuery.swift in Sources */,
+				90BE57B461519AD72ABC856C /* BoardStore.swift in Sources */,
+				30103B3D7BAB1F5E9809BF68 /* BoardView.swift in Sources */,
+				D4717C9EC5FA7AA7F57E82A1 /* BoardViewModel.swift in Sources */,
+				6E7DC0E4E0D15FA585195F24 /* Components.swift in Sources */,
+				C9C4D024E3BD259B576726B6 /* FirstChairApp.swift in Sources */,
+				0DE4E6E4BB5EC2D8A897254F /* ResortDetailView.swift in Sources */,
+				CD8926A869273DF3520BD202 /* ResortDisplay.swift in Sources */,
+				85FB620112210DC9CC20C9B8 /* ResortRow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF85E6C5A80AF10431985634 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4C663FBC50177828D403998 /* BoardTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		53D7D0AD4AB9425B715369F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6F04E88BD48CDBD59DB3C702 /* FirstChair */;
+			targetProxy = B20A575A4CDB8180394D43AD /* PBXContainerItemProxy */;
+		};
+		DBAC042E8F04E8C723BF52DC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 646CB82295447C258694108C /* FirstChairWidget */;
+			targetProxy = 68ED5859813B11A25F29CF9F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		09E3CA60DD829333AD90F4AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FirstChair.app/FirstChair";
+			};
+			name = Release;
+		};
+		18451C8B40A72B7EE5BA8661 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/FirstChair.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2C5DABE48C0E9237C8CACF4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/FirstChairWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair.widget";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		34F06DAF8E0004A3FD3A8687 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/FirstChair.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		56A8B126C2439F21626C283C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		70FB7EBBA1DFDF88FDE181E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A5FAEE2492383A7282B5CB6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/FirstChairWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair.widget";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BC8B0EE622756669740A3F0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.brian-apexprojects.firstchair.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FirstChair.app/FirstChair";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		23B210F313FD71C196F61E3C /* Build configuration list for PBXNativeTarget "FirstChair" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18451C8B40A72B7EE5BA8661 /* Debug */,
+				34F06DAF8E0004A3FD3A8687 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		69D789072ADCEB385A24FE48 /* Build configuration list for PBXNativeTarget "FirstChairWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C5DABE48C0E9237C8CACF4F /* Debug */,
+				A5FAEE2492383A7282B5CB6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8E8A21DCA369FD461410979A /* Build configuration list for PBXNativeTarget "FirstChairTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC8B0EE622756669740A3F0E /* Debug */,
+				09E3CA60DD829333AD90F4AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9588536D82FC02968C97CDFF /* Build configuration list for PBXProject "FirstChair" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				70FB7EBBA1DFDF88FDE181E4 /* Debug */,
+				56A8B126C2439F21626C283C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2B7F1C11420236A28F9FCE6E /* Project object */;
+}
