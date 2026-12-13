@@ -5,6 +5,7 @@ struct ResortRow: View {
     let isFavorite: Bool
     let today: String
     var miles: Double? = nil
+    var heldPass: String? = nil
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -21,12 +22,15 @@ struct ResortRow: View {
                     }
                     stats
                 }
+                if let heldPass {
+                    Label("On your \(heldPass)", systemImage: "checkmark.seal.fill").font(.caption.weight(.semibold)).foregroundStyle(Color("StatusOpen"))
+                }
                 if !resort.activeDiscounts(on: today).isEmpty {
                     Label("Deal available", systemImage: "tag.fill").font(.caption.weight(.semibold)).foregroundStyle(.tint)
                 }
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(resort.accessibilitySummary + (isFavorite ? ". Favorite" : ""))
+            .accessibilityLabel(resort.accessibilitySummary + (isFavorite ? ". Favorite" : "") + (heldPass.map { ". On your \($0)" } ?? ""))
 
             WebsiteLink(resort: resort)
         }

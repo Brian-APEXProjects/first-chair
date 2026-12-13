@@ -31,8 +31,9 @@ struct BoardQuery: Equatable {
     var favoritesOnly = false
     var hasDeal = false
     var machineGroomed = false
+    var onMyPasses = false
 
-    func apply(to resorts: [Resort], favorites: Set<String>, today: String, origin: Coordinate? = nil) -> [Resort] {
+    func apply(to resorts: [Resort], favorites: Set<String>, today: String, origin: Coordinate? = nil, passes: Set<String> = []) -> [Resort] {
         let needle = search.trimmingCharacters(in: .whitespacesAndNewlines)
         return resorts
             .filter { state == .all || $0.state == state.rawValue }
@@ -41,6 +42,7 @@ struct BoardQuery: Equatable {
             .filter { !favoritesOnly || favorites.contains($0.id) }
             .filter { !hasDeal || !$0.activeDiscounts(on: today).isEmpty }
             .filter { !machineGroomed || $0.isMachineGroomed }
+            .filter { !onMyPasses || $0.heldPass(in: passes) != nil }
             .sorted { a, b in
                 let decided: Bool?
                 switch sort {

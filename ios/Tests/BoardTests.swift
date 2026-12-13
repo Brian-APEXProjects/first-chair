@@ -136,6 +136,34 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(PowderAlert.compute(from: resorts, favorites: ["a-vt"], today: today), [])
     }
 
+    func testTomorrowsCallWeighsTerrainForecastPassAndDistance() {
+        var resorts = board.resorts
+        XCTAssertEqual(TomorrowCall.compute(from: resorts, today: today)?.resortID, "a-vt")   // the only fresh, open mountain
+        resorts[3].status = .open; resorts[3].trailsOpen = 25
+        resorts[3].forecast = [ForecastDay(date: "2026-12-13", weatherCode: 63, snowIn: 0, windMph: 35)]
+        resorts[3].passes = [PassLink(name: "Indy Pass at this mountain", url: "https://example.com/indy")]
+        XCTAssertEqual(resorts[3].heldPass(in: ["Indy Pass"]), "Indy Pass")
+        XCTAssertNil(resorts[3].heldPass(in: ["Ikon Pass"]))
+        // More trails and on the skier's pass, but rain and wind tomorrow keep it from winning.
+        XCTAssertEqual(TomorrowCall.compute(from: resorts, today: today, passes: ["Indy Pass"])?.resortID, "a-vt")
+        resorts[3].forecast = [ForecastDay(date: "2026-12-13", weatherCode: 71, snowIn: 4)]
+        let call = TomorrowCall.compute(from: resorts, today: today, passes: ["Indy Pass"])
+        XCTAssertEqual(call?.resortID, "d-ny")
+        XCTAssertTrue(call?.reasons.contains("On your Indy Pass") ?? false)
+        XCTAssertTrue(call?.reasons.contains { $0.contains("tomorrow's forecast") } ?? false)
+        XCTAssertEqual(call?.cautions, [])
+        // A distance limit drops mountains outside it, and ones with no known location.
+        resorts[0].lat = 44.47; resorts[0].lon = -72.69
+        resorts[3].lat = 42.10; resorts[3].lon = -72.59
+        let burlington = Coordinate(lat: 44.48, lon: -73.21)
+        XCTAssertEqual(TomorrowCall.compute(from: resorts, today: today, origin: burlington, maxMiles: 100, passes: ["Indy Pass"])?.resortID, "a-vt")
+        // Stale, closed and unreported mountains can never be the call.
+        resorts[0].status = .closed; resorts[3].status = .closed
+        XCTAssertNil(TomorrowCall.compute(from: resorts, today: today))
+        var q = BoardQuery(); q.onMyPasses = true
+        XCTAssertEqual(q.apply(to: resorts, favorites: [], today: today, passes: ["Indy Pass"]).map(\.id), ["d-ny"])
+    }
+
     func testEasternDateFormat() {
         XCTAssertEqual(Fmt.todayEastern(Date(timeIntervalSince1970: 1_797_075_000)).count, 10)
     }

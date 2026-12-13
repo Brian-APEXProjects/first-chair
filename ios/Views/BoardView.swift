@@ -4,6 +4,7 @@ struct BoardView: View {
     @EnvironmentObject private var model: BoardViewModel
     @Binding var path: [String]
     @StateObject private var location = LocationProvider()
+    @State private var showPasses = false
 
     var body: some View {
         List {
@@ -15,6 +16,7 @@ struct BoardView: View {
                             .listRowInsets(EdgeInsets())
                         updated(board)
                     }
+                    Section { TomorrowCallCard(call: model.tomorrowCall, miles: $model.callMiles, hasOrigin: model.origin != nil) { path.append($0) } }
                     Section { TopPicksGrid(picks: model.topPicks) { path.append($0) } }
                 }
                 Section { filters }
@@ -31,7 +33,7 @@ struct BoardView: View {
                     }
                     ForEach(model.visibleResorts) { resort in
                         NavigationLink(value: resort.id) {
-                            ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today, miles: resort.miles(from: model.origin))
+                            ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today, miles: resort.miles(from: model.origin), heldPass: resort.heldPass(in: model.myPasses))
                         }
                         .swipeActions(edge: .leading) {
                             Button {
@@ -61,12 +63,17 @@ struct BoardView: View {
         .searchable(text: $model.query.search, prompt: "Search mountain or town")
         .refreshable { await model.refresh() }
         .onChange(of: model.query.sort) { _, sort in if sort == .nearest && model.origin == nil { location.request() } }
+        .onChange(of: model.callMiles) { _, miles in if miles > 0 && model.origin == nil { location.request() } }
+        .sheet(isPresented: $showPasses) { MyPassesSheet().environmentObject(model) }
         .onChange(of: location.coordinate) { _, point in model.origin = point }
         .task {
             // Screenshot and test hook: -origin "44.47,-72.69"
             if let raw = UserDefaults.standard.string(forKey: "origin") {
                 let parts = raw.split(separator: ",").compactMap { Double($0) }
                 if parts.count == 2 { model.origin = Coordinate(lat: parts[0], lon: parts[1]); model.query.sort = .nearest }
+            } else if model.callMiles > 0 && model.origin == nil {
+                // The skier already chose a distance on an earlier run, so the question has been asked.
+                location.request()
             }
         }
         .toolbar {
@@ -75,6 +82,7 @@ struct BoardView: View {
                     Picker("Sort by", selection: $model.query.sort) {
                         ForEach(BoardQuery.Sort.allCases) { Text($0.rawValue).tag($0) }
                     }
+                    Button { showPasses = true } label: { Label("My passes", systemImage: "person.text.rectangle") }
                 } label: {
                     Label("Sort", systemImage: "arrow.up.arrow.down")
                 }
@@ -116,6 +124,9 @@ struct BoardView: View {
                 HStack(spacing: 8) {
                     FilterChip(title: "Open only", symbol: "checkmark.circle", isOn: $model.query.openOnly)
                     FilterChip(title: "Favorites", symbol: "star", isOn: $model.query.favoritesOnly)
+                    FilterChip(title: "On my passes", symbol: "checkmark.seal", isOn: Binding(
+                        get: { model.query.onMyPasses },
+                        set: { on in if on && model.myPasses.isEmpty { showPasses = true } else { model.query.onMyPasses = on } }))
                     FilterChip(title: "Has a deal", symbol: "tag", isOn: $model.query.hasDeal)
                     FilterChip(title: "Machine-groomed", symbol: "snowflake", isOn: $model.query.machineGroomed)
                 }
@@ -197,5 +208,77 @@ struct TopPicksGrid: View {
         .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// One suggestion for tomorrow, with the reasons spelled out and a distance the skier sets.
+struct TomorrowCallCard: View {
+    let call: TomorrowCall?
+    @Binding var miles: Int
+    let hasOrigin: Bool
+    let open: (String) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("TOMORROW'S CALL", systemImage: "scope").font(.caption.weight(.bold)).foregroundStyle(.tint)
+                Spacer()
+                Menu {
+                    Picker("How far will you go?", selection: $miles) {
+                        Text("Any distance").tag(0)
+                        ForEach([50, 100, 150, 250], id: \.self) { Text("Within \($0) miles").tag($0) }
+                    }
+                } label: {
+                    Label(miles == 0 ? "Any distance" : "Within \(miles) mi", systemImage: "location").font(.caption.weight(.semibold))
+                }
+            }
+            if let call {
+                Button { open(call.resortID) } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(call.resortName) \u{00B7} \(call.state)").font(.title3.weight(.heavy)).foregroundStyle(.primary)
+                        ForEach(call.reasons, id: \.self) { Label($0, systemImage: "checkmark").font(.subheadline).foregroundStyle(.primary) }
+                        ForEach(call.cautions, id: \.self) {
+                            Label($0, systemImage: "exclamationmark.triangle.fill").font(.subheadline).foregroundStyle(Color("StaleText"))
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens \(call.resortName)")
+            } else {
+                Text(miles > 0 && hasOrigin ? "No mountain within \(miles) miles is reporting open today." : "No mountain is reporting open today.")
+                    .font(.headline).foregroundStyle(.secondary)
+            }
+            if miles > 0 && !hasOrigin {
+                Text("Waiting for your location. Until then this looks at the whole Northeast.").font(.footnote).foregroundStyle(.secondary)
+            }
+            Text("Our pick from today's reports and tomorrow's forecast. Conditions change overnight, so check the mountain before you drive.")
+                .font(.footnote).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// Where the skier says which multi-resort passes they hold.
+struct MyPassesSheet: View {
+    @EnvironmentObject private var model: BoardViewModel
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(MyPasses.all, id: \.self) { name in
+                        Toggle(name, isOn: Binding(get: { model.myPasses.contains(name) }, set: { _ in model.togglePass(name) }))
+                    }
+                } footer: {
+                    Text("Mountains that list one of your passes get marked on the board and count toward Tomorrow's call. Days, blackout dates and reservations depend on your pass, so check it before you drive. Your passes stay on this phone.")
+                }
+            }
+            .navigationTitle("My passes")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
     }
 }

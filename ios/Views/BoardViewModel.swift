@@ -11,14 +11,31 @@ final class BoardViewModel: ObservableObject {
     @Published var showingSavedBoard = false
     /// Where the skier is, once they have asked for "Nearest to me" and allowed it.
     @Published var origin: Coordinate?
+    /// Multi-resort passes the skier holds. Stored on the phone only.
+    @Published var myPasses: Set<String> = MyPasses.load()
+    /// How far the skier will go for "Tomorrow's call", in straight-line miles. 0 = any distance.
+    @Published var callMiles: Int = UserDefaults.standard.integer(forKey: "callMiles") {
+        didSet { UserDefaults.standard.set(callMiles, forKey: "callMiles") }
+    }
 
     var today: String { Fmt.todayEastern() }
 
     var visibleResorts: [Resort] {
-        query.apply(to: board?.resorts ?? [], favorites: favorites, today: today, origin: origin)
+        query.apply(to: board?.resorts ?? [], favorites: favorites, today: today, origin: origin, passes: myPasses)
     }
 
     var topPicks: [TopPick] { TopPick.compute(from: board?.resorts ?? [], today: today) }
+
+    var tomorrowCall: TomorrowCall? {
+        TomorrowCall.compute(from: board?.resorts ?? [], today: today, origin: origin,
+                             maxMiles: callMiles > 0 ? Double(callMiles) : nil, passes: myPasses)
+    }
+
+    func togglePass(_ name: String) {
+        if myPasses.contains(name) { myPasses.remove(name) } else { myPasses.insert(name) }
+        MyPasses.save(myPasses)
+        if myPasses.isEmpty { query.onMyPasses = false }
+    }
 
     var deals: [(resort: Resort, discount: Discount)] {
         (board?.resorts ?? []).flatMap { resort in

@@ -70,6 +70,13 @@ struct ResortDetailView: View {
                 Section("Adult lift ticket") {
                     row("Price", resort.priceText)
                     row("Pass", resort.passAffiliation ?? "none")
+                    if let held = resort.heldPass(in: model.myPasses) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label("On your \(held)", systemImage: "checkmark.seal.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Color("StatusOpen"))
+                            Text("Days, blackout dates and reservations depend on your pass. Check it before you drive.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 if let passes = resort.passes, !passes.isEmpty {
                     Section {
