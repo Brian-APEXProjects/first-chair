@@ -4,6 +4,7 @@ struct ResortRow: View {
     let resort: Resort
     let isFavorite: Bool
     let today: String
+    var miles: Double? = nil
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -53,8 +54,18 @@ struct ResortRow: View {
                 Text(resort.name).font(.headline)
                 if isFavorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(.yellow) }
             }
-            Text("\(resort.town), \(resort.state)").font(.subheadline).foregroundStyle(.secondary)
+            Text(placeLine).font(.subheadline).foregroundStyle(.secondary)
+            if let coming = resort.snowComing(from: today), coming >= 1 {
+                Label("\(Fmt.inches(coming)) in the 3-day forecast", systemImage: "cloud.snow.fill")
+                    .font(.caption.weight(.semibold)).foregroundStyle(.indigo)
+            }
         }
+    }
+
+    /// "Stowe, VT" or, once the skier's location is known, "Stowe, VT · 42 mi".
+    private var placeLine: String {
+        guard let miles else { return "\(resort.town), \(resort.state)" }
+        return "\(resort.town), \(resort.state) \u{00B7} \(Int(miles.rounded())) mi"
     }
 
     @ViewBuilder private var stats: some View {

@@ -20,7 +20,7 @@ struct BoardQuery: Equatable {
     }
 
     enum Sort: String, CaseIterable, Identifiable {
-        case trailsOpen = "Trails open", newSnow = "New snow", price = "Ticket price"
+        case trailsOpen = "Trails open", newSnow = "New snow", snowComing = "Snow in the forecast", nearest = "Nearest to me", price = "Ticket price"
         var id: String { rawValue }
     }
 
@@ -32,7 +32,7 @@ struct BoardQuery: Equatable {
     var hasDeal = false
     var machineGroomed = false
 
-    func apply(to resorts: [Resort], favorites: Set<String>, today: String) -> [Resort] {
+    func apply(to resorts: [Resort], favorites: Set<String>, today: String, origin: Coordinate? = nil) -> [Resort] {
         let needle = search.trimmingCharacters(in: .whitespacesAndNewlines)
         return resorts
             .filter { state == .all || $0.state == state.rawValue }
@@ -46,6 +46,8 @@ struct BoardQuery: Equatable {
                 switch sort {
                 case .trailsOpen: decided = Self.order(a.trailsOpen, b.trailsOpen, ascending: false)
                 case .newSnow: decided = Self.order(a.newSnow24hIn, b.newSnow24hIn, ascending: false)
+                case .snowComing: decided = Self.order(a.snowComing(from: today), b.snowComing(from: today), ascending: false)
+                case .nearest: decided = Self.order(a.miles(from: origin), b.miles(from: origin), ascending: true)
                 case .price: decided = Self.order(a.verifiedPrice, b.verifiedPrice, ascending: true)
                 }
                 return decided ?? (a.name.localizedCaseInsensitiveCompare(b.name) == .orderedAscending)
@@ -70,20 +72,21 @@ struct TopPick: Identifiable {
     let resort: Resort?
     let detail: String
 
-    static func compute(from resorts: [Resort]) -> [TopPick] {
+    static func compute(from resorts: [Resort], today: String = Fmt.todayEastern()) -> [TopPick] {
         let open = resorts.filter { $0.status == .open && !$0.stale }
         let trails = open.filter { ($0.trailsOpen ?? 0) > 0 }.max { ($0.trailsOpen ?? 0) < ($1.trailsOpen ?? 0) }
-        let terrain = open.filter { ($0.terrainShare ?? 0) > 0 }.max { ($0.terrainShare ?? 0) < ($1.terrainShare ?? 0) }
+        // A forecast, so it counts every mountain, open or not.
+        let storm = resorts.filter { ($0.snowComing(from: today) ?? 0) >= 1 }.max { ($0.snowComing(from: today) ?? 0) < ($1.snowComing(from: today) ?? 0) }
         let snow = open.filter { ($0.newSnow24hIn ?? 0) > 0 }.max { ($0.newSnow24hIn ?? 0) < ($1.newSnow24hIn ?? 0) }
         // A price is worth showing unless the mountain is known to be closed.
         let cheapest = resorts.filter { $0.status != .closed && !$0.stale && $0.verifiedPrice != nil }.min { ($0.verifiedPrice ?? 0) < ($1.verifiedPrice ?? 0) }
         return [
             TopPick(id: "trails", title: "Most trails open", symbol: "figure.skiing.downhill", resort: trails,
                     detail: trails.map { "\($0.trailsText.replacingOccurrences(of: " / ", with: " of ")) trails" } ?? "No open resort is reporting trails today"),
-            TopPick(id: "terrain", title: "Most terrain open", symbol: "mountain.2.fill", resort: terrain,
-                    detail: terrain.map { "\(Int((($0.terrainShare ?? 0) * 100).rounded()))% of trails" } ?? "No open resort is reporting terrain today"),
             TopPick(id: "snow", title: "Most new snow (24h)", symbol: "snowflake", resort: snow,
                     detail: snow.map { "\(Fmt.inches($0.newSnow24hIn)) in 24h" } ?? "No new snow reported in the last 24 hours"),
+            TopPick(id: "storm", title: "Most snow coming (3 days)", symbol: "cloud.snow.fill", resort: storm,
+                    detail: storm.map { "\(Fmt.inches($0.snowComing(from: today))) forecast" } ?? "No snow in the 3-day forecast"),
             TopPick(id: "price", title: "Cheapest ticket found", symbol: "ticket.fill", resort: cheapest,
                     detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label } ?? "No verified ticket prices today"),
         ]

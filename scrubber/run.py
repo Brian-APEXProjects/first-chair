@@ -124,8 +124,13 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parser
         forecast_outcome = "ok"
     except Exception as e:
         outlook, forecast_outcome = {}, f"failed: {type(e).__name__}: {str(e)[:120]}"
+    try: coords = json.loads((ROOT / "catalog" / "towns.json").read_text())
+    except Exception: coords = {}
     for row in rows:
-        row["forecast"] = outlook.get(f'{row["town"]}, {row["state"]}')
+        key = f'{row["town"]}, {row["state"]}'
+        row["forecast"] = outlook.get(key)
+        # Town coordinates, for "nearest to me" in the app. Straight-line, town-level.
+        row["lat"], row["lon"] = (coords.get(key) or {}).get("lat"), (coords.get(key) or {}).get("lon")
     report.append({"id": "_forecast", "outcome": forecast_outcome, "price": "noParser", "status": "n/a", "stale": False})
     board = {"schemaVersion": 1, "boardDate": board_date.isoformat(), "generatedAt": iso(now),
              "coverageNote": catalog["coverageNote"], "resorts": rows}

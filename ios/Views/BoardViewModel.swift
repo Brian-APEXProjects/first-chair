@@ -9,14 +9,16 @@ final class BoardViewModel: ObservableObject {
     @Published var isRefreshing = false
     /// True when the last refresh failed and the screen is showing the saved board.
     @Published var showingSavedBoard = false
+    /// Where the skier is, once they have asked for "Nearest to me" and allowed it.
+    @Published var origin: Coordinate?
 
     var today: String { Fmt.todayEastern() }
 
     var visibleResorts: [Resort] {
-        query.apply(to: board?.resorts ?? [], favorites: favorites, today: today)
+        query.apply(to: board?.resorts ?? [], favorites: favorites, today: today, origin: origin)
     }
 
-    var topPicks: [TopPick] { TopPick.compute(from: board?.resorts ?? []) }
+    var topPicks: [TopPick] { TopPick.compute(from: board?.resorts ?? [], today: today) }
 
     var deals: [(resort: Resort, discount: Discount)] {
         (board?.resorts ?? []).flatMap { resort in

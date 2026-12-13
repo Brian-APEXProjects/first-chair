@@ -3,6 +3,7 @@ import SwiftUI
 struct BoardView: View {
     @EnvironmentObject private var model: BoardViewModel
     @Binding var path: [String]
+    @StateObject private var location = LocationProvider()
 
     var body: some View {
         List {
@@ -17,13 +18,20 @@ struct BoardView: View {
                     Section { TopPicksGrid(picks: model.topPicks) { path.append($0) } }
                 }
                 Section { filters }
+                if model.query.sort == .nearest && model.origin == nil {
+                    Section {
+                        Label(location.denied ? "Location is off for First Chair. Turn it on in Settings to sort by distance."
+                                              : "Finding where you are\u{2026}", systemImage: "location")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                }
                 Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
                     if model.visibleResorts.isEmpty {
                         Text("No areas match these filters.").foregroundStyle(.secondary)
                     }
                     ForEach(model.visibleResorts) { resort in
                         NavigationLink(value: resort.id) {
-                            ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today)
+                            ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today, miles: resort.miles(from: model.origin))
                         }
                         .swipeActions(edge: .leading) {
                             Button {
@@ -52,6 +60,15 @@ struct BoardView: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $model.query.search, prompt: "Search mountain or town")
         .refreshable { await model.refresh() }
+        .onChange(of: model.query.sort) { _, sort in if sort == .nearest { location.request() } }
+        .onChange(of: location.coordinate) { _, point in model.origin = point }
+        .task {
+            // Screenshot and test hook: -origin "44.47,-72.69"
+            if let raw = UserDefaults.standard.string(forKey: "origin") {
+                let parts = raw.split(separator: ",").compactMap { Double($0) }
+                if parts.count == 2 { model.origin = Coordinate(lat: parts[0], lon: parts[1]); model.query.sort = .nearest }
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Menu {
@@ -121,7 +138,7 @@ struct Hero: View {
                 .accessibilityHidden(true)
             LinearGradient(colors: [.clear, .black.opacity(0.70)], startPoint: UnitPoint(x: 0.5, y: 0.45), endPoint: .bottom)
             VStack(alignment: .leading, spacing: 2) {
-                Text("VT \u{00B7} MA \u{00B7} NY ski board").font(.title2.weight(.heavy))
+                Text("Northeast ski board").font(.title2.weight(.heavy))
                 Text("\(Fmt.boardDay(board.boardDate)) \u{00B7} \(open) of \(board.resorts.count) areas reporting open").font(.subheadline.weight(.medium))
             }
             .foregroundStyle(.white)
@@ -155,8 +172,8 @@ struct TopPicksGrid: View {
         .listRowBackground(Color.clear)
     }
 
-    private static let symbols = ["figure.skiing.downhill", "mountain.2.fill", "snowflake", "dollarsign.circle.fill"]
-    private static let tints: [Color] = [.blue, .green, .cyan, .orange]
+    private static let symbols = ["figure.skiing.downhill", "snowflake", "cloud.snow.fill", "dollarsign.circle.fill"]
+    private static let tints: [Color] = [.blue, .cyan, .indigo, .orange]
 
     private func tile(_ pick: TopPick, _ index: Int) -> some View {
         VStack(alignment: .leading, spacing: 4) {

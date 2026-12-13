@@ -103,6 +103,9 @@ struct Resort: Codable, Identifiable, Hashable {
     var forecast: [ForecastDay]?
     /// The map image or PDF itself, for the in-app viewer.
     var trailMapFileURL: String?
+    /// The area's town, for distance sorting. Town-level, not the summit.
+    var lat: Double?
+    var lon: Double?
 }
 
 struct ForecastDay: Codable, Hashable {

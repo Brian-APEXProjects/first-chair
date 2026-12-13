@@ -84,7 +84,7 @@ final class BoardTests: XCTestCase {
 
     func testTopPicksSkipStaleAndClosed() {
         let picks = TopPick.compute(from: board.resorts)
-        XCTAssertEqual(picks.map { $0.resort?.id }, ["a-vt", "a-vt", "a-vt", "a-vt"])
+        XCTAssertEqual(picks.map { $0.resort?.id }, ["a-vt", "a-vt", nil, "a-vt"])
     }
 
     func testTopPicksSayNoneWhenEverythingIsClosed() {
@@ -103,6 +103,23 @@ final class BoardTests: XCTestCase {
         resort.websiteURL = "https://www.example-mountain.com/"
         XCTAssertEqual(resort.websiteLabel, "example-mountain.com")
         XCTAssertEqual(resort.dealLink(Discount(text: "x", sourceURL: "https://deal.example/")), URL(string: "https://deal.example/"))
+    }
+
+    func testNearestAndSnowForecastSorts() {
+        var resorts = board.resorts
+        resorts[0].lat = 44.47; resorts[0].lon = -72.69          // Stowe
+        resorts[1].lat = 42.10; resorts[1].lon = -72.59          // Springfield
+        resorts[1].forecast = [ForecastDay(date: "2026-12-11", snowIn: 9), ForecastDay(date: "2026-12-12", snowIn: 2), ForecastDay(date: "2026-12-13", snowIn: 1.5)]
+        let burlington = Coordinate(lat: 44.48, lon: -73.21)
+        XCTAssertEqual(resorts[0].miles(from: burlington) ?? 0, 25.6, accuracy: 1.0)
+        XCTAssertNil(resorts[2].miles(from: burlington))
+        var q = BoardQuery(); q.sort = .nearest
+        XCTAssertEqual(q.apply(to: resorts, favorites: [], today: today, origin: burlington).prefix(2).map(\.id), ["a-vt", "b-ma"])
+        XCTAssertEqual(resorts[1].snowComing(from: today), 3.5)   // yesterday's snow is not "coming"
+        XCTAssertNil(resorts[0].snowComing(from: today))
+        q.sort = .snowComing
+        XCTAssertEqual(q.apply(to: resorts, favorites: [], today: today).first?.id, "b-ma")
+        XCTAssertEqual(TopPick.compute(from: resorts, today: today)[2].resort?.id, "b-ma")
     }
 
     func testEasternDateFormat() {

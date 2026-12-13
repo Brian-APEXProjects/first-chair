@@ -25,6 +25,7 @@ targets:
       properties:
         CFBundleDisplayName: First Chair
         UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: First Chair uses your location only to sort mountains by distance. It stays on your phone.
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [io.github.brian-apexprojects.firstchair.refresh]

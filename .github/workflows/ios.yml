@@ -41,6 +41,7 @@ jobs:
           xcrun simctl ui "$DEST" appearance light
           go 1-board-light
           go 1b-rows-light -route search/k
+          go 1c-nearest-light -route search/o -origin "44.48,-73.21"
           go 2-detail-light -route resort/stowe-vt
           go 2b-map-light -route map/mad-river-glen-vt
           go 2c-forecast-light -route resort/stowe-vt -scrollTo forecast

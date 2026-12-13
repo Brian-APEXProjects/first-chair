@@ -192,3 +192,26 @@ extension Resort {
     /// Forecast days from today on; an old saved board never shows past days as upcoming.
     func upcomingForecast(from today: String) -> [ForecastDay] { (forecast ?? []).filter { $0.date >= today } }
 }
+
+/// A point on the map. Plain numbers so the board logic stays testable.
+struct Coordinate: Equatable {
+    var lat: Double
+    var lon: Double
+}
+
+extension Resort {
+    /// Forecast snowfall over the next `days` days, starting today. nil when there is no forecast.
+    func snowComing(from today: String, days: Int = 3) -> Double? {
+        let upcoming = upcomingForecast(from: today).prefix(days).compactMap(\.snowIn)
+        return upcoming.isEmpty ? nil : (upcoming.reduce(0, +) * 10).rounded() / 10
+    }
+
+    /// Straight-line miles from `origin` to the area's town. nil when either is unknown.
+    func miles(from origin: Coordinate?) -> Double? {
+        guard let origin, let lat, let lon else { return nil }
+        let rad = Double.pi / 180
+        let dLat = (lat - origin.lat) * rad, dLon = (lon - origin.lon) * rad
+        let a = sin(dLat / 2) * sin(dLat / 2) + cos(origin.lat * rad) * cos(lat * rad) * sin(dLon / 2) * sin(dLon / 2)
+        return 3958.8 * 2 * atan2(sqrt(a), sqrt(1 - a))
+    }
+}
