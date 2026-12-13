@@ -10,6 +10,7 @@
 		0DE4E6E4BB5EC2D8A897254F /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */; };
 		30103B3D7BAB1F5E9809BF68 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D80C0F2B821A3D5C878894 /* BoardView.swift */; };
 		36E4C9420C7C965AA9C878D9 /* ResortDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */; };
+		388002E2198592432C1CC3FC /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86BBB4E53D8CD445205C20D6 /* LocationProvider.swift */; };
 		39449CB6A5BD0A8857D45880 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E5F0DACEC9E16615ABC206 /* Board.swift */; };
 		6E7DC0E4E0D15FA585195F24 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24D43D01A6AC7A48669438C6 /* Components.swift */; };
 		8243C591C40C90F014689047 /* BoardQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447370D8186277032F869B0F /* BoardQuery.swift */; };
@@ -75,6 +76,7 @@
 		4DDA481A3D64F3172C4B75C0 /* TrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMapView.swift; sourceTree = "<group>"; };
 		60F068B3CD44BC97C34EA918 /* FirstChairApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairApp.swift; sourceTree = "<group>"; };
 		7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairWidget.swift; sourceTree = "<group>"; };
+		86BBB4E53D8CD445205C20D6 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
 		929B3C9BC713CBE206913449 /* BoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardTests.swift; sourceTree = "<group>"; };
 		9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardViewModel.swift; sourceTree = "<group>"; };
 		B0F38417E57568300D2C09CA /* FirstChairTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FirstChairTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -103,6 +105,7 @@
 				C0D80C0F2B821A3D5C878894 /* BoardView.swift */,
 				9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */,
 				24D43D01A6AC7A48669438C6 /* Components.swift */,
+				86BBB4E53D8CD445205C20D6 /* LocationProvider.swift */,
 				39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */,
 				35DF435A173666BEA04E8533 /* ResortRow.swift */,
 				49947D1287016002364E5FA9 /* RootView.swift */,
@@ -322,6 +325,7 @@
 				D4717C9EC5FA7AA7F57E82A1 /* BoardViewModel.swift in Sources */,
 				6E7DC0E4E0D15FA585195F24 /* Components.swift in Sources */,
 				C9C4D024E3BD259B576726B6 /* FirstChairApp.swift in Sources */,
+				388002E2198592432C1CC3FC /* LocationProvider.swift in Sources */,
 				0DE4E6E4BB5EC2D8A897254F /* ResortDetailView.swift in Sources */,
 				CD8926A869273DF3520BD202 /* ResortDisplay.swift in Sources */,
 				85FB620112210DC9CC20C9B8 /* ResortRow.swift in Sources */,
