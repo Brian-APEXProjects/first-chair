@@ -124,6 +124,9 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parser
         if reusable(prev.get(area["id"]), now, board_date, reuse_hours):
             # Already read today (this run was started by a code change, not the daily schedule).
             row, outcome, price_outcome = dict(prev[area["id"]]), "ok, read earlier today", "kept from earlier today"
+            if row["ticketPriceType"] == "unverified" and not row["discounts"] and area["id"] in price_parsers:
+                # No price was read earlier (for instance, its reader is new): the ticket page gets its one read now.
+                price_outcome = add_price(row, area, board_date, price_parsers, get or polite_get)
         else:
             row, outcome = scrub_area(area, prev.get(area["id"]), now, board_date, parsers, get or polite_get)
             row = dict(row)

@@ -84,18 +84,86 @@ def titus(t):
     if not deals: raise ValueError("no deals found")
     return {"rates": None, "type": "unverified", "deals": deals}
 
+def ragged(t):
+    o1, w1, o2, w2, o3, w3 = _money(r"Mon-Thurs Online Mon-Thurs Window Fri-Sun Online Fri-Sun Window Holiday Online Holiday Window Adult \(13-64\)\* \$(\d+) \$(\d+) \$(\d+) \$(\d+) \$(\d+) \$(\d+)", t)
+    # Friday is priced with the weekend here, so a Monday-to-Friday "weekday" rate would be wrong on Fridays.
+    return {"rates": {"weekday": None, "weekend": w2, "holiday": w3, "mon_thu": w1, "friday": w2}, "type": "window",
+            "deals": [{"text": f"Buy online: {_d(o1)} Monday to Thursday, {_d(o2)} Friday to Sunday, {_d(o3)} holidays ({_d(w1)}, {_d(w2)} and {_d(w3)} at the window)"}]}
+
+def saddleback(t):
+    p = _money(r"Day-Of Walk-Up Pricing Category Age Range 1 Day 2 Days 3 Days 4 Days 5 Days Adult 19.64 \$(\d+)", t)
+    return {"rates": _flat(p), "type": "window", "deals": []}
+
+def oak(t):
+    if "Tickets must be purchased online in advance" not in t: raise ValueError("online-only note missing")
+    p = _money(r"LIFTS FULL DAY 4 HOURS Beg Hill Adult \(13-64\) \$(\d+)", t)
+    return {"rates": _flat(p), "type": "advanceOnline", "deals": []}
+
+def gunstock(t):
+    wd, we = _money(r"Season Midweek Weekend/Holiday Adult \(30-59\) \$(\d+) \$(\d+)", t)
+    if "booking online in advance" not in t: raise ValueError("online note missing")
+    return {"rates": {"weekday": wd, "weekend": we, "holiday": we}, "type": "advanceOnline", "deals": []}
+
+def kissing_bridge(t):
+    we, wd = _money(r"Adult . Ages 13-59 Unlimited Season Pass \$\d+ Full Day Lift Ticket Weekend \$(\d+) Full Day Lift Ticket Weekday \$(\d+)", t)
+    if "purchase through SnowCloud" not in t: raise ValueError("online note missing")
+    return {"rates": {"weekday": wd, "weekend": we, "holiday": None}, "type": "advanceOnline", "deals": []}
+
+def jiminy(t):
+    we = _money(r"Weekend/Holiday Rates Adult \(19-64\) \$\d+ 4-Hour Ticket \$(\d+) All Day Ticket", t)
+    wd = _money(r"Mid-Week/Non-Holiday Rates Adult \(19-64\) \$\d+ 4-Hour Ticket \$(\d+) All Day Ticket", t)
+    return {"rates": {"weekday": wd, "weekend": we, "holiday": we}, "type": "advanceOnline", "deals": []}
+
+def ski_sundown(t):
+    we = _money(r"Weekends & Holidays\* Peak Lift Tickets Buy Now! 2026-2027 8-Hour / Start Anytime 4-Hour / Start Anytime Night / 6-10PM Adult \(ages 15 - 69\) \$(\d+)", t)
+    wd = _money(r"Non-holiday Weekdays Off-Peak Lift Tickets Buy Now! 2026-2027 8-Hour / Start Anytime 4-Hour / Start Anytime Night / 6-10PM Adult \(ages 15 - 69\) \$(\d+)", t)
+    return {"rates": {"weekday": wd, "weekend": we, "holiday": we}, "type": "advanceOnline", "deals": []}
+
+def thunder_ridge(t):
+    wd = _money(r"Monday-Friday, Non-Holiday \(10:00AM-5:00PM\) Adult \(Age 13\+\) \$(\d+)\.00", t)
+    we = _money(r"Saturday-Sunday & Holiday Periods Full Day \(9:00AM-5:00PM\) Half Day \(1:00PM-5:00PM\) Adult \(Age 13\+\) \$(\d+)\.00", t)
+    return {"rates": {"weekday": wd, "weekend": we, "holiday": we}, "type": "advanceOnline", "deals": []}
+
+def holimont(t):
+    if "Tickets can be redeemed and purchased at any ticket window" not in t: raise ValueError("window note missing")
+    wd = _money(r"Saturdays and Sundays are Members and Guests Only\. Weekday Adult \$(\d+)", t)
+    # Open to the public Monday to Friday only, and not on the holidays the page lists.
+    return {"rates": {"weekday": wd, "weekend": None, "holiday": None}, "type": "window", "deals": []}
+
+def pats_peak(t):
+    we = _money(r"All Lifts Weekend/Holiday .{0,160}?Buy Online 4p-Close Night Buy Online Adult \(18-64\) \$(\d+)", t)
+    return {"rates": {"weekday": None, "weekend": we, "holiday": we}, "type": "advanceOnline", "deals": []}
+
+def cannon(t):
+    off = _money(r"Off-Peak Prices \$(\d+) Starting Adult", t)
+    peak = _money(r"Peak Prices \$(\d+) Starting Adult", t)
+    # Peak days are a list of dates on the page, so only the plain midweek rate is given here.
+    return {"rates": {"weekday": off, "weekend": None, "holiday": None}, "type": "dynamicFrom",
+            "deals": [{"text": f"Save $20 buying online; off-peak days start at {_d(off)}, peak days at {_d(peak)}"}]}
+
+def black_mountain_me(t):
+    p = _money(r"Thursday \$(\d+) Sponsored by L\.L\.Bean", t)
+    f = _money(r"Friday \$(\d+) Sponsored by L\.L\.Bean", t)
+    if p != f: raise ValueError("Thursday and Friday rates differ")
+    return {"rates": None, "type": "unverified", "deals": [{"text": f"Thursdays and Fridays: {_d(p)} alpine ticket, sponsored by L.L.Bean", "conditions": "Thursdays and Fridays"}]}
+
 REGISTRY = {
     "bromley-vt": bromley, "magic-vt": magic, "saskadena-six-vt": saskadena, "maple-ski-ridge-ny": maple,
     "song-mountain-ny": skicny, "labrador-ny": skicny, "peek-n-peak-ny": peek, "holiday-valley-ny": holiday_valley,
     "mad-river-glen-vt": mad_river_glen, "titus-ny": titus,
+    "ragged-nh": ragged, "saddleback-me": saddleback, "oak-mountain-ny": oak, "gunstock-nh": gunstock, "kissing-bridge-ny": kissing_bridge,
+    "jiminy-peak-ma": jiminy, "ski-sundown-ct": ski_sundown, "thunder-ridge-ny": thunder_ridge, "holimont-ny": holimont,
+    "pats-peak-nh": pats_peak, "cannon-nh": cannon, "black-mountain-me": black_mountain_me,
 }
 
 def price_for(rates, day):
     """The rate that applies on `day`, or None when the page's rates leave doubt."""
     if not rates: return None
     weekend = day.weekday() >= 5
+    if "mon_thu" in rates:      # areas that price Friday with the weekend
+        rates = {**rates, "weekday": rates["friday"] if day.weekday() == 4 else rates["mon_thu"]}
     if any(a <= day <= b for a, b in HOLIDAYS):
-        if len(set(rates.values())) == 1: return rates["holiday"]
+        if len({rates[k] for k in ("weekday", "weekend", "holiday")}) == 1: return rates["holiday"]
         if weekend and rates["weekend"] == rates["holiday"]: return rates["holiday"]
         return None
     return rates["weekend"] if weekend else rates["weekday"]
