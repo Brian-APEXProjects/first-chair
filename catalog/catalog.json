@@ -2637,7 +2637,7 @@
       "town": "Bretton Woods",
       "access": "public",
       "operating": "yes",
-      "conditionsURL": null,
+      "conditionsURL": "https://www.brettonwoods.com/snow-trail-report/",
       "ticketsURL": "https://store.brettonwoods.com/s/tickets",
       "passAffiliation": null,
       "verified": true,
@@ -2650,7 +2650,7 @@
       "passes": [],
       "trailMapFileURL": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
       "trailMapURL": "https://www.brettonwoods.com/plan-visit/maps/",
-      "websiteURL": "https://store.brettonwoods.com/",
+      "websiteURL": "https://www.brettonwoods.com/",
       "websiteKind": "official"
     },
     {

@@ -2,7 +2,7 @@
 Snowfall is only reported while the area is operating: off-season pages print a placeholder 0."""
 import re
 from . import text, grab
-from .textreports import _stated, _range
+from .textreports import _stated, _range, _this_season
 
 def _counts(get, url, trails, lifts, snow=None, base=None):
     t = text(get(url)); out = {}
@@ -73,3 +73,51 @@ def mt_eustis(get):
     return out
 
 lost_valley = lambda get: _stated(text(get("https://www.lostvalleyski.com/trails-conditions/")), r"Ski Area Not yet open", "Resort says: not yet open.")
+
+def bretton_woods(get):
+    t = text(get("https://www.brettonwoods.com/snow-trail-report/")); out = {}
+    m = re.search(r"Alpine Conditions Updated: (\d{1,2}/\d{1,2}) at ([\d:]+ ?[ap]m)", t)
+    if not m: return out
+    out["reportedOn"] = _this_season(m.group(1), "%m/%d")
+    out["sourceReportedAt"] = f"{m.group(1)} at {m.group(2)}"
+    out["trailsOpen"], out["trailsTotal"] = grab(r"Trail Count (\d+)/(\d+)", t, 1, 2)
+    out["liftsOpen"], out["liftsTotal"] = grab(r"Lifts Open (\d+)/(\d+)", t, 1, 2)
+    if out["liftsOpen"] or out["trailsOpen"]:
+        _range(r"Base Depth: ([\d.]+)(?:-([\d.]+))? inches", t, out)
+        s = re.search(r"Snow Conditions: (.+?) Base Depth", t)
+        if s: out["surface"] = s.group(1).strip()
+    return out
+
+def ragged(get):
+    """Run count and the lift table. The snow figures on this page are all 0 with no date, so they are left out."""
+    t = text(get("https://www.raggedmountainresort.com/mountain-report-cams/")); out = {}
+    out["trailsOpen"], out["trailsTotal"] = grab(r"Runs Open (\d+) of (\d+)", t, 1, 2)
+    table = re.search(r"Lift Name Occupancy Status Hours of Operation (.+?) Slopes Runs Open", t)
+    if table:
+        lifts = [s for name, s in re.findall(r"([A-Z][\w' ]+?) \d (open|closed|on hold)\b", table.group(1)) if "Uphill" not in name]
+        if lifts: out["liftsOpen"], out["liftsTotal"] = lifts.count("open"), len(lifts)
+    return out
+
+def saddleback(get):
+    """The feed the resort's own mountain report page loads its numbers from."""
+    import json
+    d = json.loads(get("https://saddlebackapi.netlify.app/.netlify/functions/getAll"))["data"]
+    whole = lambda v: int(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    out = {"trailsOpen": whole(d["poiOverall"].get("openTrails")), "trailsTotal": whole(d["poiOverall"].get("totalTrails")),
+           "liftsOpen": whole(d["liftStatus"].get("openLifts")), "liftsTotal": whole(d["liftStatus"].get("totalLifts"))}
+    if out["liftsOpen"] or out["trailsOpen"]:
+        snow = (d.get("snow") or {}).get("freshSnowFallDepth24H") or {}
+        if isinstance(snow.get("value"), (int, float)) and (snow.get("unit") in (None, "in", "inch", "inches")):
+            out["newSnow24hIn"] = float(snow["value"])
+    return out
+
+def ski_sundown(get):
+    t = text(get("https://skisundown.com/the-mountain/mountain-information/conditions-report/")); out = {}
+    m = re.search(r"Last Updated: (\w+ \d{1,2}, \d{4}) ([\d:]+ [ap]m)", t)
+    if not m: return out
+    from datetime import datetime
+    out["reportedOn"] = datetime.strptime(m.group(1), "%B %d, %Y").date()
+    out["sourceReportedAt"] = f"{m.group(1)} {m.group(2)}"
+    (out["liftsOpen"],) = grab(r"Num\. of Lifts Open: (\d+)", t, 1)
+    (out["trailsOpen"],) = grab(r"Num\. of Trails Open: (\d+)", t, 1)
+    return out
