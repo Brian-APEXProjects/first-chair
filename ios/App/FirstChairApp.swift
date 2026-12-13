@@ -35,8 +35,9 @@ enum BackgroundRefresh {
 
     static func run() async {
         schedule()
-        if (try? await BoardService.fetch()) != nil {
+        if let board = try? await BoardService.fetch() {
             WidgetCenter.shared.reloadAllTimelines()
+            await PowderAlerts.deliver(for: board, favorites: Favorites.load(), today: Fmt.todayEastern())
         }
     }
 }

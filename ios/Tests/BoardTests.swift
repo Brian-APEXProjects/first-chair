@@ -122,6 +122,20 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(TopPick.compute(from: resorts, today: today)[2].resort?.id, "b-ma")
     }
 
+    func testPowderAlertsOnlyForStarredAndOnlyAboveTheLine() {
+        var resorts = board.resorts
+        resorts[0].newSnow24hIn = 7                                   // reported, fresh
+        resorts[1].newSnow24hIn = 9                                   // stale row: its report must not alert
+        resorts[3].forecast = [ForecastDay(date: "2026-12-12", snowIn: 4), ForecastDay(date: "2026-12-13", snowIn: 3)]
+        XCTAssertTrue(PowderAlert.compute(from: resorts, favorites: [], today: today).isEmpty)
+        let alerts = PowderAlert.compute(from: resorts, favorites: ["a-vt", "b-ma", "c-ny", "d-ny"], today: today)
+        XCTAssertEqual(alerts.map(\.resortID), ["a-vt", "d-ny"])
+        XCTAssertTrue(alerts[0].body.contains("reports"))
+        XCTAssertTrue(alerts[1].body.contains("forecast"))
+        resorts[0].newSnow24hIn = 3
+        XCTAssertEqual(PowderAlert.compute(from: resorts, favorites: ["a-vt"], today: today), [])
+    }
+
     func testEasternDateFormat() {
         XCTAssertEqual(Fmt.todayEastern(Date(timeIntervalSince1970: 1_797_075_000)).count, 10)
     }

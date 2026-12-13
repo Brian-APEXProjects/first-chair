@@ -60,7 +60,7 @@ struct BoardView: View {
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $model.query.search, prompt: "Search mountain or town")
         .refreshable { await model.refresh() }
-        .onChange(of: model.query.sort) { _, sort in if sort == .nearest { location.request() } }
+        .onChange(of: model.query.sort) { _, sort in if sort == .nearest && model.origin == nil { location.request() } }
         .onChange(of: location.coordinate) { _, point in model.origin = point }
         .task {
             // Screenshot and test hook: -origin "44.47,-72.69"
@@ -184,7 +184,7 @@ struct TopPicksGrid: View {
                     .accessibilityHidden(true)
                 Text(pick.title.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
             }
-            Text(pick.resort == nil ? "None reported" : pick.detail)
+            Text(pick.resort == nil ? (pick.id == "storm" ? "None in sight" : "None reported") : pick.detail)
                 .font(.headline).foregroundStyle(pick.resort == nil ? .secondary : .primary)
                 .fixedSize(horizontal: false, vertical: true)
             if let resort = pick.resort {

@@ -75,6 +75,7 @@ struct FavoritesView: View {
     var body: some View {
         let starred = (model.board?.resorts ?? []).filter { model.isFavorite($0.id) }
         List {
+            PowderAlertToggle()
             if starred.isEmpty {
                 ContentUnavailableView("No favorites yet", systemImage: "star",
                                        description: Text("Star a resort from its page, or swipe right on it in Today. Favorites also drive the Home Screen widget."))

@@ -42,6 +42,7 @@ final class BoardViewModel: ObservableObject {
             board = try await BoardService.fetch()
             showingSavedBoard = false
             WidgetCenter.shared.reloadAllTimelines()
+            if let board { await PowderAlerts.deliver(for: board, favorites: favorites, today: today) }
         } catch {
             showingSavedBoard = true
         }
