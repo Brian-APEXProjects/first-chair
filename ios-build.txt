@@ -1,0 +1,74 @@
+Xcode 26.6
+Build version 17F113
+/Applications/Xcode_26.0.1.app
+/Applications/Xcode_26.0.app
+/Applications/Xcode_26.1.1.app
+/Applications/Xcode_26.1.app
+/Applications/Xcode_26.2.0.app
+/Applications/Xcode_26.2.app
+/Applications/Xcode_26.3.0.app
+/Applications/Xcode_26.3.app
+/Applications/Xcode_26.4.1.app
+/Applications/Xcode_26.4.app
+/Applications/Xcode_26.5.0.app
+/Applications/Xcode_26.5.app
+/Applications/Xcode_26.6.0.app
+/Applications/Xcode_26.6.app
+/Applications/Xcode.app
+26.5
+---- errors, warnings, tests ----
+	 Executed 13 tests, with 0 failures (0 unexpected) in 7.131 (7.823) seconds
+	 Executed 13 tests, with 0 failures (0 unexpected) in 7.131 (7.825) seconds
+** TEST SUCCEEDED **
+Test Case '-[FirstChairTests.BoardTests testDiscountsDecodeBothShapesAndExpire]' passed (0.020 seconds).
+Test Case '-[FirstChairTests.BoardTests testDiscountsDecodeBothShapesAndExpire]' started.
+Test Case '-[FirstChairTests.BoardTests testEasternDateFormat]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testEasternDateFormat]' started.
+Test Case '-[FirstChairTests.BoardTests testEveryRowAndEveryDealHasALink]' passed (0.003 seconds).
+Test Case '-[FirstChairTests.BoardTests testEveryRowAndEveryDealHasALink]' started.
+Test Case '-[FirstChairTests.BoardTests testFiltersCombine]' passed (0.001 seconds).
+Test Case '-[FirstChairTests.BoardTests testFiltersCombine]' started.
+Test Case '-[FirstChairTests.BoardTests testMissingValuesAreNotReportedNeverZero]' passed (0.001 seconds).
+Test Case '-[FirstChairTests.BoardTests testMissingValuesAreNotReportedNeverZero]' started.
+Test Case '-[FirstChairTests.BoardTests testNearestAndSnowForecastSorts]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testNearestAndSnowForecastSorts]' started.
+Test Case '-[FirstChairTests.BoardTests testPowderAlertsOnlyForStarredAndOnlyAboveTheLine]' passed (0.001 seconds).
+Test Case '-[FirstChairTests.BoardTests testPowderAlertsOnlyForStarredAndOnlyAboveTheLine]' started.
+Test Case '-[FirstChairTests.BoardTests testPriceShowsTypeAndDateChecked]' passed (0.001 seconds).
+Test Case '-[FirstChairTests.BoardTests testPriceShowsTypeAndDateChecked]' started.
+Test Case '-[FirstChairTests.BoardTests testSortsPutUnreportedLast]' passed (7.090 seconds).
+Test Case '-[FirstChairTests.BoardTests testSortsPutUnreportedLast]' started.
+Test Case '-[FirstChairTests.BoardTests testStaleRowKeepsItsOriginalTimestamp]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testStaleRowKeepsItsOriginalTimestamp]' started.
+Test Case '-[FirstChairTests.BoardTests testTomorrowsCallWeighsTerrainForecastPassAndDistance]' passed (0.005 seconds).
+Test Case '-[FirstChairTests.BoardTests testTomorrowsCallWeighsTerrainForecastPassAndDistance]' started.
+Test Case '-[FirstChairTests.BoardTests testTopPicksSayNoneWhenEverythingIsClosed]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testTopPicksSayNoneWhenEverythingIsClosed]' started.
+Test Case '-[FirstChairTests.BoardTests testTopPicksSkipStaleAndClosed]' passed (0.001 seconds).
+Test Case '-[FirstChairTests.BoardTests testTopPicksSkipStaleAndClosed]' started.
+---- tail ----
+Test Case '-[FirstChairTests.BoardTests testSortsPutUnreportedLast]' passed (7.090 seconds).
+Test Case '-[FirstChairTests.BoardTests testStaleRowKeepsItsOriginalTimestamp]' started.
+Test Case '-[FirstChairTests.BoardTests testStaleRowKeepsItsOriginalTimestamp]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testTomorrowsCallWeighsTerrainForecastPassAndDistance]' started.
+Test Case '-[FirstChairTests.BoardTests testTomorrowsCallWeighsTerrainForecastPassAndDistance]' passed (0.005 seconds).
+Test Case '-[FirstChairTests.BoardTests testTopPicksSayNoneWhenEverythingIsClosed]' started.
+Test Case '-[FirstChairTests.BoardTests testTopPicksSayNoneWhenEverythingIsClosed]' passed (0.002 seconds).
+Test Case '-[FirstChairTests.BoardTests testTopPicksSkipStaleAndClosed]' started.
+Test Case '-[FirstChairTests.BoardTests testTopPicksSkipStaleAndClosed]' passed (0.001 seconds).
+Test Suite 'BoardTests' passed at 2026-12-13 17:39:33.455.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 7.131 (7.823) seconds
+Test Suite 'FirstChairTests.xctest' passed at 2026-12-13 17:39:33.455.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 7.131 (7.823) seconds
+Test Suite 'All tests' passed at 2026-12-13 17:39:33.456.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 7.131 (7.825) seconds
+2026-12-13 17:39:35.576 xcodebuild[1465:8032] [MT] IDETestOperationsObserverDebug: 226.011 elapsed -- Testing started completed.
+2026-12-13 17:39:35.576 xcodebuild[1465:8032] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 17:39:35.576 xcodebuild[1465:8032] [MT] IDETestOperationsObserverDebug: 226.011 sec, +226.011 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/first-chair/first-chair/ios/DD/Logs/Test/Test-FirstChair-2026.12.13_17-35-02-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
