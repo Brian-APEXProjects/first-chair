@@ -1,0 +1,338 @@
+{
+ "Bellows Falls, VT": {
+  "lat": 43.1334,
+  "lon": -72.444
+ },
+ "Bolton, VT": {
+  "lat": 44.3728,
+  "lon": -72.8807
+ },
+ "Brattleboro, VT": {
+  "lat": 42.8509,
+  "lon": -72.5579
+ },
+ "Brockport, NY": {
+  "lat": 43.2137,
+  "lon": -77.9392
+ },
+ "Brownsville, VT": {
+  "lat": 43.4687,
+  "lon": -72.4709
+ },
+ "Callicoon, NY": {
+  "lat": 41.7673,
+  "lon": -75.0563
+ },
+ "Camillus, NY": {
+  "lat": 43.0392,
+  "lon": -76.3041
+ },
+ "Canandaigua, NY": {
+  "lat": 42.8742,
+  "lon": -77.288
+ },
+ "Canton, MA": {
+  "lat": 42.1584,
+  "lon": -71.1448
+ },
+ "Caroga Lake, NY": {
+  "lat": 43.1379,
+  "lon": -74.4813
+ },
+ "Cazenovia, NY": {
+  "lat": 42.9301,
+  "lon": -75.8527
+ },
+ "Charlemont, MA": {
+  "lat": 42.6279,
+  "lon": -72.8698
+ },
+ "Chestertown, NY": {
+  "lat": 43.6526,
+  "lon": -73.801
+ },
+ "Clymer, NY": {
+  "lat": 42.0209,
+  "lon": -79.63
+ },
+ "Colden, NY": {
+  "lat": 42.6442,
+  "lon": -78.6847
+ },
+ "East Burke, VT": {
+  "lat": 44.5892,
+  "lon": -71.9404
+ },
+ "East Corinth, VT": {
+  "lat": 44.0639,
+  "lon": -72.2223
+ },
+ "Ellicottville, NY": {
+  "lat": 42.2751,
+  "lon": -78.6728
+ },
+ "Glenville, NY": {
+  "lat": 42.9292,
+  "lon": -74.0521
+ },
+ "Glenwood, NY": {
+  "lat": 42.6192,
+  "lon": -78.6578
+ },
+ "Great Barrington, MA": {
+  "lat": 42.1959,
+  "lon": -73.3621
+ },
+ "Greenwich, NY": {
+  "lat": 43.0906,
+  "lon": -73.4987
+ },
+ "Hancock, MA": {
+  "lat": 42.5431,
+  "lon": -73.3237
+ },
+ "Hancock, VT": {
+  "lat": 43.9262,
+  "lon": -72.8412
+ },
+ "Haverhill, MA": {
+  "lat": 42.7762,
+  "lon": -71.0773
+ },
+ "Highmount, NY": {
+  "lat": 42.1443,
+  "lon": -74.4899
+ },
+ "Hillsdale, NY": {
+  "lat": 42.179,
+  "lon": -73.5259
+ },
+ "Hunter, NY": {
+  "lat": 42.2137,
+  "lon": -74.2188
+ },
+ "Indian Lake, NY": {
+  "lat": 43.7826,
+  "lon": -74.2718
+ },
+ "Jay, VT": {
+  "lat": 44.9475,
+  "lon": -72.437
+ },
+ "Jeffersonville, VT": {
+  "lat": 44.6439,
+  "lon": -72.8293
+ },
+ "Killington, VT": {
+  "lat": 43.6776,
+  "lon": -72.7798
+ },
+ "Londonderry, VT": {
+  "lat": 43.2265,
+  "lon": -72.8065
+ },
+ "Ludlow, VT": {
+  "lat": 43.3959,
+  "lon": -72.7006
+ },
+ "Lyndonville, VT": {
+  "lat": 44.5337,
+  "lon": -72.0032
+ },
+ "Malone, NY": {
+  "lat": 44.8487,
+  "lon": -74.2949
+ },
+ "Monticello, NY": {
+  "lat": 41.6557,
+  "lon": -74.6893
+ },
+ "Naples, NY": {
+  "lat": 42.6153,
+  "lon": -77.4025
+ },
+ "Newcomb, NY": {
+  "lat": 43.9697,
+  "lon": -74.1662
+ },
+ "North Creek, NY": {
+  "lat": 43.6978,
+  "lon": -73.986
+ },
+ "Old Forge, NY": {
+  "lat": 43.7101,
+  "lon": -74.9743
+ },
+ "Orchard Park, NY": {
+  "lat": 42.7676,
+  "lon": -78.7439
+ },
+ "Otis, MA": {
+  "lat": 42.1932,
+  "lon": -73.0918
+ },
+ "Patterson, NY": {
+  "lat": 41.5137,
+  "lon": -73.6062
+ },
+ "Peru, VT": {
+  "lat": 43.2298,
+  "lon": -72.8979
+ },
+ "Pittsfield, MA": {
+  "lat": 42.4501,
+  "lon": -73.2454
+ },
+ "Pittsford, NY": {
+  "lat": 43.0906,
+  "lon": -77.515
+ },
+ "Princeton, MA": {
+  "lat": 42.4487,
+  "lon": -71.8773
+ },
+ "Quechee, VT": {
+  "lat": 43.6462,
+  "lon": -72.4184
+ },
+ "Queensbury, NY": {
+  "lat": 43.3773,
+  "lon": -73.6132
+ },
+ "Richmond, VT": {
+  "lat": 44.4053,
+  "lon": -72.9929
+ },
+ "Rotterdam, NY": {
+  "lat": 42.787,
+  "lon": -73.971
+ },
+ "Roxbury, NY": {
+  "lat": 42.284,
+  "lon": -74.5649
+ },
+ "Saranac Lake, NY": {
+  "lat": 44.3295,
+  "lon": -74.1313
+ },
+ "Schroon Lake, NY": {
+  "lat": 43.8387,
+  "lon": -73.761
+ },
+ "Shrewsbury, MA": {
+  "lat": 42.2959,
+  "lon": -71.7129
+ },
+ "Skaneateles, NY": {
+  "lat": 42.947,
+  "lon": -76.4291
+ },
+ "Sodus, NY": {
+  "lat": 43.2378,
+  "lon": -77.0614
+ },
+ "South Pomfret, VT": {
+  "lat": 43.6651,
+  "lon": -72.5395
+ },
+ "South Strafford, VT": {
+  "lat": 43.8353,
+  "lon": -72.3662
+ },
+ "South Wales, NY": {
+  "lat": 42.709,
+  "lon": -78.5781
+ },
+ "Speculator, NY": {
+  "lat": 43.4973,
+  "lon": -74.3618
+ },
+ "St. Albans, VT": {
+  "lat": 44.8109,
+  "lon": -73.0832
+ },
+ "Stowe, VT": {
+  "lat": 44.4653,
+  "lon": -72.6846
+ },
+ "Stratton, VT": {
+  "lat": 43.0429,
+  "lon": -72.9109
+ },
+ "Swain, NY": {
+  "lat": 42.4778,
+  "lon": -77.8533
+ },
+ "Truxton, NY": {
+  "lat": 42.712,
+  "lon": -76.0285
+ },
+ "Tully, NY": {
+  "lat": 42.7981,
+  "lon": -76.1094
+ },
+ "Turin, NY": {
+  "lat": 43.6273,
+  "lon": -75.4113
+ },
+ "Utica, NY": {
+  "lat": 43.1009,
+  "lon": -75.2327
+ },
+ "Virgil, NY": {
+  "lat": 42.5106,
+  "lon": -76.1944
+ },
+ "Waitsfield, VT": {
+  "lat": 44.1901,
+  "lon": -72.8248
+ },
+ "Warren, VT": {
+  "lat": 44.112,
+  "lon": -72.856
+ },
+ "Warwick, NY": {
+  "lat": 41.2565,
+  "lon": -74.3599
+ },
+ "Watertown, NY": {
+  "lat": 43.9748,
+  "lon": -75.9108
+ },
+ "West Chazy, NY": {
+  "lat": 44.8206,
+  "lon": -73.5071
+ },
+ "West Dover, VT": {
+  "lat": 42.9393,
+  "lon": -72.8529
+ },
+ "West Point, NY": {
+  "lat": 41.3915,
+  "lon": -73.956
+ },
+ "Westernville, NY": {
+  "lat": 43.3056,
+  "lon": -75.3829
+ },
+ "Westford, MA": {
+  "lat": 42.5793,
+  "lon": -71.4378
+ },
+ "Williamstown, MA": {
+  "lat": 42.712,
+  "lon": -73.2037
+ },
+ "Wilmington, NY": {
+  "lat": 44.3884,
+  "lon": -73.8154
+ },
+ "Wilmington, VT": {
+  "lat": 42.8684,
+  "lon": -72.8715
+ },
+ "Windham, NY": {
+  "lat": 42.3073,
+  "lon": -74.2521
+ }
+}
