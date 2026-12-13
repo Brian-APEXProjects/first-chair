@@ -4,7 +4,7 @@ import SafariServices
 struct ResortDetailView: View {
     let resortID: String
     @EnvironmentObject private var model: BoardViewModel
-    @State private var trailMap: URL?
+    @State private var webSheet: URL?
     @State private var showMap = false
 
     var body: some View {
@@ -55,7 +55,7 @@ struct ResortDetailView: View {
                 if resort.trailMapFile != nil || resort.trailMapLink != nil {
                     Section {
                         Button {
-                            if resort.trailMapFile != nil { showMap = true } else { trailMap = resort.trailMapLink }
+                            if resort.trailMapFile != nil { showMap = true } else { webSheet = resort.trailMapLink }
                         } label: {
                             Label("Trail map", systemImage: "map.fill").font(.headline)
                                 .frame(maxWidth: .infinity)
@@ -92,7 +92,7 @@ struct ResortDetailView: View {
                             Text(deal.text)
                             if let conditions = deal.conditions { Text(conditions).font(.footnote).foregroundStyle(.secondary) }
                             if let link = resort.dealLink(deal) {
-                                Link(destination: link) { Label("See this deal", systemImage: "arrow.up.right.square") }
+                                Button { webSheet = link } label: { Label("Get this deal", systemImage: "ticket") }
                                     .font(.footnote.weight(.semibold)).buttonStyle(.borderless)
                             }
                         }
@@ -108,7 +108,9 @@ struct ResortDetailView: View {
                         Link(destination: link) { Label("Today's conditions page", systemImage: "snowflake") }
                     }
                     if let link = resort.buyTicketsLink {
-                        Link(destination: link) { Label("Lift tickets", systemImage: "ticket") }
+                        // Opens the resort's own checkout in a sheet, so buying never leaves the app.
+                        Button { webSheet = link } label: { Label("Buy lift tickets", systemImage: "ticket") }
+                            .accessibilityHint("Opens the resort's own ticket page")
                     }
                 }
                 Section("Source") {
@@ -127,7 +129,7 @@ struct ResortDetailView: View {
                 }
             }
             }
-            .sheet(item: $trailMap) { SafariView(url: $0).ignoresSafeArea() }
+            .sheet(item: $webSheet) { SafariView(url: $0).ignoresSafeArea() }
             .fullScreenCover(isPresented: $showMap) {
                 if let file = resort.trailMapFile { TrailMapView(title: resort.name, file: file) }
             }

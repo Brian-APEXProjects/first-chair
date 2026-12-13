@@ -402,6 +402,27 @@ for a in areas:
     else:
         a["websiteURL"], a["websiteKind"] = a["evidence"][0], "listing"
 
+# Ticket pages found as links on each area's own home page on 2026-12-13, for areas whose row
+# above had none. Only fills a blank; never replaces a link already in a row.
+TICKETS = {
+ "stowe-vt": "https://www.stowe.com/plan-your-trip/lift-access/tickets.aspx",
+ "hunter-ny": "https://www.huntermtn.com/plan-your-trip/lift-access/tickets.aspx",
+ "otis-ridge-ma": "https://otisridge.com/lift-tickets/",
+ "plattekill-ny": "https://plattekill.com/tickets/",
+ "holiday-mountain-ny": "https://skiholidaymtn.com/ski-snowboard-lift-tickets/",
+ "thunder-ridge-ny": "https://thunderridgeski.com/plan-your-trip/lift-tickets/",
+ "oak-mountain-ny": "https://oakmountainski.com/the-mountain/tickets/rates",
+ "snow-ridge-ny": "https://snowridge.com/lift-tickets/",
+ "greek-peak-ny": "https://www.greekpeak.net/lift-tickets/",
+ "bristol-ny": "https://www.bristolmountain.com/lift-tickets/",
+ "kissing-bridge-ny": "https://www.kissingbridge.com/visit/tickets-passes",
+ "buffalo-ski-center-ny": "https://www.buffaloskicenter.com/passes-tickets/",
+ "hermon-me": "https://skihermonmountain.com/rates/",
+ "black-mountain-me": "https://skiblackmountain.org/tickets-passes-2026",
+}
+assert set(TICKETS) <= {a["id"] for a in areas}
+for a in areas:
+    if not a["ticketsURL"]: a["ticketsURL"] = TICKETS.get(a["id"])
 tracked = [a for a in areas if a["proposed"] == "track"]
 ver = sum(a["verified"] for a in tracked)
 note = (f"{len(tracked)} areas tracked; catalog checked 2026-12-13 from search results; "

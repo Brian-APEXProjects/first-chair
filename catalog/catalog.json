@@ -75,7 +75,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.stowe.com/plan-your-trip/lift-access/tickets.aspx",
       "passAffiliation": "Epic",
       "verified": true,
       "evidence": [
@@ -1057,7 +1057,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://otisridge.com/conditions/",
-      "ticketsURL": null,
+      "ticketsURL": "https://otisridge.com/lift-tickets/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -1194,7 +1194,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.huntermtn.com/plan-your-trip/lift-access/tickets.aspx",
       "passAffiliation": "Epic",
       "verified": true,
       "evidence": [
@@ -1260,7 +1260,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://plattekill.com/trail-report",
-      "ticketsURL": null,
+      "ticketsURL": "https://plattekill.com/tickets/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -1287,7 +1287,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://skiholidaymtn.com/trail-conditions-map/",
-      "ticketsURL": null,
+      "ticketsURL": "https://skiholidaymtn.com/ski-snowboard-lift-tickets/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -1368,7 +1368,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://thunderridgeski.com/the-mountain/hours-of-operation/",
-      "ticketsURL": null,
+      "ticketsURL": "https://thunderridgeski.com/plan-your-trip/lift-tickets/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -1616,7 +1616,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": null,
-      "ticketsURL": null,
+      "ticketsURL": "https://oakmountainski.com/the-mountain/tickets/rates",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -1871,7 +1871,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://snowridge.com",
-      "ticketsURL": null,
+      "ticketsURL": "https://snowridge.com/lift-tickets/",
       "passAffiliation": "Indy",
       "verified": true,
       "evidence": [
@@ -1986,7 +1986,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://www.greekpeak.net/ski-ride/current-conditions",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.greekpeak.net/lift-tickets/",
       "passAffiliation": "Indy",
       "verified": true,
       "evidence": [
@@ -2159,7 +2159,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://www.bristolmountain.com/operating-hours/",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.bristolmountain.com/lift-tickets/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -2358,7 +2358,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": "https://kbski.com/on-the-slopes/slope-conditions",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.kissingbridge.com/visit/tickets-passes",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -2380,7 +2380,7 @@
       "access": "private",
       "operating": "yes",
       "conditionsURL": "https://www.buffaloskicenter.com/trail-conditions/",
-      "ticketsURL": null,
+      "ticketsURL": "https://www.buffaloskicenter.com/passes-tickets/",
       "passAffiliation": "Indy",
       "verified": false,
       "evidence": [
@@ -3115,7 +3115,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": null,
-      "ticketsURL": null,
+      "ticketsURL": "https://skihermonmountain.com/rates/",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
@@ -3137,7 +3137,7 @@
       "access": "public",
       "operating": "yes",
       "conditionsURL": null,
-      "ticketsURL": null,
+      "ticketsURL": "https://skiblackmountain.org/tickets-passes-2026",
       "passAffiliation": null,
       "verified": true,
       "evidence": [
