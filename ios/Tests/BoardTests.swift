@@ -94,7 +94,7 @@ final class BoardTests: XCTestCase {
         XCTAssertTrue(picks.allSatisfy { $0.resort == nil && !$0.detail.isEmpty })
     }
 
-    func testWidgetShowsFavoritesElseTopPicks() {
+    func testEasternDateFormat() {
         XCTAssertEqual(Fmt.todayEastern(Date(timeIntervalSince1970: 1_797_075_000)).count, 10)
     }
 }

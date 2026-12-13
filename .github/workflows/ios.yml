@@ -33,7 +33,7 @@ jobs:
           { xcodebuild -version; ls -d /Applications/Xcode*.app; xcrun --sdk iphonesimulator --show-sdk-version
             echo "---- errors, warnings, tests ----"
             grep -E "error:|warning:|Test Case|Executed|\*\* (BUILD|TEST)" build.log | sort -u | head -200
-            echo "---- tail ----"; tail -40 build.log; } > out/ios-build.txt 2>&1 || true
+            echo "---- tail ----"; tail -25 build.log | cut -c1-300; } > out/ios-build.txt 2>&1 || true
           cd out && git init -q -b ci-logs
           git config user.name "first-chair ci" && git config user.email "actions@users.noreply.github.com"
           git add -A && git commit -qm "iOS build log for ${{ github.sha }}"
