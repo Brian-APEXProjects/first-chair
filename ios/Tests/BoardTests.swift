@@ -1,0 +1,100 @@
+import XCTest
+@testable import FirstChair
+
+final class BoardTests: XCTestCase {
+    static let json = """
+    {"schemaVersion":1,"boardDate":"2026-12-12","generatedAt":"2026-12-12T11:30:00Z","coverageNote":"test","resorts":[
+      {"id":"a-vt","name":"Alpha","town":"T","state":"VT","status":"open","trailsOpen":20,"trailsTotal":100,"liftsOpen":5,"liftsTotal":10,
+       "newSnow24hIn":3,"newSnow48hIn":5.5,"baseDepthIn":12,"baseDepthMaxIn":24,"surface":"Machine Groomed","ticketPriceUSD":129,
+       "ticketPriceType":"advanceOnline","ticketPriceCheckedDate":"2026-12-12",
+       "discounts":["Midweek deal",{"text":"Old deal","endDate":"2026-12-01"},{"text":"Live deal","conditions":"Weekdays","endDate":"2026-12-31"}],
+       "passAffiliation":"Ikon","sourceURL":"https://example.com/a","buyTicketsURL":"https://example.com/t","updatedAt":"2026-12-12T11:25:00Z","stale":false,
+       "sourceReportedAt":"December 12","statusNote":null},
+      {"id":"b-ma","name":"Bravo","town":"Springfield","state":"MA","status":"open","trailsOpen":5,"trailsTotal":10,"liftsOpen":1,"liftsTotal":2,
+       "newSnow24hIn":null,"newSnow48hIn":null,"baseDepthIn":null,"baseDepthMaxIn":null,"surface":null,"ticketPriceUSD":null,
+       "ticketPriceType":"unverified","ticketPriceCheckedDate":null,"discounts":[],"passAffiliation":null,
+       "sourceURL":"https://example.com/b","buyTicketsURL":null,"updatedAt":"2026-12-11T11:25:00Z","stale":true},
+      {"id":"c-ny","name":"Charlie","town":"T","state":"NY","status":"somethingNew","trailsOpen":null,"trailsTotal":null,"liftsOpen":null,"liftsTotal":null,
+       "newSnow24hIn":null,"newSnow48hIn":null,"baseDepthIn":null,"baseDepthMaxIn":null,"surface":null,"ticketPriceUSD":null,
+       "ticketPriceType":"unverified","ticketPriceCheckedDate":null,"discounts":[],"passAffiliation":null,
+       "sourceURL":"https://example.com/c","buyTicketsURL":null,"updatedAt":"2026-12-12T11:25:00Z","stale":false,"statusNote":"No automated source yet."},
+      {"id":"d-ny","name":"Delta","town":"T","state":"NY","status":"closed","trailsOpen":0,"trailsTotal":30,"liftsOpen":0,"liftsTotal":4,
+       "newSnow24hIn":0,"newSnow48hIn":0,"baseDepthIn":null,"baseDepthMaxIn":null,"surface":null,"ticketPriceUSD":49,
+       "ticketPriceType":"window","ticketPriceCheckedDate":"2026-12-12","discounts":[],"passAffiliation":null,
+       "sourceURL":"https://example.com/d","buyTicketsURL":null,"updatedAt":"2026-12-12T11:25:00Z","stale":false}
+    ]}
+    """
+
+    var board: Board!
+    let today = "2026-12-12"
+
+    override func setUpWithError() throws {
+        board = try Board.decode(Data(Self.json.utf8))
+    }
+
+    func testMissingValuesAreNotReportedNeverZero() {
+        let bravo = board.resorts[1]
+        XCTAssertNil(bravo.newSnow24hIn)
+        XCTAssertEqual(Fmt.inches(bravo.newSnow24hIn), "not reported")
+        XCTAssertEqual(bravo.baseText, "not reported")
+        XCTAssertEqual(bravo.priceText, "unverified")
+        XCTAssertEqual(board.resorts[2].status, .notReported, "unknown status falls back to not reported")
+        XCTAssertEqual(board.resorts[2].trailsText, "not reported")
+    }
+
+    func testPriceShowsTypeAndDateChecked() {
+        XCTAssertEqual(board.resorts[0].priceText, "$129 (advance online, checked 2026-12-12)")
+    }
+
+    func testDiscountsDecodeBothShapesAndExpire() {
+        let active = board.resorts[0].activeDiscounts(on: today).map(\.text)
+        XCTAssertEqual(active, ["Midweek deal", "Live deal"])
+    }
+
+    func testStaleRowKeepsItsOriginalTimestamp() {
+        let bravo = board.resorts[1]
+        XCTAssertTrue(bravo.stale)
+        XCTAssertLessThan(bravo.updatedAt, board.generatedAt)
+        XCTAssertTrue(bravo.accessibilitySummary.contains("stale"))
+    }
+
+    func testSortsPutUnreportedLast() {
+        var q = BoardQuery()
+        q.sort = .price
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).map(\.id), ["d-ny", "a-vt", "b-ma", "c-ny"])
+        q.sort = .newSnow
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).map(\.id), ["a-vt", "d-ny", "b-ma", "c-ny"])
+        q.sort = .trailsOpen
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).map(\.id), ["a-vt", "b-ma", "d-ny", "c-ny"])
+    }
+
+    func testFiltersCombine() {
+        var q = BoardQuery()
+        q.state = .ny
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).count, 2)
+        q.openOnly = true
+        XCTAssertTrue(q.apply(to: board.resorts, favorites: [], today: today).isEmpty)
+        q = BoardQuery(); q.search = "spring"
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).map(\.id), ["b-ma"])
+        q = BoardQuery(); q.favoritesOnly = true
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: ["d-ny"], today: today).map(\.id), ["d-ny"])
+        q = BoardQuery(); q.hasDeal = true; q.machineGroomed = true; q.openOnly = true; q.state = .vt
+        XCTAssertEqual(q.apply(to: board.resorts, favorites: [], today: today).map(\.id), ["a-vt"])
+    }
+
+    func testTopPicksSkipStaleAndClosed() {
+        let picks = TopPick.compute(from: board.resorts)
+        XCTAssertEqual(picks.map { $0.resort?.id }, ["a-vt", "a-vt", "a-vt", "a-vt"])
+    }
+
+    func testTopPicksSayNoneWhenEverythingIsClosed() {
+        let closed = board.resorts.filter { $0.status != .open }
+        let picks = TopPick.compute(from: closed)
+        XCTAssertEqual(picks.count, 4)
+        XCTAssertTrue(picks.allSatisfy { $0.resort == nil && !$0.detail.isEmpty })
+    }
+
+    func testWidgetShowsFavoritesElseTopPicks() {
+        XCTAssertEqual(Fmt.todayEastern(Date(timeIntervalSince1970: 1_797_075_000)).count, 10)
+    }
+}

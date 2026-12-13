@@ -1,0 +1,142 @@
+import SwiftUI
+
+struct BoardView: View {
+    @EnvironmentObject private var model: BoardViewModel
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if let board = model.board {
+                    Section { header(board) }
+                    Section("Top picks today") { TopPicksStrip(picks: model.topPicks) }
+                    Section {
+                        NavigationLink {
+                            DealsView()
+                        } label: {
+                            Label("Ways to pay less (\(model.deals.count))", systemImage: "tag")
+                        }
+                    }
+                    Section { filters }
+                    Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
+                        if model.visibleResorts.isEmpty {
+                            Text("No areas match these filters.").foregroundStyle(.secondary)
+                        }
+                        ForEach(model.visibleResorts) { resort in
+                            NavigationLink(value: resort.id) {
+                                ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today)
+                            }
+                            .swipeActions(edge: .leading) {
+                                Button {
+                                    model.toggleFavorite(resort.id)
+                                } label: {
+                                    Label(model.isFavorite(resort.id) ? "Unstar" : "Star", systemImage: "star")
+                                }
+                                .tint(.yellow)
+                            }
+                        }
+                    }
+                    Section {
+                        Text("Conditions are gathered from each resort's own published report and linked on every row. First Chair does not do its own reporting. \(board.coverageNote).")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                } else if model.isRefreshing {
+                    ProgressView("Loading today's board\u{2026}")
+                } else {
+                    ContentUnavailableView("No board yet", systemImage: "wifi.slash",
+                                           description: Text("Connect to the internet and pull down to refresh."))
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle("First Chair")
+            .navigationDestination(for: String.self) { ResortDetailView(resortID: $0) }
+            .searchable(text: $model.query.search, prompt: "Resort or town")
+            .refreshable { await model.refresh() }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Picker("Sort by", selection: $model.query.sort) {
+                            ForEach(BoardQuery.Sort.allCases) { Text($0.rawValue).tag($0) }
+                        }
+                    } label: {
+                        Label("Sort", systemImage: "arrow.up.arrow.down")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        Task { await model.refresh() }
+                    } label: {
+                        if model.isRefreshing { ProgressView() } else { Label("Refresh", systemImage: "arrow.clockwise") }
+                    }
+                    .disabled(model.isRefreshing)
+                }
+            }
+        }
+    }
+
+    private func header(_ board: Board) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Board for \(board.boardDate)").font(.headline)
+            Text("Generated \(Fmt.dateTime(board.generatedAt))").font(.subheadline).foregroundStyle(.secondary)
+            if model.showingSavedBoard {
+                Label("Couldn't refresh. Showing the saved board from \(Fmt.dateTime(board.generatedAt)).", systemImage: "wifi.slash")
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Color("StaleText"))
+            }
+            let open = board.resorts.filter { $0.status == .open }.count
+            Text("\(open) of \(board.resorts.count) areas reporting open").font(.subheadline)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var filters: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Picker("State", selection: $model.query.state) {
+                ForEach(BoardQuery.StateFilter.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    FilterChip(title: "Open only", symbol: "checkmark.circle", isOn: $model.query.openOnly)
+                    FilterChip(title: "Favorites", symbol: "star", isOn: $model.query.favoritesOnly)
+                    FilterChip(title: "Has a deal", symbol: "tag", isOn: $model.query.hasDeal)
+                    FilterChip(title: "Machine-groomed", symbol: "snowflake", isOn: $model.query.machineGroomed)
+                }
+            }
+            Text("Sorted by \(model.query.sort.rawValue.lowercased())").font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+struct TopPicksStrip: View {
+    let picks: [TopPick]
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                ForEach(picks) { pick in
+                    if let resort = pick.resort {
+                        NavigationLink(value: resort.id) { card(pick) }.buttonStyle(.plain)
+                    } else {
+                        card(pick)
+                    }
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 0))
+    }
+
+    private func card(_ pick: TopPick) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label(pick.title, systemImage: pick.symbol).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(pick.resort?.name ?? "None today").font(.headline)
+            Text(pick.detail).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(width: 210, alignment: .leading)
+        .frame(minHeight: 110, alignment: .topLeading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color(.separator)))
+        .accessibilityElement(children: .combine)
+    }
+}

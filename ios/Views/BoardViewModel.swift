@@ -1,0 +1,51 @@
+import SwiftUI
+import WidgetKit
+
+@MainActor
+final class BoardViewModel: ObservableObject {
+    @Published var board: Board? = BoardCache.load()
+    @Published var favorites: Set<String> = Favorites.load()
+    @Published var query = BoardQuery()
+    @Published var isRefreshing = false
+    /// True when the last refresh failed and the screen is showing the saved board.
+    @Published var showingSavedBoard = false
+
+    var today: String { Fmt.todayEastern() }
+
+    var visibleResorts: [Resort] {
+        query.apply(to: board?.resorts ?? [], favorites: favorites, today: today)
+    }
+
+    var topPicks: [TopPick] { TopPick.compute(from: board?.resorts ?? []) }
+
+    var deals: [(resort: Resort, discount: Discount)] {
+        (board?.resorts ?? []).flatMap { resort in
+            resort.activeDiscounts(on: today).map { (resort, $0) }
+        }
+    }
+
+    func resort(id: String) -> Resort? { board?.resorts.first { $0.id == id } }
+
+    func refresh() async {
+        guard !isRefreshing else { return }
+        isRefreshing = true
+        defer { isRefreshing = false }
+        do {
+            board = try await BoardService.fetch()
+            showingSavedBoard = false
+            WidgetCenter.shared.reloadAllTimelines()
+        } catch {
+            showingSavedBoard = true
+        }
+    }
+
+    func isFavorite(_ id: String) -> Bool { favorites.contains(id) }
+
+    func toggleFavorite(_ id: String) {
+        if favorites.contains(id) { favorites.remove(id) } else { favorites.insert(id) }
+        Favorites.save(favorites)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    func reloadFavorites() { favorites = Favorites.load() }
+}

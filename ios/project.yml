@@ -1,0 +1,66 @@
+name: FirstChair
+options:
+  bundleIdPrefix: com.firstchair
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  FirstChair:
+    type: application
+    platform: iOS
+    sources: [App, Models, Services, Views, Resources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: First Chair
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.firstchair.app.refresh]
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [firstchair]
+    entitlements:
+      path: App/FirstChair.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.firstchair.app]
+    dependencies:
+      - target: FirstChairWidget
+    scheme:
+      testTargets: [FirstChairTests]
+  FirstChairWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Models, Services, Resources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app.widget
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: First Chair
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/FirstChairWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.firstchair.app]
+  FirstChairTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: FirstChair
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstchair.app.tests

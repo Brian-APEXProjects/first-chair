@@ -1,0 +1,40 @@
+name: iOS build and test
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - run: brew install xcodegen
+      - run: cd ios && xcodegen generate
+      - name: Build and test on a simulator
+        run: |
+          set -o pipefail
+          xcrun simctl list devices available | grep iPhone | head -5
+          DEST=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE '[0-9A-F-]{36}')
+          cd ios && xcodebuild test -project FirstChair.xcodeproj -scheme FirstChair -destination "id=$DEST" CODE_SIGNING_ALLOWED=NO > ../build.log 2>&1
+      - name: Publish the build log to the "ci-logs" branch
+        if: always()
+        run: |
+          mkdir out
+          { xcodebuild -version; ls -d /Applications/Xcode*.app; xcrun --sdk iphonesimulator --show-sdk-version
+            echo "---- errors, warnings, tests ----"
+            grep -E "error:|warning:|Test Case|Executed|\*\* (BUILD|TEST)" build.log | sort -u | head -200
+            echo "---- tail ----"; tail -40 build.log; } > out/ios-build.txt 2>&1 || true
+          cd out && git init -q -b ci-logs
+          git config user.name "first-chair ci" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "iOS build log for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs
