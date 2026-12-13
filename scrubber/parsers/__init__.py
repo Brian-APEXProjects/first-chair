@@ -36,4 +36,6 @@ REGISTRY = {
     "thunder-ridge-ny": tr.thunder_ridge, "saskadena-six-vt": tr.saskadena_six,
     "bolton-valley-vt": tr.bolton, "jiminy-peak-ma": tr.jiminy, "labrador-ny": tr.labrador, "song-mountain-ny": tr.song,
     "ski-bradford-ma": tr.bradford, "ski-ward-ma": tr.ski_ward, "butternut-ma": tr.butternut, "plattekill-ny": tr.plattekill,
+    "otis-ridge-ma": tr.otis_ridge, "berkshire-east-ma": tr.berkshire_east, "snow-ridge-ny": tr.snow_ridge,
+    "northeast-slopes-vt": tr.northeast_slopes, "holimont-ny": tr.holimont,
 }

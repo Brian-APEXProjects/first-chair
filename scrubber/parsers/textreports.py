@@ -147,3 +147,45 @@ def _skicny(name):
         return out
     return parse
 labrador, song = _skicny("Labrador"), _skicny("Song")
+
+
+def _stated(t, pattern, note):
+    """A resort saying in plain words that it has not opened yet. Only the quoted words are reported."""
+    return {"declaredStatus": "closed", "statusNote": note} if re.search(pattern, t, re.I) else {}
+
+def _this_season(month_day, fmt="%B %d"):
+    """A date printed without a year: take the occurrence closest to today, never the future by much."""
+    today = date.today()
+    for y in (today.year, today.year - 1):
+        d = datetime.strptime(f"{month_day} {y}", fmt + " %Y").date()
+        if d <= today + timedelta(days=2): return d
+
+def otis_ridge(get):
+    t = text(get("https://otisridge.com/conditions/")); out = {}
+    m = re.search(r"Mountain Status: (Opening Soon|Closed|Open)\b", t)
+    d = re.search(r"applies to \w+, (\w+ \d{1,2})\.", t)
+    if not (m and d): return out
+    out["reportedOn"] = _this_season(d.group(1)); out["sourceReportedAt"] = d.group(1)
+    out["declaredStatus"] = "open" if m.group(1) == "Open" else "closed"
+    out["statusNote"] = f"Resort says: {m.group(1)}."
+    return out
+
+def berkshire_east(get):
+    return _stated(text(get("https://berkshireeast.com/winter/mountain-conditions")),
+                   r"Berkshire East is closed\. Stay tuned for an opening day", "Resort says: closed, opening day not announced.")
+
+def snow_ridge(get):
+    return _stated(text(get("https://snowridge.com")), r"Opening day to be announced", "Resort says: opening day to be announced.")
+
+def northeast_slopes(get):
+    return _stated(text(get("https://northeastslopes.org/")), r"Opening day TBD", "Resort says: opening day TBD.")
+
+def holimont(get):
+    t = text(get("https://holimont.com/resources/snow-report/")); out = {}
+    m = re.search(r"\w+, (\w+ \d{1,2})(?:st|nd|rd|th), (\d{4}) . .{0,60}?Total Slopes Open: (\d+)", t)
+    if not m: return out
+    out["reportedOn"] = datetime.strptime(f"{m.group(1)} {m.group(2)}", "%B %d %Y").date()
+    out["sourceReportedAt"] = f"{m.group(1)}, {m.group(2)}"
+    out["trailsOpen"] = int(m.group(3))
+    _range(r'Average Base Depth: ([\d.]+)"(?:-([\d.]+)")?', t, out)
+    return out

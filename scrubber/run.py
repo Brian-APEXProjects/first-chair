@@ -60,6 +60,12 @@ def scrub_area(area, previous, now, board_date, parsers, get):
         # The source's own report is older than yesterday: its snowfall figures are not "new snow" today.
         row["newSnow24hIn"] = row["newSnow48hIn"] = None
         row["statusNote"] = "Source's snow report is dated; snowfall not shown."
+    declared = data.get("declaredStatus")
+    if declared in ("open", "closed"):
+        # The source says in words whether it is operating (e.g. "Opening day to be announced").
+        row["status"] = declared
+        row["statusNote"] = data.get("statusNote") or row["statusNote"]
+        return row, "ok"
     if all(row[k] is None for k in NUMERIC):
         if previous: return {**previous, "stale": True}, "parser found nothing (page changed?), carried over stale"
         row["statusNote"] = "Source page could not be read today."
