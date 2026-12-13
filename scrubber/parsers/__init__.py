@@ -42,4 +42,5 @@ REGISTRY = {
     "mount-peter-ny": tr.mount_peter,
     "kissing-bridge-ny": tr.kissing_bridge, "catamount-ny": tr.catamount, "mt-pisgah-ny": tr.mt_pisgah,
     "emery-park-ny": tr.erie_park("Emery Park"), "chestnut-ridge-ny": tr.erie_park("Chestnut Ridge"),
+    "buffalo-ski-center-ny": tr.buffalo_ski_center, "holiday-mountain-ny": tr.holiday_mountain, "bousquet-ma": tr.bousquet,
 }

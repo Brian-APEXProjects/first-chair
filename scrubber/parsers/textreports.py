@@ -259,3 +259,34 @@ def erie_park(park):
         out["declaredStatus"] = status.lower(); out["statusNote"] = f"Erie County Parks says downhill skiing is {status.lower()}."
         return out
     return parse
+
+def buffalo_ski_center(get):
+    t = text(get("https://www.buffaloskicenter.com/trail-conditions/")); out = {}
+    m = re.search(r"Today.s Date: (\w+ \d{1,2}, \d{4})", t)
+    if not m: return out
+    out["reportedOn"] = datetime.strptime(m.group(1), "%B %d, %Y").date(); out["sourceReportedAt"] = m.group(1)
+    lifts = re.search(r"UPHILL POLICY Lifts (.*?) Tamarack Area", t)
+    if lifts:
+        marks = re.findall(r"\b(open|closed)\b", lifts.group(1), re.I)
+        if marks: out.update(liftsOpen=sum(x.lower() == "open" for x in marks), liftsTotal=len(marks))
+    trails = re.findall(r"\(\d+\) [^()]{2,40}? (Open|Closed)\b", t)
+    if trails: out.update(trailsOpen=trails.count("Open"), trailsTotal=len(trails))
+    return out
+
+def holiday_mountain(get):
+    t = text(get("https://skiholidaymtn.com/trail-conditions-map/")); out = {}
+    m = re.search(r"Quickway Triple Lift: (.*?) Snowtubing Lane", t)
+    if not m: return out
+    marks = re.findall(r"\b(OPEN|CLOSED)\b", m.group(1))
+    if marks: out.update(trailsOpen=marks.count("OPEN"), trailsTotal=len(marks))
+    if "Lifts CLOSED FOR THE SEASON" in t and not out.get("trailsOpen"):
+        out.update(declaredStatus="closed", statusNote="Resort says: closed for the season.")
+    return out
+
+def bousquet(get):
+    t = text(get("https://bousquetmountain.com/lift-trail-status/")); out = {}
+    marks = re.findall(r"(?:Blue Chair|Yellow Chair|Ski Carpet) (Open|Closed)\b", t)
+    if len(marks) == 3: out.update(liftsOpen=marks.count("Open"), liftsTotal=3)
+    if re.search(r"Mountain Hours CLOSED FOR THE SEASON", t) and not out.get("liftsOpen"):
+        out.update(declaredStatus="closed", statusNote="Resort says: closed for the season.")
+    return out
