@@ -2,16 +2,20 @@ import SwiftUI
 
 struct BoardView: View {
     @EnvironmentObject private var model: BoardViewModel
+    @Binding var path: [String]
 
     var body: some View {
         List {
             if let board = model.board {
-                Section {
-                    Hero(board: board)
-                        .listRowInsets(EdgeInsets())
-                    updated(board)
+                // While searching, the results come straight to the top.
+                if model.query.search.isEmpty {
+                    Section {
+                        Hero(board: board)
+                            .listRowInsets(EdgeInsets())
+                        updated(board)
+                    }
+                    Section { TopPicksGrid(picks: model.topPicks) { path.append($0) } }
                 }
-                Section { TopPicksGrid(picks: model.topPicks) }
                 Section { filters }
                 Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
                     if model.visibleResorts.isEmpty {
@@ -145,6 +149,7 @@ struct Hero: View {
 /// The four picks, all visible at once: two by two, or stacked at very large text sizes.
 struct TopPicksGrid: View {
     let picks: [TopPick]
+    let open: (String) -> Void
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -152,7 +157,9 @@ struct TopPicksGrid: View {
         LazyVGrid(columns: columns, spacing: 8) {
             ForEach(Array(picks.enumerated()), id: \.element.id) { index, pick in
                 if let resort = pick.resort {
-                    NavigationLink(value: resort.id) { tile(pick, index) }.buttonStyle(.plain)
+                    Button { open(resort.id) } label: { tile(pick, index) }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Opens \(resort.name)")
                 } else {
                     tile(pick, index)
                 }

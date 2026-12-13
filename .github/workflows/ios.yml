@@ -40,15 +40,18 @@ jobs:
           go() { xcrun simctl terminate "$DEST" io.github.brian-apexprojects.firstchair 2>/dev/null || true; xcrun simctl launch "$DEST" io.github.brian-apexprojects.firstchair "${@:2}"; sleep 10; xcrun simctl io "$DEST" screenshot "shots/$1.png"; }
           xcrun simctl ui "$DEST" appearance light
           go 1-board-light
+          go 1b-rows-light -route search/k
           go 2-detail-light -route resort/stowe-vt
           go 3-deals-light -route deals
           go 3b-favorites-light -route favorites
           xcrun simctl ui "$DEST" appearance dark
           go 4-board-dark
+          go 4b-rows-dark -route search/k
           go 5-detail-dark -route resort/jay-peak-vt
           xcrun simctl ui "$DEST" appearance light
           xcrun simctl ui "$DEST" content_size accessibility-extra-extra-extra-large
           go 6-board-largest-type
+          go 6b-rows-largest-type -route search/k
           go 7-detail-largest-type -route resort/stowe-vt
           xcrun simctl ui "$DEST" content_size large
       - name: Publish the build log to the "ci-logs" branch

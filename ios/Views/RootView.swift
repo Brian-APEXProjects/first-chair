@@ -11,7 +11,7 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             NavigationStack(path: $todayPath) {
-                BoardView()
+                BoardView(path: $todayPath)
                     .navigationDestination(for: String.self) { ResortDetailView(resortID: $0) }
             }
             .tabItem { Label("Today", systemImage: "mountain.2.fill") }
@@ -46,6 +46,10 @@ struct RootView: View {
         if route.hasPrefix("resort/") {
             tab = .today
             todayPath = [String(route.dropFirst("resort/".count))]
+        } else if route.hasPrefix("search/") {
+            tab = .today
+            todayPath = []
+            model.query.search = String(route.dropFirst("search/".count))
         } else if route == "deals" {
             tab = .deals
         } else if route == "favorites" {
