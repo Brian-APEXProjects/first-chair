@@ -2,115 +2,95 @@ import SwiftUI
 
 struct BoardView: View {
     @EnvironmentObject private var model: BoardViewModel
-    @State private var path: [String] = []
-    static let dealsRoute = "#deals"
 
     var body: some View {
-        NavigationStack(path: $path) {
-            List {
-                if let board = model.board {
-                    Section {
-                        header(board)
-                        TopPicksStrip(picks: model.topPicks)
+        List {
+            if let board = model.board {
+                Section {
+                    Hero(board: board)
+                        .listRowInsets(EdgeInsets())
+                    updated(board)
+                }
+                Section { TopPicksGrid(picks: model.topPicks) }
+                Section { filters }
+                Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
+                    if model.visibleResorts.isEmpty {
+                        Text("No areas match these filters.").foregroundStyle(.secondary)
                     }
-                    Section {
-                        filters
-                        NavigationLink(value: Self.dealsRoute) {
-                            Label("Ways to pay less (\(model.deals.count))", systemImage: "tag")
+                    ForEach(model.visibleResorts) { resort in
+                        NavigationLink(value: resort.id) {
+                            ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today)
                         }
-                    }
-                    Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
-                        if model.visibleResorts.isEmpty {
-                            Text("No areas match these filters.").foregroundStyle(.secondary)
-                        }
-                        ForEach(model.visibleResorts) { resort in
-                            NavigationLink(value: resort.id) {
-                                ResortRow(resort: resort, isFavorite: model.isFavorite(resort.id), today: model.today)
+                        .swipeActions(edge: .leading) {
+                            Button {
+                                model.toggleFavorite(resort.id)
+                            } label: {
+                                Label(model.isFavorite(resort.id) ? "Unstar" : "Star", systemImage: "star")
                             }
-                            .swipeActions(edge: .leading) {
-                                Button {
-                                    model.toggleFavorite(resort.id)
-                                } label: {
-                                    Label(model.isFavorite(resort.id) ? "Unstar" : "Star", systemImage: "star")
-                                }
-                                .tint(.yellow)
-                            }
+                            .tint(.yellow)
                         }
                     }
-                    Section {
-                        Text("Conditions are gathered from each resort's own published report and linked on every row. First Chair does not do its own reporting. \(board.coverageNote).")
-                            .font(.footnote).foregroundStyle(.secondary)
+                }
+                Section {
+                    Text("Conditions are gathered from each resort's own published report and linked on every row. First Chair does not do its own reporting. \(board.coverageNote).")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            } else if model.isRefreshing {
+                ProgressView("Loading today's board\u{2026}")
+            } else {
+                ContentUnavailableView("No board yet", systemImage: "wifi.slash",
+                                       description: Text("Connect to the internet and pull down to refresh."))
+            }
+        }
+        .listStyle(.insetGrouped)
+        .listSectionSpacing(.compact)
+        .navigationTitle("First Chair")
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $model.query.search, prompt: "Search mountain or town")
+        .refreshable { await model.refresh() }
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Menu {
+                    Picker("Sort by", selection: $model.query.sort) {
+                        ForEach(BoardQuery.Sort.allCases) { Text($0.rawValue).tag($0) }
                     }
-                } else if model.isRefreshing {
-                    ProgressView("Loading today's board\u{2026}")
-                } else {
-                    ContentUnavailableView("No board yet", systemImage: "wifi.slash",
-                                           description: Text("Connect to the internet and pull down to refresh."))
+                } label: {
+                    Label("Sort", systemImage: "arrow.up.arrow.down")
                 }
             }
-            .listStyle(.insetGrouped)
-            .listSectionSpacing(.compact)
-            .navigationTitle("First Chair")
-            .navigationDestination(for: String.self) { route in
-                if route == Self.dealsRoute { DealsView() } else { ResortDetailView(resortID: route) }
-            }
-            // firstchair://board (widget), firstchair://resort/<id>, firstchair://deals
-            .onAppear {
-                // Screenshot runs pass "-route resort/<id>" or "-route deals" at launch.
-                if let route = UserDefaults.standard.string(forKey: "route") {
-                    path = route == "deals" ? [Self.dealsRoute] : [String(route.dropFirst("resort/".count))]
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Task { await model.refresh() }
+                } label: {
+                    if model.isRefreshing { ProgressView() } else { Label("Refresh", systemImage: "arrow.clockwise") }
                 }
-            }
-            .onOpenURL { url in
-                switch url.host {
-                case "resort": path = url.pathComponents.dropFirst().first.map { [$0] } ?? []
-                case "deals": path = [Self.dealsRoute]
-                default: path = []
-                }
-            }
-            .searchable(text: $model.query.search, prompt: "Resort or town")
-            .refreshable { await model.refresh() }
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Menu {
-                        Picker("Sort by", selection: $model.query.sort) {
-                            ForEach(BoardQuery.Sort.allCases) { Text($0.rawValue).tag($0) }
-                        }
-                    } label: {
-                        Label("Sort", systemImage: "arrow.up.arrow.down")
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await model.refresh() }
-                    } label: {
-                        if model.isRefreshing { ProgressView() } else { Label("Refresh", systemImage: "arrow.clockwise") }
-                    }
-                    .disabled(model.isRefreshing)
-                }
+                .disabled(model.isRefreshing)
             }
         }
     }
 
-    private func header(_ board: Board) -> some View {
-        let open = board.resorts.filter { $0.status == .open }.count
-        return VStack(alignment: .leading, spacing: 2) {
-            Text("\(Fmt.boardDay(board.boardDate)) \u{00B7} \(open) of \(board.resorts.count) open").font(.headline)
-            Text("Updated \(Fmt.dateTime(board.generatedAt))").font(.footnote).foregroundStyle(.secondary)
+    private func updated(_ board: Board) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Updated \(Fmt.dateTime(board.generatedAt)). Counts are as each mountain last reported them.")
+                .font(.footnote).foregroundStyle(.secondary)
             if model.showingSavedBoard {
-                Label("Couldn't refresh. Showing the saved board from \(Fmt.dateTime(board.generatedAt)).", systemImage: "wifi.slash")
+                Label("Couldn't refresh. Showing the saved board.", systemImage: "wifi.slash")
                     .font(.footnote.weight(.semibold)).foregroundStyle(Color("StaleText"))
             }
         }
-        .accessibilityElement(children: .combine)
     }
 
     private var filters: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Picker("State", selection: $model.query.state) {
-                ForEach(BoardQuery.StateFilter.allCases) { Text($0.rawValue).tag($0) }
+        VStack(alignment: .leading, spacing: 10) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(BoardQuery.StateFilter.allCases) { state in
+                        FilterChip(title: state.longName, symbol: nil, isOn: Binding(
+                            get: { model.query.state == state },
+                            set: { _ in model.query.state = state }))
+                    }
+                }
             }
-            .pickerStyle(.segmented)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     FilterChip(title: "Open only", symbol: "checkmark.circle", isOn: $model.query.openOnly)
@@ -124,57 +104,79 @@ struct BoardView: View {
     }
 }
 
-struct TopPicksStrip: View {
+/// Dawn-over-the-ridge header, drawn in code so it scales and needs no artwork.
+struct Hero: View {
+    let board: Board
+
+    var body: some View {
+        let open = board.resorts.filter { $0.status == .open }.count
+        ZStack(alignment: .bottomLeading) {
+            LinearGradient(colors: [Color(red: 0.09, green: 0.17, blue: 0.36), Color(red: 0.93, green: 0.47, blue: 0.35), Color(red: 1.0, green: 0.78, blue: 0.47)],
+                           startPoint: .top, endPoint: .bottom)
+            Ridge().fill(Color(red: 0.07, green: 0.20, blue: 0.17))
+            LinearGradient(colors: [.clear, .black.opacity(0.55)], startPoint: .center, endPoint: .bottom)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("VT \u{00B7} MA \u{00B7} NY ski board").font(.title2.weight(.heavy))
+                Text("\(Fmt.boardDay(board.boardDate)) \u{00B7} \(open) of \(board.resorts.count) areas reporting open").font(.subheadline.weight(.medium))
+            }
+            .foregroundStyle(.white)
+            .padding(16)
+        }
+        .frame(minHeight: 150)
+        .accessibilityElement(children: .combine)
+    }
+
+    private struct Ridge: Shape {
+        func path(in r: CGRect) -> Path {
+            var p = Path()
+            p.move(to: CGPoint(x: 0, y: r.maxY))
+            p.addLine(to: CGPoint(x: 0, y: r.height * 0.70))
+            p.addLine(to: CGPoint(x: r.width * 0.22, y: r.height * 0.42))
+            p.addLine(to: CGPoint(x: r.width * 0.40, y: r.height * 0.62))
+            p.addLine(to: CGPoint(x: r.width * 0.66, y: r.height * 0.28))
+            p.addLine(to: CGPoint(x: r.width, y: r.height * 0.66))
+            p.addLine(to: CGPoint(x: r.width, y: r.maxY))
+            p.closeSubpath()
+            return p
+        }
+    }
+}
+
+/// The four picks, all visible at once: two by two, or stacked at very large text sizes.
+struct TopPicksGrid: View {
     let picks: [TopPick]
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        if typeSize.isAccessibilitySize {
-            // Side-scrolling cards can't hold very large text; stack the picks as full-width rows instead.
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
+        LazyVGrid(columns: columns, spacing: 8) {
             ForEach(picks) { pick in
                 if let resort = pick.resort {
-                    NavigationLink(value: resort.id) { line(pick) }
+                    NavigationLink(value: resort.id) { tile(pick) }.buttonStyle(.plain)
                 } else {
-                    line(pick)
+                    tile(pick)
                 }
             }
-        } else {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: 8) {
-                    ForEach(picks) { pick in
-                        if let resort = pick.resort {
-                            NavigationLink(value: resort.id) { card(pick) }.buttonStyle(.plain)
-                        } else {
-                            card(pick)
-                        }
-                    }
-                }
+        }
+        .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
+        .listRowBackground(Color.clear)
+    }
+
+    private func tile(_ pick: TopPick) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(pick.title.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            Text(pick.resort == nil ? "None reported" : pick.detail)
+                .font(.headline).foregroundStyle(pick.resort == nil ? .secondary : .primary)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, 4)
+            if let resort = pick.resort {
+                Text("\(resort.name) \u{00B7} \(resort.state)").font(.subheadline).foregroundStyle(.tint).underline()
+            } else {
+                Text(pick.detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
-            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 0))
         }
-    }
-
-    private func line(_ pick: TopPick) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(pick.title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(pick.resort?.name ?? "None today").font(.headline)
-            Text(pick.detail).font(.footnote).foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    private func card(_ pick: TopPick) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label(pick.title, systemImage: pick.symbol).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(pick.resort?.name ?? "None today").font(.subheadline.weight(.semibold))
-            Text(pick.detail).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(10)
-        .frame(width: 180, alignment: .leading)
-        .frame(maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
         .accessibilityElement(children: .combine)
     }
 }

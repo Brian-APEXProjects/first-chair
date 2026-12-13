@@ -5,6 +5,14 @@ struct BoardQuery: Equatable {
     enum StateFilter: String, CaseIterable, Identifiable {
         case all = "All", vt = "VT", ma = "MA", ny = "NY"
         var id: String { rawValue }
+        var longName: String {
+            switch self {
+            case .all: return "All three"
+            case .vt: return "Vermont"
+            case .ma: return "Massachusetts"
+            case .ny: return "New York"
+            }
+        }
     }
 
     enum Sort: String, CaseIterable, Identifiable {
@@ -66,13 +74,13 @@ struct TopPick: Identifiable {
         let cheapest = open.filter { $0.verifiedPrice != nil }.min { ($0.verifiedPrice ?? 0) < ($1.verifiedPrice ?? 0) }
         return [
             TopPick(id: "trails", title: "Most trails open", symbol: "figure.skiing.downhill", resort: trails,
-                    detail: trails.map { "\($0.trailsText) trails" } ?? "No open resort is reporting trails today"),
+                    detail: trails.map { "\($0.trailsText.replacingOccurrences(of: " / ", with: " of ")) trails" } ?? "No open resort is reporting trails today"),
             TopPick(id: "terrain", title: "Most terrain open", symbol: "mountain.2.fill", resort: terrain,
                     detail: terrain.map { "\(Int((($0.terrainShare ?? 0) * 100).rounded()))% of trails" } ?? "No open resort is reporting terrain today"),
-            TopPick(id: "snow", title: "Most new snow", symbol: "snowflake", resort: snow,
-                    detail: snow.map { "\(Fmt.inches($0.newSnow24hIn)) in 24 hours" } ?? "No new snow reported in the last 24 hours"),
-            TopPick(id: "price", title: "Cheapest verified ticket", symbol: "ticket.fill", resort: cheapest,
-                    detail: cheapest.map { $0.priceText } ?? "No verified ticket prices today"),
+            TopPick(id: "snow", title: "Most new snow (24h)", symbol: "snowflake", resort: snow,
+                    detail: snow.map { "\(Fmt.inches($0.newSnow24hIn)) in 24h" } ?? "No new snow reported in the last 24 hours"),
+            TopPick(id: "price", title: "Cheapest ticket found", symbol: "ticket.fill", resort: cheapest,
+                    detail: cheapest.map { Fmt.dollars($0.verifiedPrice ?? 0) + " " + $0.ticketPriceType.label } ?? "No verified ticket prices today"),
         ]
     }
 }

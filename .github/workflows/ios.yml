@@ -42,6 +42,7 @@ jobs:
           go 1-board-light
           go 2-detail-light -route resort/stowe-vt
           go 3-deals-light -route deals
+          go 3b-favorites-light -route favorites
           xcrun simctl ui "$DEST" appearance dark
           go 4-board-dark
           go 5-detail-dark -route resort/jay-peak-vt

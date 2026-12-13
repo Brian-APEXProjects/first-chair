@@ -45,14 +45,17 @@ struct Stat: View {
 
 struct FilterChip: View {
     let title: String
-    let symbol: String
+    let symbol: String?
     @Binding var isOn: Bool
 
     var body: some View {
         Button {
             isOn.toggle()
         } label: {
-            Label(title, systemImage: isOn ? "checkmark" : symbol)
+            HStack(spacing: 6) {
+                if let symbol { Image(systemName: isOn ? "checkmark" : symbol) }
+                Text(title)
+            }
                 .font(.subheadline.weight(.medium))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)

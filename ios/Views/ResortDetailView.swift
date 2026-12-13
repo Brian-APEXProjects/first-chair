@@ -81,7 +81,7 @@ struct DealsView: View {
             }
             ForEach(Array(model.deals.enumerated()), id: \.offset) { _, item in
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(item.resort.name).font(.headline)
+                    NavigationLink(value: item.resort.id) { Text(item.resort.name).font(.headline) }
                     Text(item.discount.text)
                     if let conditions = item.discount.conditions {
                         Text(conditions).font(.footnote).foregroundStyle(.secondary)

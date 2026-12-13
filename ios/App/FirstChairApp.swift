@@ -9,7 +9,7 @@ struct FirstChairApp: App {
 
     var body: some Scene {
         WindowGroup {
-            BoardView()
+            RootView()
                 .environmentObject(model)
                 .task { await model.refresh() }
         }
