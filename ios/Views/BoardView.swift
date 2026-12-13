@@ -108,7 +108,7 @@ struct BoardView: View {
     }
 }
 
-/// Dawn-over-the-ridge header, drawn in code so it scales and needs no artwork.
+/// Header painting (made for this app in Muse) with the board title over it.
 struct Hero: View {
     let board: Board
 
