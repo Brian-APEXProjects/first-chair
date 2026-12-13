@@ -66,6 +66,17 @@ struct ResortDetailView: View {
                     row("Base depth", resort.baseText)
                     row("Surface", resort.surface ?? Fmt.notReported)
                 }
+                let outlook = resort.upcomingForecast(from: model.today)
+                if !outlook.isEmpty {
+                    Section {
+                        ForecastStrip(days: outlook)
+                            .listRowInsets(EdgeInsets(top: 10, leading: 0, bottom: 10, trailing: 0))
+                    } header: {
+                        Text("\(outlook.count)-day outlook")
+                    } footer: {
+                        Text("Forecast for \(resort.town), not the summit, from Open-Meteo. It is a forecast, not the resort's report.")
+                    }
+                }
                 Section("Adult lift ticket") {
                     row("Price", resort.priceText)
                     row("Pass", resort.passAffiliation ?? "none")
@@ -188,6 +199,47 @@ struct DealsView: View {
         }
         .navigationTitle("Ways to pay less")
         .refreshable { await model.refresh() }
+    }
+}
+
+/// Day cards you swipe through; a plain list at the largest text sizes.
+struct ForecastStrip: View {
+    let days: [ForecastDay]
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(days, id: \.self) { day in
+                    Label(day.spoken, systemImage: day.sky.symbol).font(.subheadline)
+                }
+            }
+            .padding(.horizontal, 16)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(days, id: \.self) { day in
+                        let parts = Fmt.weekdayAndDay(day.date)
+                        VStack(spacing: 6) {
+                            Text(parts.0).font(.caption.weight(.bold))
+                            Text(parts.1).font(.caption2).foregroundStyle(.secondary)
+                            Image(systemName: day.sky.symbol).symbolRenderingMode(.multicolor).font(.title2).frame(height: 30)
+                            Text(Fmt.degrees(day.highF)).font(.subheadline.weight(.semibold))
+                            Text(Fmt.degrees(day.lowF)).font(.subheadline).foregroundStyle(.secondary)
+                            Text(day.wetText).font(.caption2.weight(.medium))
+                                .foregroundStyle((day.snowIn ?? 0) >= 0.1 ? Color.accentColor : Color.secondary)
+                                .lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                        .frame(width: 66)
+                        .padding(.vertical, 10)
+                        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(day.spoken)
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+        }
     }
 }
 

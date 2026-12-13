@@ -7,7 +7,7 @@
 import argparse, json, pathlib, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
-from . import fetch, prices
+from . import fetch, prices, forecast
 from .parsers import REGISTRY
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -111,6 +111,16 @@ def build(catalog, previous_board, now, parsers=REGISTRY, get=None, price_parser
         row["discounts"] = [{"conditions": None, "endDate": None, **d, "sourceURL": d.get("sourceURL") or fallback}
                             for d in ({"text": d} if isinstance(d, str) else d for d in row["discounts"])]
         rows.append(row); report.append({"id": area["id"], "outcome": outcome, "price": price_outcome, "status": row["status"], "stale": row["stale"]})
+    # One request for every town's 10-day outlook. If it fails, rows carry no forecast.
+    try:
+        towns = json.loads((ROOT / "catalog" / "towns.json").read_text())
+        outlook = forecast.fetch_all(towns, get or polite_get)
+        forecast_outcome = "ok"
+    except Exception as e:
+        outlook, forecast_outcome = {}, f"failed: {type(e).__name__}: {str(e)[:120]}"
+    for row in rows:
+        row["forecast"] = outlook.get(f'{row["town"]}, {row["state"]}')
+    report.append({"id": "_forecast", "outcome": forecast_outcome, "price": "noParser", "status": "n/a", "stale": False})
     board = {"schemaVersion": 1, "boardDate": board_date.isoformat(), "generatedAt": iso(now),
              "coverageNote": catalog["coverageNote"], "resorts": rows}
     return board, report

@@ -33,8 +33,14 @@ def allowed(url):
         time.sleep(1)
     return _robots[root].can_fetch(USER_AGENT, url)
 
+# Published data APIs, called the way their own documentation says to. robots.txt on these hosts
+# keeps web crawlers out of the API; it is the API's terms that govern a documented API call.
+# Only an exact host listed here skips the robots check. Never add a website to this list.
+# Owner approved this one exception on 2026-12-13.
+DOCUMENTED_APIS = {"api.open-meteo.com"}   # open-meteo.com/en/terms: free for non-commercial use, CC BY 4.0
+
 def fetch(url):
-    if not allowed(url):
+    if urllib.parse.urlsplit(url).netloc not in DOCUMENTED_APIS and not allowed(url):
         raise Blocked(f"robots.txt disallows {url}")
     try:
         status, body = _get(url)

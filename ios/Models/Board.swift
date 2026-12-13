@@ -99,6 +99,18 @@ struct Resort: Codable, Identifiable, Hashable {
     var trailMapURL: String?
     /// Season passes, memberships and multi-resort passes, each with its link.
     var passes: [PassLink]?
+    /// 10-day outlook for the area's town. A forecast, never a report.
+    var forecast: [ForecastDay]?
+}
+
+struct ForecastDay: Codable, Hashable {
+    var date: String
+    var weatherCode: Int?
+    var highF: Double?
+    var lowF: Double?
+    var snowIn: Double?
+    var precipChancePct: Double?
+    var windMph: Double?
 }
 
 struct PassLink: Codable, Hashable {

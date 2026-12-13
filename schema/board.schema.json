@@ -85,7 +85,8 @@
         "websiteURL",
         "websiteKind",
         "trailMapURL",
-        "passes"
+        "passes",
+        "forecast"
       ],
       "properties": {
         "id": {
@@ -259,6 +260,16 @@
               }
             }
           }
+        },
+        "forecast": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/forecastDay"
+          },
+          "description": "Open-Meteo 10-day outlook for the area's town (not the summit, not a resort report). null when it could not be fetched today."
         }
       },
       "allOf": [
@@ -318,6 +329,62 @@
         "sourceURL": {
           "type": "string",
           "format": "uri"
+        }
+      }
+    },
+    "forecastDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "weatherCode",
+        "highF",
+        "lowF",
+        "snowIn",
+        "precipChancePct",
+        "windMph"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "weatherCode": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "WMO weather code."
+        },
+        "highF": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lowF": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "snowIn": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "precipChancePct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "windMph": {
+          "type": [
+            "number",
+            "null"
+          ]
         }
       }
     }

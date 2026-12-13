@@ -37,6 +37,24 @@ enum Fmt {
         return out.string(from: date)
     }
 
+    /// "2026-12-12" -> ("Sat", "12").
+    static func weekdayAndDay(_ ymd: String) -> (String, String) {
+        let parse = DateFormatter()
+        parse.calendar = Calendar(identifier: .gregorian)
+        parse.locale = Locale(identifier: "en_US_POSIX")
+        parse.timeZone = TimeZone(identifier: "America/New_York")
+        parse.dateFormat = "yyyy-MM-dd"
+        guard let date = parse.date(from: ymd) else { return (ymd, "") }
+        let out = DateFormatter()
+        out.timeZone = parse.timeZone
+        out.dateFormat = "EEE"
+        let weekday = out.string(from: date)
+        out.dateFormat = "d"
+        return (weekday, out.string(from: date))
+    }
+
+    static func degrees(_ value: Double?) -> String { value.map { "\(Int($0.rounded()))\u{00B0}" } ?? "\u{2013}" }
+
     /// Today's date in Eastern time as yyyy-MM-dd, matching the board's dates.
     static func todayEastern(_ now: Date = Date()) -> String {
         let f = DateFormatter()
@@ -137,4 +155,39 @@ extension Resort {
         parts.append("adult ticket \(priceText)")
         return parts.joined(separator: ". ")
     }
+}
+
+extension ForecastDay {
+    /// SF Symbol and plain words for the WMO weather code.
+    var sky: (symbol: String, words: String) {
+        switch weatherCode ?? -1 {
+        case 0: return ("sun.max.fill", "Clear")
+        case 1, 2: return ("cloud.sun.fill", "Partly cloudy")
+        case 3: return ("cloud.fill", "Cloudy")
+        case 45, 48: return ("cloud.fog.fill", "Fog")
+        case 51...57: return ("cloud.drizzle.fill", "Drizzle")
+        case 61...67: return ("cloud.rain.fill", "Rain")
+        case 71...77, 85, 86: return ("cloud.snow.fill", "Snow")
+        case 80...82: return ("cloud.heavyrain.fill", "Showers")
+        case 95...99: return ("cloud.bolt.rain.fill", "Thunderstorms")
+        default: return ("questionmark.circle", "Not reported")
+        }
+    }
+
+    /// Forecast snow when there is any, else the chance of precipitation.
+    var wetText: String {
+        if let snow = snowIn, snow >= 0.1 { return String(format: "%.1f\u{2033} snow", snow) }
+        if let chance = precipChancePct { return "\(Int(chance))%" }
+        return "\u{2013}"
+    }
+
+    var spoken: String {
+        let (weekday, day) = Fmt.weekdayAndDay(date)
+        return "\(weekday) \(day): \(sky.words), high \(Fmt.degrees(highF)), low \(Fmt.degrees(lowF)), \(wetText)"
+    }
+}
+
+extension Resort {
+    /// Forecast days from today on; an old saved board never shows past days as upcoming.
+    func upcomingForecast(from today: String) -> [ForecastDay] { (forecast ?? []).filter { $0.date >= today } }
 }
