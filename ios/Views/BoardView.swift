@@ -126,22 +126,43 @@ struct BoardView: View {
 
 struct TopPicksStrip: View {
     let picks: [TopPick]
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: 8) {
-                ForEach(picks) { pick in
-                    if let resort = pick.resort {
-                        NavigationLink(value: resort.id) { card(pick) }.buttonStyle(.plain)
-                    } else {
-                        card(pick)
-                    }
+        if typeSize.isAccessibilitySize {
+            // Side-scrolling cards can't hold very large text; stack the picks as full-width rows instead.
+            ForEach(picks) { pick in
+                if let resort = pick.resort {
+                    NavigationLink(value: resort.id) { line(pick) }
+                } else {
+                    line(pick)
                 }
             }
-            .padding(.vertical, 4)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(alignment: .top, spacing: 8) {
+                    ForEach(picks) { pick in
+                        if let resort = pick.resort {
+                            NavigationLink(value: resort.id) { card(pick) }.buttonStyle(.plain)
+                        } else {
+                            card(pick)
+                        }
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 4)
+            }
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 0))
         }
-        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 0))
-        .accessibilityLabel("Top picks today")
+    }
+
+    private func line(_ pick: TopPick) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(pick.title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(pick.resort?.name ?? "None today").font(.headline)
+            Text(pick.detail).font(.footnote).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func card(_ pick: TopPick) -> some View {
