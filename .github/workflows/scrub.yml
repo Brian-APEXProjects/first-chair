@@ -10,6 +10,7 @@ permissions:
   contents: write
 concurrency: { group: scrub, cancel-in-progress: false }
 env:
+  SCRUBBER_CONTACT: ${{ secrets.SCRUBBER_CONTACT }}
   BOARD_URL: https://raw.githubusercontent.com/${{ github.repository }}/board/board.json
 jobs:
   scrub:

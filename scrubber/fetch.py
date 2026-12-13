@@ -1,7 +1,10 @@
 """Polite fetching: robots.txt check, honest user-agent, one request per call, no retries on refusal."""
-import urllib.request, urllib.robotparser, urllib.error, urllib.parse, ssl, time
+import os, urllib.request, urllib.robotparser, urllib.error, urllib.parse, time
 
-USER_AGENT = "FirstChairBoard/0.1 (personal daily ski-conditions board; one fetch per source per day)"
+# The contact comes from the SCRUBBER_CONTACT secret so it reaches site operators without living in the repo.
+_contact = os.environ.get("SCRUBBER_CONTACT", "").strip()
+USER_AGENT = ("FirstChairBoard/0.1 (personal daily ski-conditions board; one fetch per source per day"
+              + (f"; contact: {_contact}" if _contact else "") + ")")
 TIMEOUT = 25
 _robots = {}
 
