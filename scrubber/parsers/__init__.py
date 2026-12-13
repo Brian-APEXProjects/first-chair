@@ -18,7 +18,7 @@ def grab(pattern, s, *groups, flags=re.I):
     m = re.search(pattern, s, flags)
     return tuple(num(m.group(g)) for g in groups) if m else tuple(None for _ in groups)
 
-from . import vail, killington, jay, bromley, madriverglen, wachusett, smuggs, textreports as tr
+from . import boyne, vail, killington, jay, bromley, madriverglen, wachusett, smuggs, textreports as tr
 
 REGISTRY = {
     "stowe-vt":      lambda get: vail.parse(get, "https://www.stowe.com", "terrain-and-lift-status.aspx"),
@@ -47,4 +47,7 @@ REGISTRY = {
     "wildcat-nh":       lambda get: vail.parse(get, "https://www.skiwildcat.com", "lift-and-terrain-status.aspx"),
     "mount-sunapee-nh": lambda get: vail.parse(get, "https://www.mountsunapee.com", "lift-and-terrain-status.aspx"),
     "crotched-nh":      lambda get: vail.parse(get, "https://www.crotchedmtn.com", "lift-and-terrain-status.aspx"),
+    "loon-nh":         lambda get: boyne.parse(get, "lm", "Loon Mountain"),
+    "sugarloaf-me":    lambda get: boyne.parse(get, "sl", "Sugarloaf"),
+    "sunday-river-me": lambda get: boyne.parse(get, "sr", "Sunday River"),
 }
