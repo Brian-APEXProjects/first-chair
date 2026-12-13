@@ -65,6 +65,7 @@ struct ResortDetailView: View {
     private func row(_ title: String, _ value: String) -> some View {
         LabeledContent(title) {
             Text(value).multilineTextAlignment(.trailing)
+                .foregroundStyle(value == Fmt.notReported || value == "unverified" || value == "none" ? .secondary : .primary)
         }
     }
 }

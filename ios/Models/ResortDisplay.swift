@@ -23,6 +23,20 @@ enum Fmt {
         date.formatted(date: .abbreviated, time: .shortened)
     }
 
+    /// "2026-12-12" -> "Sat, Dec 12". Falls back to the raw text if it can't be read.
+    static func boardDay(_ ymd: String) -> String {
+        let parse = DateFormatter()
+        parse.calendar = Calendar(identifier: .gregorian)
+        parse.locale = Locale(identifier: "en_US_POSIX")
+        parse.timeZone = TimeZone(identifier: "America/New_York")
+        parse.dateFormat = "yyyy-MM-dd"
+        guard let date = parse.date(from: ymd) else { return ymd }
+        let out = DateFormatter()
+        out.timeZone = parse.timeZone
+        out.setLocalizedDateFormatFromTemplate("EEEMMMd")
+        return out.string(from: date)
+    }
+
     /// Today's date in Eastern time as yyyy-MM-dd, matching the board's dates.
     static func todayEastern(_ now: Date = Date()) -> String {
         let f = DateFormatter()

@@ -9,14 +9,16 @@ struct BoardView: View {
         NavigationStack(path: $path) {
             List {
                 if let board = model.board {
-                    Section { header(board) }
-                    Section("Top picks today") { TopPicksStrip(picks: model.topPicks) }
                     Section {
+                        header(board)
+                        TopPicksStrip(picks: model.topPicks)
+                    }
+                    Section {
+                        filters
                         NavigationLink(value: Self.dealsRoute) {
                             Label("Ways to pay less (\(model.deals.count))", systemImage: "tag")
                         }
                     }
-                    Section { filters }
                     Section("\(model.visibleResorts.count) of \(board.resorts.count) areas") {
                         if model.visibleResorts.isEmpty {
                             Text("No areas match these filters.").foregroundStyle(.secondary)
@@ -47,6 +49,7 @@ struct BoardView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .listSectionSpacing(.compact)
             .navigationTitle("First Chair")
             .navigationDestination(for: String.self) { route in
                 if route == Self.dealsRoute { DealsView() } else { ResortDetailView(resortID: route) }
@@ -90,15 +93,14 @@ struct BoardView: View {
     }
 
     private func header(_ board: Board) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("Board for \(board.boardDate)").font(.headline)
-            Text("Generated \(Fmt.dateTime(board.generatedAt))").font(.subheadline).foregroundStyle(.secondary)
+        let open = board.resorts.filter { $0.status == .open }.count
+        return VStack(alignment: .leading, spacing: 2) {
+            Text("\(Fmt.boardDay(board.boardDate)) \u{00B7} \(open) of \(board.resorts.count) open").font(.headline)
+            Text("Updated \(Fmt.dateTime(board.generatedAt))").font(.footnote).foregroundStyle(.secondary)
             if model.showingSavedBoard {
                 Label("Couldn't refresh. Showing the saved board from \(Fmt.dateTime(board.generatedAt)).", systemImage: "wifi.slash")
                     .font(.footnote.weight(.semibold)).foregroundStyle(Color("StaleText"))
             }
-            let open = board.resorts.filter { $0.status == .open }.count
-            Text("\(open) of \(board.resorts.count) areas reporting open").font(.subheadline)
         }
         .accessibilityElement(children: .combine)
     }
@@ -117,7 +119,6 @@ struct BoardView: View {
                     FilterChip(title: "Machine-groomed", symbol: "snowflake", isOn: $model.query.machineGroomed)
                 }
             }
-            Text("Sorted by \(model.query.sort.rawValue.lowercased())").font(.caption).foregroundStyle(.secondary)
         }
         .padding(.vertical, 4)
     }
@@ -128,7 +129,7 @@ struct TopPicksStrip: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(alignment: .top, spacing: 12) {
+            HStack(alignment: .top, spacing: 8) {
                 ForEach(picks) { pick in
                     if let resort = pick.resort {
                         NavigationLink(value: resort.id) { card(pick) }.buttonStyle(.plain)
@@ -139,20 +140,20 @@ struct TopPicksStrip: View {
             }
             .padding(.vertical, 4)
         }
-        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 0))
+        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 0))
+        .accessibilityLabel("Top picks today")
     }
 
     private func card(_ pick: TopPick) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(pick.title, systemImage: pick.symbol).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            Text(pick.resort?.name ?? "None today").font(.headline)
+            Text(pick.resort?.name ?? "None today").font(.subheadline.weight(.semibold))
             Text(pick.detail).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
-        .padding(12)
-        .frame(width: 210, alignment: .leading)
-        .frame(minHeight: 110, alignment: .topLeading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color(.separator)))
+        .padding(10)
+        .frame(width: 180, alignment: .leading)
+        .frame(maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
         .accessibilityElement(children: .combine)
     }
 }

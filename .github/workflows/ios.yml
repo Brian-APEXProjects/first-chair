@@ -49,6 +49,7 @@ jobs:
           xcrun simctl ui "$DEST" content_size accessibility-extra-extra-extra-large
           go 6-board-largest-type
           go 7-detail-largest-type -route resort/stowe-vt
+          xcrun simctl ui "$DEST" content_size large
       - name: Publish the build log to the "ci-logs" branch
         if: always()
         run: |
