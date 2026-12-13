@@ -3,26 +3,30 @@ on:
   schedule:
     - cron: "30 11 * * *"   # 6:30 a.m. Eastern Standard Time (7:30 during daylight time)
   workflow_dispatch: {}      # manual trigger
+  push:
+    branches: [main]
+    paths: ["scrubber/**", "catalog/**", "schema/**", ".github/workflows/scrub.yml"]
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency: { group: pages, cancel-in-progress: false }
+  contents: write
+concurrency: { group: scrub, cancel-in-progress: false }
+env:
+  BOARD_URL: https://raw.githubusercontent.com/${{ github.repository }}/board/board.json
 jobs:
   scrub:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install jsonschema
       - run: python tests/test_stale.py
-      - id: pages
-        uses: actions/configure-pages@v5
       # Yesterday's published board feeds the stale carry-over.
-      - run: python -m scrubber.run --previous "${{ steps.pages.outputs.base_url }}/board.json"
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: public }
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - run: rm -f public/*.json && python -m scrubber.run --previous "$BOARD_URL"
+      - name: Publish board to the "board" branch
+        run: |
+          cd public
+          git init -q -b board
+          git config user.name "first-chair scrubber"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Board $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" board
