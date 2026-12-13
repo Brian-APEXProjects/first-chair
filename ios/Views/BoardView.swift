@@ -67,6 +67,8 @@ struct BoardView: View {
         .sheet(isPresented: $showPasses) { MyPassesSheet().environmentObject(model) }
         .onChange(of: location.coordinate) { _, point in model.origin = point }
         .task {
+            // Screenshot hook: -showPasses YES opens the My passes sheet.
+            if UserDefaults.standard.bool(forKey: "showPasses") { showPasses = true }
             // Screenshot and test hook: -origin "44.47,-72.69"
             if let raw = UserDefaults.standard.string(forKey: "origin") {
                 let parts = raw.split(separator: ",").compactMap { Double($0) }

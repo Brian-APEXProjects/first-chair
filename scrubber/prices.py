@@ -147,18 +147,34 @@ def black_mountain_me(t):
     if p != f: raise ValueError("Thursday and Friday rates differ")
     return {"rates": None, "type": "unverified", "deals": [{"text": f"Thursdays and Fridays: {_d(p)} alpine ticket, sponsored by L.L.Bean", "conditions": "Thursdays and Fridays"}]}
 
+def smugglers(t):
+    """Posted full-day rates by date. The season dates and holidays are checked against the page,
+    so a change there stops the reader instead of pricing the wrong days."""
+    for must in ("Regular Season : December 18, 2026 \u2013 March 28, 2027", "Early/Late Season : Opening \u2013 December 17, 2026",
+                 "Peak Periods : Friday-Sunday, December 18, 2026 \u2013 March 28, 2027 & Holidays December 26, 2026 \u2013 January 3, 2027, January 18, 2027 & February 13 \u2013 21, 2027"):
+        if must not in t: raise ValueError("season dates on the page have changed")
+    early, regular, peak = _money(r"Regular Season Monday-Thursday Peak Fri\.-Sun\. & Holiday Adult \(19-64\) \$(\d+) \$(\d+) \$(\d+)", t)
+    holidays = [(date(2026, 12, 26), date(2027, 1, 3)), (date(2027, 1, 18), date(2027, 1, 18)), (date(2027, 2, 13), date(2027, 2, 21))]
+    def by_date(day):
+        if day <= date(2026, 12, 17): return early
+        if day > date(2027, 3, 28): return None          # late season depends on the closing date
+        if day.weekday() >= 4 or any(a <= day <= b for a, b in holidays): return peak
+        return regular
+    return {"rates": {"by_date": by_date}, "type": "window", "deals": []}
+
 REGISTRY = {
     "bromley-vt": bromley, "magic-vt": magic, "saskadena-six-vt": saskadena, "maple-ski-ridge-ny": maple,
     "song-mountain-ny": skicny, "labrador-ny": skicny, "peek-n-peak-ny": peek, "holiday-valley-ny": holiday_valley,
     "mad-river-glen-vt": mad_river_glen, "titus-ny": titus,
     "ragged-nh": ragged, "saddleback-me": saddleback, "oak-mountain-ny": oak, "gunstock-nh": gunstock, "kissing-bridge-ny": kissing_bridge,
     "jiminy-peak-ma": jiminy, "ski-sundown-ct": ski_sundown, "thunder-ridge-ny": thunder_ridge, "holimont-ny": holimont,
-    "pats-peak-nh": pats_peak, "cannon-nh": cannon, "black-mountain-me": black_mountain_me,
+    "pats-peak-nh": pats_peak, "smugglers-notch-vt": smugglers, "cannon-nh": cannon, "black-mountain-me": black_mountain_me,
 }
 
 def price_for(rates, day):
     """The rate that applies on `day`, or None when the page's rates leave doubt."""
     if not rates: return None
+    if "by_date" in rates: return rates["by_date"](day)     # the page gives its own calendar
     weekend = day.weekday() >= 5
     if "mon_thu" in rates:      # areas that price Friday with the weekend
         rates = {**rates, "weekday": rates["friday"] if day.weekday() == 4 else rates["mon_thu"]}
