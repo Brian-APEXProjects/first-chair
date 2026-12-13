@@ -91,3 +91,18 @@ def plattekill(get):
         out["reportedOn"] = datetime.strptime(m.group(1), "%m/%d/%Y").date()
         out["sourceReportedAt"] = out["reportedOn"].strftime("%B %-d, %Y")
     return out
+
+def thunder_ridge(get):
+    t = text(get("https://thunderridgeski.com/the-mountain/hours-of-operation/")); out = {}
+    out["trailsOpen"], out["liftsOpen"] = grab(r"Open Trails (\d+) Open Lifts (\d+)", t, 1, 2)
+    return out
+
+def saskadena_six(get):
+    t = text(get("https://saskadenasix.com/the-mountain/conditions")); out = {}
+    m = re.search(r"Trail Map Lifts (.+?) Trails ", t)
+    if m:
+        lifts = re.findall(r"\b(Open|Closed)\b", m.group(1))
+        if lifts: out.update(liftsOpen=lifts.count("Open"), liftsTotal=len(lifts))
+    trails = re.findall(r"(?:Easy|Intermediate|Advanced|Expert) [^:]{2,40}? (Open|Closed)\b", t)
+    if trails: out.update(trailsOpen=trails.count("Open"), trailsTotal=len(trails))
+    return out

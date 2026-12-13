@@ -33,5 +33,6 @@ REGISTRY = {
     "wachusett-ma":  wachusett.parse,
     "smugglers-notch-vt": smuggs.parse,
     "burke-vt": tr.burke, "windham-ny": tr.windham, "peek-n-peak-ny": tr.peek_n_peak, "nashoba-valley-ma": tr.nashoba,
+    "thunder-ridge-ny": tr.thunder_ridge, "saskadena-six-vt": tr.saskadena_six,
     "ski-bradford-ma": tr.bradford, "ski-ward-ma": tr.ski_ward, "butternut-ma": tr.butternut, "plattekill-ny": tr.plattekill,
 }
