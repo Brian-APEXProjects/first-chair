@@ -39,4 +39,5 @@ REGISTRY = {
     "otis-ridge-ma": tr.otis_ridge, "berkshire-east-ma": tr.berkshire_east, "snow-ridge-ny": tr.snow_ridge,
     "northeast-slopes-vt": tr.northeast_slopes, "holimont-ny": tr.holimont,
     "greek-peak-ny": tr.greek_peak, "bristol-ny": tr.bristol,
+    "mount-peter-ny": tr.mount_peter,
 }

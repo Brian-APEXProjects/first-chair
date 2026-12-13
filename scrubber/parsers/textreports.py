@@ -215,3 +215,13 @@ def bristol(get):
     if lifts: out["liftsOpen"], out["liftsTotal"] = _marks(lifts.group(1), " OPEN", " CLOSED")
     if trails: out["trailsOpen"], out["trailsTotal"] = _marks(trails.group(1), " OPEN", " CLOSED")
     return out
+
+def mount_peter(get):
+    """Trail table only. The lift table also runs lifts for tubing-only days, which would read as
+    'open for skiing' when no trail is, so lift counts are left unreported."""
+    t = text(get("https://mtpeter.com/snow-report/")); out = {}
+    m = re.search(r"TRAIL NAME AVAILABILITY DIFFICULTY.*?NOTES (.*?) Lifts Planned to Open", t)
+    if m:
+        rows = re.findall(r"\b(Open|Closed) (?:Easiest|More difficult|Most difficult)", m.group(1))
+        if rows: out.update(trailsOpen=rows.count("Open"), trailsTotal=len(rows))
+    return out
