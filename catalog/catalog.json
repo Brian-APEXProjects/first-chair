@@ -1,6 +1,6 @@
 {
   "catalogVerifiedDate": "2026-12-13",
-  "coverageNote": "86 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season",
+  "coverageNote": "119 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season",
   "areas": [
     {
       "id": "killington-vt",
@@ -2500,6 +2500,767 @@
       "trailMapURL": null,
       "websiteURL": "https://nyskiblog.com/directory/ny-ski-areas/western-ny/cockaigne/",
       "websiteKind": "listing"
+    },
+    {
+      "id": "attitash-nh",
+      "name": "Attitash",
+      "town": "Bartlett",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [
+        {
+          "name": "Epic Pass",
+          "url": "https://www.epicpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.attitash.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "wildcat-nh",
+      "name": "Wildcat",
+      "town": "Jackson",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [
+        {
+          "name": "Epic Pass",
+          "url": "https://www.epicpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.skiwildcat.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mount-sunapee-nh",
+      "name": "Mount Sunapee",
+      "town": "Newbury",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": "https://www.mountsunapee.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [
+        {
+          "name": "Epic Pass",
+          "url": "https://www.epicpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.mountsunapee.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "crotched-nh",
+      "name": "Crotched Mountain",
+      "town": "Bennington",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": "https://www.crotchedmtn.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [
+        {
+          "name": "Epic Pass",
+          "url": "https://www.epicpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.crotchedmtn.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "black-mountain-nh",
+      "name": "Black Mountain",
+      "town": "Jackson",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.blackmt.com/conditions",
+      "ticketsURL": "https://www.blackmt.com/tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.blackmt.com/conditions"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.blackmt.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "bretton-woods-nh",
+      "name": "Bretton Woods",
+      "town": "Bretton Woods",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://store.brettonwoods.com/s/tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.brettonwoods.com/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://store.brettonwoods.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "cannon-nh",
+      "name": "Cannon Mountain",
+      "town": "Franconia",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.cannonmt.com/mountain-report",
+      "ticketsURL": "https://www.cannonmt.com/tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.cannonmt.com/mountain-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.cannonmt.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "cranmore-nh",
+      "name": "Cranmore",
+      "town": "North Conway",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://cranmore.com/snow-report",
+      "ticketsURL": "https://cranmore.com/tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://cranmore.com/snow-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://cranmore.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "dartmouth-skiway-nh",
+      "name": "Dartmouth Skiway",
+      "town": "Lyme",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://dartmouthskiway.com/tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://dartmouthskiway.com/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://dartmouthskiway.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "gunstock-nh",
+      "name": "Gunstock",
+      "town": "Gilford",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.gunstock.com/winter/snow-report/",
+      "ticketsURL": "https://www.gunstock.com/winter/tickets-passes/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.gunstock.com/winter/snow-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.gunstock.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "loon-nh",
+      "name": "Loon Mountain",
+      "town": "Lincoln",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.loonmtn.com/mountain-report",
+      "ticketsURL": "https://www.loonmtn.com/lift-tickets",
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://www.loonmtn.com/mountain-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [
+        {
+          "name": "Ikon Pass",
+          "url": "https://www.ikonpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.loonmtn.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mcintyre-nh",
+      "name": "McIntyre Ski Area",
+      "town": "Manchester",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+      "ticketsURL": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.mcintyreskiarea.com/hours-mountain-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.mcintyreskiarea.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "pats-peak-nh",
+      "name": "Pats Peak",
+      "town": "Henniker",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.patspeak.com/the-mountain/mountain-info/snow-report/",
+      "ticketsURL": "https://www.patspeak.com/plan-your-visit/tickets-passes/lift-ticket-rates/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.patspeak.com/the-mountain/mountain-info/snow-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.patspeak.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "ragged-nh",
+      "name": "Ragged Mountain",
+      "town": "Danbury",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.raggedmountainresort.com/mountain-report-cams/",
+      "ticketsURL": "https://www.raggedmountainresort.com/all-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.raggedmountainresort.com/mountain-report-cams/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.raggedmountainresort.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "tenney-nh",
+      "name": "Tenney Mountain",
+      "town": "Plymouth",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skitenney.com/snow-report/",
+      "ticketsURL": "https://skitenney.com/tickets-passes/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skitenney.com/snow-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://skitenney.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "waterville-valley-nh",
+      "name": "Waterville Valley",
+      "town": "Waterville Valley",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.waterville.com/snow-report-maps",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.waterville.com/snow-report-maps"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.waterville.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "whaleback-nh",
+      "name": "Whaleback",
+      "town": "Enfield",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://www.whaleback.com/lift-tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.whaleback.com/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.whaleback.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "abenaki-nh",
+      "name": "Abenaki Ski Area",
+      "town": "Wolfeboro",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.wolfeboronh.us/245/Abenaki-Ski-Area"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mt-eustis-nh",
+      "name": "Mt. Eustis Ski Hill",
+      "town": "Littleton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mteustis.org/snow-report",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.mteustis.org/snow-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "NH",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.mteustis.org/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "sugarloaf-me",
+      "name": "Sugarloaf",
+      "town": "Carrabassett Valley",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.sugarloaf.com/mountain-report",
+      "ticketsURL": null,
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://www.sugarloaf.com/mountain-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [
+        {
+          "name": "Ikon Pass",
+          "url": "https://www.ikonpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.sugarloaf.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "sunday-river-me",
+      "name": "Sunday River",
+      "town": "Newry",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.sundayriver.com/mountain-report",
+      "ticketsURL": null,
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://www.sundayriver.com/mountain-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [
+        {
+          "name": "Ikon Pass",
+          "url": "https://www.ikonpass.com/"
+        }
+      ],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.sundayriver.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "saddleback-me",
+      "name": "Saddleback",
+      "town": "Rangeley",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.saddlebackmaine.com/mountain-report/",
+      "ticketsURL": "https://www.saddlebackmaine.com/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.saddlebackmaine.com/mountain-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.saddlebackmaine.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "pleasant-mountain-me",
+      "name": "Pleasant Mountain",
+      "town": "Bridgton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.pleasantmountain.com/mountain-report",
+      "ticketsURL": "https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.pleasantmountain.com/mountain-report"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.pleasantmountain.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "lost-valley-me",
+      "name": "Lost Valley",
+      "town": "Auburn",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.lostvalleyski.com/trails-conditions/",
+      "ticketsURL": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.lostvalleyski.com/trails-conditions/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.lostvalleyski.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "camden-snow-bowl-me",
+      "name": "Camden Snow Bowl",
+      "town": "Camden",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://camdensnowbowl.com/current-conditions/",
+      "ticketsURL": "https://camdensnowbowl.com/lift-ticket/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://camdensnowbowl.com/current-conditions/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://camdensnowbowl.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mt-abram-me",
+      "name": "Mt. Abram",
+      "town": "Greenwood",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mtabram.com/winter/mountain-report/",
+      "ticketsURL": "https://www.mtabram.com/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.mtabram.com/winter/mountain-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.mtabram.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "hermon-me",
+      "name": "Hermon Mountain",
+      "town": "Hermon",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skihermonmountain.com/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://skihermonmountain.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "black-mountain-me",
+      "name": "Black Mountain of Maine",
+      "town": "Rumford",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skiblackmountain.org/"
+      ],
+      "notes": "Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://skiblackmountain.org/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "big-moose-me",
+      "name": "Big Moose Mountain",
+      "town": "Greenville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skibigmoose.com/"
+      ],
+      "notes": "Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read.",
+      "proposed": "track",
+      "state": "ME",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://skibigmoose.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mohawk-ct",
+      "name": "Mohawk Mountain",
+      "town": "Cornwall",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mohawkmtn.com/snow-report/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.mohawkmtn.com/snow-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "CT",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://www.mohawkmtn.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "ski-sundown-ct",
+      "name": "Ski Sundown",
+      "town": "New Hartford",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skisundown.com/the-mountain/mountain-information/conditions-report/",
+      "ticketsURL": "https://skisundown.com/the-mountain/tickets-season-passes/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skisundown.com/the-mountain/mountain-information/conditions-report/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "CT",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://skisundown.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "mount-southington-ct",
+      "name": "Mount Southington",
+      "town": "Plantsville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://mountsouthington.com/trails-and-conditions",
+      "ticketsURL": "https://mountsouthington.com/tickets/tickets-and-rentals",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://mountsouthington.com/trails-and-conditions"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "CT",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://mountsouthington.com/",
+      "websiteKind": "official"
+    },
+    {
+      "id": "yawgoo-valley-ri",
+      "name": "Yawgoo Valley",
+      "town": "Exeter",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://yawgoo.com/winter/tickets-rentals/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://yawgoo.com/"
+      ],
+      "notes": "Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.",
+      "proposed": "track",
+      "state": "RI",
+      "passes": [],
+      "trailMapFileURL": null,
+      "trailMapURL": null,
+      "websiteURL": "https://yawgoo.com/",
+      "websiteKind": "official"
     }
   ]
 }

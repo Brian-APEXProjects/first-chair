@@ -92,7 +92,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z0-9-]+-(vt|ma|ny)$",
+          "pattern": "^[a-z0-9-]+-(vt|ma|ny|nh|me|ct|ri)$",
           "description": "Stable slug; never reused or renamed. Favorites key on this."
         },
         "name": {
@@ -107,7 +107,11 @@
           "enum": [
             "VT",
             "MA",
-            "NY"
+            "NY",
+            "NH",
+            "ME",
+            "CT",
+            "RI"
           ]
         },
         "status": {

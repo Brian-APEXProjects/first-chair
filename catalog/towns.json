@@ -334,5 +334,133 @@
  "Windham, NY": {
   "lat": 42.3073,
   "lon": -74.2521
+ },
+ "Bartlett, NH": {
+  "lat": 44.078,
+  "lon": -71.283
+ },
+ "Jackson, NH": {
+  "lat": 44.146,
+  "lon": -71.181
+ },
+ "Newbury, NH": {
+  "lat": 43.321,
+  "lon": -72.036
+ },
+ "Bennington, NH": {
+  "lat": 43.003,
+  "lon": -71.925
+ },
+ "Bretton Woods, NH": {
+  "lat": 44.258,
+  "lon": -71.441
+ },
+ "Franconia, NH": {
+  "lat": 44.227,
+  "lon": -71.748
+ },
+ "North Conway, NH": {
+  "lat": 44.054,
+  "lon": -71.128
+ },
+ "Lyme, NH": {
+  "lat": 43.809,
+  "lon": -72.156
+ },
+ "Gilford, NH": {
+  "lat": 43.548,
+  "lon": -71.407
+ },
+ "Lincoln, NH": {
+  "lat": 44.046,
+  "lon": -71.67
+ },
+ "Manchester, NH": {
+  "lat": 42.996,
+  "lon": -71.455
+ },
+ "Henniker, NH": {
+  "lat": 43.18,
+  "lon": -71.822
+ },
+ "Danbury, NH": {
+  "lat": 43.526,
+  "lon": -71.862
+ },
+ "Plymouth, NH": {
+  "lat": 43.757,
+  "lon": -71.688
+ },
+ "Waterville Valley, NH": {
+  "lat": 43.95,
+  "lon": -71.5
+ },
+ "Enfield, NH": {
+  "lat": 43.641,
+  "lon": -72.144
+ },
+ "Wolfeboro, NH": {
+  "lat": 43.584,
+  "lon": -71.207
+ },
+ "Littleton, NH": {
+  "lat": 44.306,
+  "lon": -71.77
+ },
+ "Carrabassett Valley, ME": {
+  "lat": 45.075,
+  "lon": -70.212
+ },
+ "Newry, ME": {
+  "lat": 44.488,
+  "lon": -70.788
+ },
+ "Rangeley, ME": {
+  "lat": 44.965,
+  "lon": -70.643
+ },
+ "Bridgton, ME": {
+  "lat": 44.055,
+  "lon": -70.713
+ },
+ "Auburn, ME": {
+  "lat": 44.098,
+  "lon": -70.231
+ },
+ "Camden, ME": {
+  "lat": 44.21,
+  "lon": -69.065
+ },
+ "Greenwood, ME": {
+  "lat": 44.319,
+  "lon": -70.66
+ },
+ "Hermon, ME": {
+  "lat": 44.81,
+  "lon": -68.913
+ },
+ "Rumford, ME": {
+  "lat": 44.554,
+  "lon": -70.551
+ },
+ "Greenville, ME": {
+  "lat": 45.46,
+  "lon": -69.591
+ },
+ "Cornwall, CT": {
+  "lat": 41.844,
+  "lon": -73.33
+ },
+ "New Hartford, CT": {
+  "lat": 41.882,
+  "lon": -72.977
+ },
+ "Plantsville, CT": {
+  "lat": 41.582,
+  "lon": -72.893
+ },
+ "Exeter, RI": {
+  "lat": 41.577,
+  "lon": -71.538
  }
 }

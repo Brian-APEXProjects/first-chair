@@ -1,6 +1,6 @@
-# Resort catalog: VT / MA / NY, 2026-27
+# Resort catalog: the Northeast (VT, MA, NY, NH, ME, CT, RI), 2026-27
 
-**Coverage:** 86 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season.
+**Coverage:** 119 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season.
 
 Checked from current-season search results; pages were not loaded. "Confirmed" = a 2026-27 source shows the area operating or planning to.
 
@@ -111,6 +111,59 @@ Checked from current-season search results; pages were not loaded. "Confirmed" =
 | Emery Park | South Wales | public | no | none | [page](https://www3.erie.gov/parks/winter-sports-activities) | not found | [official](https://www3.erie.gov/parks/winter-sports-activities) | track | Free county hill, natural snow. |
 | Chestnut Ridge Park | Orchard Park | public | no | none | [page](https://www3.erie.gov/parks/chestnut-ridge-winter-activities) | not found | [official](https://www3.erie.gov/parks/chestnut-ridge-winter-activities) | track | Free county rope tow, natural snow. |
 | Cockaigne | Cherry Creek | public | no | none | not found | not found | [listing](https://nyskiblog.com/directory/ny-ski-areas/western-ny/cockaigne/) | drop | Did not operate 2023-24 or 2025-26; no 2026-27 plan found. |
+
+## NH (19)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Attitash | Bartlett | public | yes | Epic | [page](https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | [page](https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx) | [official](https://www.attitash.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Wildcat | Jackson | public | yes | Epic | [page](https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | [page](https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx) | [official](https://www.skiwildcat.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Mount Sunapee | Newbury | public | yes | Epic | [page](https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | [page](https://www.mountsunapee.com/plan-your-trip/lift-access/tickets.aspx) | [official](https://www.mountsunapee.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Crotched Mountain | Bennington | public | yes | Epic | [page](https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | [page](https://www.crotchedmtn.com/plan-your-trip/lift-access/tickets.aspx) | [official](https://www.crotchedmtn.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Black Mountain | Jackson | public | yes | none | [page](https://www.blackmt.com/conditions) | [page](https://www.blackmt.com/tickets) | [official](https://www.blackmt.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Bretton Woods | Bretton Woods | public | yes | none | not found | [page](https://store.brettonwoods.com/s/tickets) | [official](https://store.brettonwoods.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Cannon Mountain | Franconia | public | yes | none | [page](https://www.cannonmt.com/mountain-report) | [page](https://www.cannonmt.com/tickets) | [official](https://www.cannonmt.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Cranmore | North Conway | public | yes | none | [page](https://cranmore.com/snow-report) | [page](https://cranmore.com/tickets) | [official](https://cranmore.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Dartmouth Skiway | Lyme | public | yes | none | not found | [page](https://dartmouthskiway.com/tickets/) | [official](https://dartmouthskiway.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Gunstock | Gilford | public | yes | none | [page](https://www.gunstock.com/winter/snow-report/) | [page](https://www.gunstock.com/winter/tickets-passes/) | [official](https://www.gunstock.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Loon Mountain | Lincoln | public | yes | Ikon | [page](https://www.loonmtn.com/mountain-report) | [page](https://www.loonmtn.com/lift-tickets) | [official](https://www.loonmtn.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| McIntyre Ski Area | Manchester | public | yes | none | [page](https://www.mcintyreskiarea.com/hours-mountain-report/) | [page](https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/) | [official](https://www.mcintyreskiarea.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Pats Peak | Henniker | public | yes | none | [page](https://www.patspeak.com/the-mountain/mountain-info/snow-report/) | [page](https://www.patspeak.com/plan-your-visit/tickets-passes/lift-ticket-rates/) | [official](https://www.patspeak.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Ragged Mountain | Danbury | public | yes | none | [page](https://www.raggedmountainresort.com/mountain-report-cams/) | [page](https://www.raggedmountainresort.com/all-tickets/) | [official](https://www.raggedmountainresort.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Tenney Mountain | Plymouth | public | yes | none | [page](https://skitenney.com/snow-report/) | [page](https://skitenney.com/tickets-passes/) | [official](https://skitenney.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Waterville Valley | Waterville Valley | public | yes | none | [page](https://www.waterville.com/snow-report-maps) | not found | [official](https://www.waterville.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Whaleback | Enfield | public | yes | none | not found | [page](https://www.whaleback.com/lift-tickets) | [official](https://www.whaleback.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Abenaki Ski Area | Wolfeboro | public | yes | none | not found | [page](https://www.wolfeboronh.us/251/Hours-Tickets-Passes) | [official](https://www.wolfeboronh.us/251/Hours-Tickets-Passes) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Mt. Eustis Ski Hill | Littleton | public | yes | none | [page](https://www.mteustis.org/snow-report) | not found | [official](https://www.mteustis.org/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+
+## ME (10)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Sugarloaf | Carrabassett Valley | public | yes | Ikon | [page](https://www.sugarloaf.com/mountain-report) | not found | [official](https://www.sugarloaf.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Sunday River | Newry | public | yes | Ikon | [page](https://www.sundayriver.com/mountain-report) | not found | [official](https://www.sundayriver.com/) | track | Site loaded and links confirmed 2026-12-13. |
+| Saddleback | Rangeley | public | yes | none | [page](https://www.saddlebackmaine.com/mountain-report/) | [page](https://www.saddlebackmaine.com/lift-tickets/) | [official](https://www.saddlebackmaine.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Pleasant Mountain | Bridgton | public | yes | none | [page](https://www.pleasantmountain.com/mountain-report) | [page](https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets) | [official](https://www.pleasantmountain.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Lost Valley | Auburn | public | yes | none | [page](https://www.lostvalleyski.com/trails-conditions/) | [page](https://www.lostvalleyski.com/lift_ticket_season_pass/) | [official](https://www.lostvalleyski.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Camden Snow Bowl | Camden | public | yes | none | [page](https://camdensnowbowl.com/current-conditions/) | [page](https://camdensnowbowl.com/lift-ticket/) | [official](https://camdensnowbowl.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Mt. Abram | Greenwood | public | yes | none | [page](https://www.mtabram.com/winter/mountain-report/) | [page](https://www.mtabram.com/lift-tickets/) | [official](https://www.mtabram.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Hermon Mountain | Hermon | public | yes | none | not found | not found | [official](https://skihermonmountain.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Black Mountain of Maine | Rumford | public | yes | none | not found | not found | [official](https://skiblackmountain.org/) | track | Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read. |
+| Big Moose Mountain | Greenville | public | yes | none | not found | not found | [official](https://skibigmoose.com/) | track | Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read. |
+
+## CT (3)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Mohawk Mountain | Cornwall | public | yes | none | [page](https://www.mohawkmtn.com/snow-report/) | not found | [official](https://www.mohawkmtn.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Ski Sundown | New Hartford | public | yes | none | [page](https://skisundown.com/the-mountain/mountain-information/conditions-report/) | [page](https://skisundown.com/the-mountain/tickets-season-passes/lift-tickets/) | [official](https://skisundown.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+| Mount Southington | Plantsville | public | yes | none | [page](https://mountsouthington.com/trails-and-conditions) | [page](https://mountsouthington.com/tickets/tickets-and-rentals) | [official](https://mountsouthington.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
+
+## RI (1)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| Yawgoo Valley | Exeter | public | yes | none | not found | [page](https://yawgoo.com/winter/tickets-rentals/) | [official](https://yawgoo.com/) | track | Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked. |
 
 ## Left out
 

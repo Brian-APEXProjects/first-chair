@@ -3,14 +3,18 @@ import Foundation
 /// Filter, search, sort and toggles for the board. Pure logic, shared with tests.
 struct BoardQuery: Equatable {
     enum StateFilter: String, CaseIterable, Identifiable {
-        case all = "All", vt = "VT", ma = "MA", ny = "NY"
+        case all = "All", vt = "VT", nh = "NH", me = "ME", ma = "MA", ny = "NY", ct = "CT", ri = "RI"
         var id: String { rawValue }
         var longName: String {
             switch self {
-            case .all: return "All three"
+            case .all: return "All states"
             case .vt: return "Vermont"
             case .ma: return "Massachusetts"
             case .ny: return "New York"
+            case .nh: return "New Hampshire"
+            case .me: return "Maine"
+            case .ct: return "Connecticut"
+            case .ri: return "Rhode Island"
             }
         }
     }

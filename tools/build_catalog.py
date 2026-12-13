@@ -113,6 +113,51 @@ NY = [
  ("cockaigne-ny","Cockaigne","Cherry Creek","public",U,N,N,N,False,"https://nyskiblog.com/directory/ny-ski-areas/western-ny/cockaigne/","Did not operate 2023-24 or 2025-26; no 2026-27 plan found.",D),
 ]
 
+NH = [
+ ('attitash-nh', 'Attitash', 'Bartlett', 'public', Y, 'https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx', 'Epic', True, 'https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('wildcat-nh', 'Wildcat', 'Jackson', 'public', Y, 'https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx', 'Epic', True, 'https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('mount-sunapee-nh', 'Mount Sunapee', 'Newbury', 'public', Y, 'https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'https://www.mountsunapee.com/plan-your-trip/lift-access/tickets.aspx', 'Epic', True, 'https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('crotched-nh', 'Crotched Mountain', 'Bennington', 'public', Y, 'https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'https://www.crotchedmtn.com/plan-your-trip/lift-access/tickets.aspx', 'Epic', True, 'https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('black-mountain-nh', 'Black Mountain', 'Jackson', 'public', Y, 'https://www.blackmt.com/conditions', 'https://www.blackmt.com/tickets', N, True, 'https://www.blackmt.com/conditions', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('bretton-woods-nh', 'Bretton Woods', 'Bretton Woods', 'public', Y, N, 'https://store.brettonwoods.com/s/tickets', N, True, 'https://www.brettonwoods.com/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('cannon-nh', 'Cannon Mountain', 'Franconia', 'public', Y, 'https://www.cannonmt.com/mountain-report', 'https://www.cannonmt.com/tickets', N, True, 'https://www.cannonmt.com/mountain-report', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('cranmore-nh', 'Cranmore', 'North Conway', 'public', Y, 'https://cranmore.com/snow-report', 'https://cranmore.com/tickets', N, True, 'https://cranmore.com/snow-report', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('dartmouth-skiway-nh', 'Dartmouth Skiway', 'Lyme', 'public', Y, N, 'https://dartmouthskiway.com/tickets/', N, True, 'https://dartmouthskiway.com/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('gunstock-nh', 'Gunstock', 'Gilford', 'public', Y, 'https://www.gunstock.com/winter/snow-report/', 'https://www.gunstock.com/winter/tickets-passes/', N, True, 'https://www.gunstock.com/winter/snow-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('loon-nh', 'Loon Mountain', 'Lincoln', 'public', Y, 'https://www.loonmtn.com/mountain-report', 'https://www.loonmtn.com/lift-tickets', 'Ikon', True, 'https://www.loonmtn.com/mountain-report', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('mcintyre-nh', 'McIntyre Ski Area', 'Manchester', 'public', Y, 'https://www.mcintyreskiarea.com/hours-mountain-report/', 'https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/', N, True, 'https://www.mcintyreskiarea.com/hours-mountain-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('pats-peak-nh', 'Pats Peak', 'Henniker', 'public', Y, 'https://www.patspeak.com/the-mountain/mountain-info/snow-report/', 'https://www.patspeak.com/plan-your-visit/tickets-passes/lift-ticket-rates/', N, True, 'https://www.patspeak.com/the-mountain/mountain-info/snow-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('ragged-nh', 'Ragged Mountain', 'Danbury', 'public', Y, 'https://www.raggedmountainresort.com/mountain-report-cams/', 'https://www.raggedmountainresort.com/all-tickets/', N, True, 'https://www.raggedmountainresort.com/mountain-report-cams/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('tenney-nh', 'Tenney Mountain', 'Plymouth', 'public', Y, 'https://skitenney.com/snow-report/', 'https://skitenney.com/tickets-passes/', N, True, 'https://skitenney.com/snow-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('waterville-valley-nh', 'Waterville Valley', 'Waterville Valley', 'public', Y, 'https://www.waterville.com/snow-report-maps', N, N, True, 'https://www.waterville.com/snow-report-maps', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('whaleback-nh', 'Whaleback', 'Enfield', 'public', Y, N, 'https://www.whaleback.com/lift-tickets', N, True, 'https://www.whaleback.com/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('abenaki-nh', 'Abenaki Ski Area', 'Wolfeboro', 'public', Y, N, 'https://www.wolfeboronh.us/251/Hours-Tickets-Passes', N, True, 'https://www.wolfeboronh.us/245/Abenaki-Ski-Area', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('mt-eustis-nh', 'Mt. Eustis Ski Hill', 'Littleton', 'public', Y, 'https://www.mteustis.org/snow-report', N, N, True, 'https://www.mteustis.org/snow-report', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+]
+
+ME = [
+ ('sugarloaf-me', 'Sugarloaf', 'Carrabassett Valley', 'public', Y, 'https://www.sugarloaf.com/mountain-report', N, 'Ikon', True, 'https://www.sugarloaf.com/mountain-report', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('sunday-river-me', 'Sunday River', 'Newry', 'public', Y, 'https://www.sundayriver.com/mountain-report', N, 'Ikon', True, 'https://www.sundayriver.com/mountain-report', 'Site loaded and links confirmed 2026-12-13.', T),
+ ('saddleback-me', 'Saddleback', 'Rangeley', 'public', Y, 'https://www.saddlebackmaine.com/mountain-report/', 'https://www.saddlebackmaine.com/lift-tickets/', N, True, 'https://www.saddlebackmaine.com/mountain-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('pleasant-mountain-me', 'Pleasant Mountain', 'Bridgton', 'public', Y, 'https://www.pleasantmountain.com/mountain-report', 'https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets', N, True, 'https://www.pleasantmountain.com/mountain-report', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('lost-valley-me', 'Lost Valley', 'Auburn', 'public', Y, 'https://www.lostvalleyski.com/trails-conditions/', 'https://www.lostvalleyski.com/lift_ticket_season_pass/', N, True, 'https://www.lostvalleyski.com/trails-conditions/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('camden-snow-bowl-me', 'Camden Snow Bowl', 'Camden', 'public', Y, 'https://camdensnowbowl.com/current-conditions/', 'https://camdensnowbowl.com/lift-ticket/', N, True, 'https://camdensnowbowl.com/current-conditions/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('mt-abram-me', 'Mt. Abram', 'Greenwood', 'public', Y, 'https://www.mtabram.com/winter/mountain-report/', 'https://www.mtabram.com/lift-tickets/', N, True, 'https://www.mtabram.com/winter/mountain-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('hermon-me', 'Hermon Mountain', 'Hermon', 'public', Y, N, N, N, True, 'https://skihermonmountain.com/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('black-mountain-me', 'Black Mountain of Maine', 'Rumford', 'public', Y, N, N, N, True, 'https://skiblackmountain.org/', 'Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read.', T),
+ ('big-moose-me', 'Big Moose Mountain', 'Greenville', 'public', Y, N, N, N, True, 'https://skibigmoose.com/', 'Official address confirmed by redirect from the Ski Maine directory link 2026-12-13; pages not yet read.', T),
+]
+
+CT = [
+ ('mohawk-ct', 'Mohawk Mountain', 'Cornwall', 'public', Y, 'https://www.mohawkmtn.com/snow-report/', N, N, True, 'https://www.mohawkmtn.com/snow-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('ski-sundown-ct', 'Ski Sundown', 'New Hartford', 'public', Y, 'https://skisundown.com/the-mountain/mountain-information/conditions-report/', 'https://skisundown.com/the-mountain/tickets-season-passes/lift-tickets/', N, True, 'https://skisundown.com/the-mountain/mountain-information/conditions-report/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+ ('mount-southington-ct', 'Mount Southington', 'Plantsville', 'public', Y, 'https://mountsouthington.com/trails-and-conditions', 'https://mountsouthington.com/tickets/tickets-and-rentals', N, True, 'https://mountsouthington.com/trails-and-conditions', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+]
+
+RI = [
+ ('yawgoo-valley-ri', 'Yawgoo Valley', 'Exeter', 'public', Y, N, 'https://yawgoo.com/winter/tickets-rentals/', N, True, 'https://yawgoo.com/', 'Site loaded and links confirmed 2026-12-13. Pass affiliation not yet checked.', T),
+]
+
 EXCLUDED = [
  ("Bear Creek / Plymouth Notch", "VT", "Has not operated since 2017-18"),
  ("Blandford", "MA", "Permanently closed in 2020"),
@@ -126,7 +171,7 @@ EXCLUDED = [
 
 keys = ["id","name","town","access","operating","conditionsURL","ticketsURL","passAffiliation","verified","evidence","notes","proposed"]
 areas = []
-for state, rows in (("VT", VT), ("MA", MA), ("NY", NY)):
+for state, rows in (("VT", VT), ("MA", MA), ("NY", NY), ("NH", NH), ("ME", ME), ("CT", CT), ("RI", RI)):
     for r in rows:
         a = dict(zip(keys, r)); a["state"] = state; a["evidence"] = [a["evidence"]]
         areas.append(a)
@@ -136,8 +181,12 @@ assert len({a["id"] for a in areas}) == len(areas)
 # WEBSITE holds the exceptions: (url, kind). "official" = the operator's own site or page, loaded
 # and confirmed 2026-12-13. "listing" = no working official site found; best third-party page.
 KEEP_PAGE = ("brattleboro.gov", "stalbansvt.myrec.com", "rockbf.org", "saranaclakeny.gov", "www.chesterwcny.gov",
-             "newcombny.gov", "westpoint.armymwr.com", "www3.erie.gov", "quecheeclub.com", "villaroma.com")
+             "www.wolfeboronh.us", "newcombny.gov", "westpoint.armymwr.com", "www3.erie.gov", "quecheeclub.com", "villaroma.com")
 WEBSITE = {
+ "sugarloaf-me": ("https://www.sugarloaf.com/", "official"),
+ "hermon-me": ("https://skihermonmountain.com/", "official"),
+ "black-mountain-me": ("https://skiblackmountain.org/", "official"),
+ "big-moose-me": ("https://skibigmoose.com/", "official"),
  "jay-peak-vt": ("https://jaypeakresort.com/", "official"),
  "kissing-bridge-ny": ("https://www.kissingbridge.com/", "official"),
  "titus-ny": ("https://www.titusmountain.com/", "official"),
@@ -311,9 +360,9 @@ root.mkdir(exist_ok=True)
     {"catalogVerifiedDate": "2026-12-13", "coverageNote": note, "areas": areas}, indent=2) + "\n")
 
 def link(u, label): return f"[{label}]({u})" if u else "not found"
-md = ["# Resort catalog: VT / MA / NY, 2026-27", "", f"**Coverage:** {note}.", "",
+md = ["# Resort catalog: the Northeast (VT, MA, NY, NH, ME, CT, RI), 2026-27", "", f"**Coverage:** {note}.", "",
       "Checked from current-season search results; pages were not loaded. \"Confirmed\" = a 2026-27 source shows the area operating or planning to.", ""]
-for state in ("VT", "MA", "NY"):
+for state in ("VT", "MA", "NY", "NH", "ME", "CT", "RI"):
     rows = [a for a in areas if a["state"] == state]
     md += [f"## {state} ({len(rows)})", "", "| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Website | Proposed | Notes |", "|---|---|---|---|---|---|---|---|---|---|"]
     for a in rows:
@@ -323,7 +372,7 @@ for state in ("VT", "MA", "NY"):
 md += ["## Left out", "", "| Area | State | Why |", "|---|---|---|"] + [f"| {n} | {s} | {w} |" for n, s, w in EXCLUDED] + [""]
 (root / "CATALOG.md").write_text("\n".join(md))
 
-for s in ("VT", "MA", "NY"):
+for s in ("VT", "MA", "NY", "NH", "ME", "CT", "RI"):
     rs = [a for a in areas if a["state"] == s]
     print(s, len(rs), "track", sum(a["proposed"]=="track" for a in rs), "confirmed", sum(a["verified"] and a["proposed"]=="track" for a in rs))
 print(note)

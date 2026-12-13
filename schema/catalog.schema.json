@@ -45,7 +45,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^[a-z0-9-]+-(vt|ma|ny)$"
+            "pattern": "^[a-z0-9-]+-(vt|ma|ny|nh|me|ct|ri)$"
           },
           "name": {
             "type": "string"
@@ -57,7 +57,11 @@
             "enum": [
               "VT",
               "MA",
-              "NY"
+              "NY",
+              "NH",
+              "ME",
+              "CT",
+              "RI"
             ]
           },
           "access": {
