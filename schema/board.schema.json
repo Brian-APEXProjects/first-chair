@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "board.schema.json",
+  "title": "Daily ski-conditions board (VT / MA / NY)",
+  "description": "One document per day. null always means 'not reported' and must never be rendered as 0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "boardDate",
+    "generatedAt",
+    "coverageNote",
+    "resorts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "description": "Bumped only on breaking changes so old app builds can refuse a board they cannot read."
+    },
+    "boardDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Calendar date of the board in America/New_York."
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC time the scrub finished."
+    },
+    "coverageNote": {
+      "type": "string",
+      "description": "Coverage disclosure, e.g. 'N areas tracked; catalog verified YYYY-MM-DD; M could not be verified'."
+    },
+    "resorts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resort"
+      }
+    }
+  },
+  "$defs": {
+    "nullableCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "nullableInches": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "resort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "town",
+        "state",
+        "status",
+        "trailsOpen",
+        "trailsTotal",
+        "liftsOpen",
+        "liftsTotal",
+        "newSnow24hIn",
+        "newSnow48hIn",
+        "baseDepthIn",
+        "baseDepthMaxIn",
+        "surface",
+        "ticketPriceUSD",
+        "ticketPriceType",
+        "ticketPriceCheckedDate",
+        "discounts",
+        "passAffiliation",
+        "sourceURL",
+        "buyTicketsURL",
+        "updatedAt",
+        "stale",
+        "sourceReportedAt",
+        "statusNote"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+-(vt|ma|ny)$",
+          "description": "Stable slug; never reused or renamed. Favorites key on this."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "town": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "VT",
+            "MA",
+            "NY"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed",
+            "notReported"
+          ]
+        },
+        "trailsOpen": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "trailsTotal": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "liftsOpen": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "liftsTotal": {
+          "$ref": "#/$defs/nullableCount"
+        },
+        "newSnow24hIn": {
+          "$ref": "#/$defs/nullableInches"
+        },
+        "newSnow48hIn": {
+          "$ref": "#/$defs/nullableInches"
+        },
+        "baseDepthIn": {
+          "$ref": "#/$defs/nullableInches",
+          "description": "Base depth, or the low end when the source gives a range."
+        },
+        "baseDepthMaxIn": {
+          "$ref": "#/$defs/nullableInches",
+          "description": "High end of a reported range; null when the source gives a single figure."
+        },
+        "surface": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Trail surface as the source words it, e.g. 'Machine-groomed'."
+        },
+        "ticketPriceUSD": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Adult single-day price. null whenever ticketPriceType is 'unverified'."
+        },
+        "ticketPriceType": {
+          "enum": [
+            "window",
+            "advanceOnline",
+            "dynamicFrom",
+            "multiDay",
+            "unverified"
+          ]
+        },
+        "ticketPriceCheckedDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Date the price was read from the source. Required whenever ticketPriceUSD is non-null."
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/discount"
+          }
+        },
+        "passAffiliation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Epic, Ikon, Indy, etc.; null when none."
+        },
+        "sourceURL": {
+          "type": "string",
+          "format": "uri"
+        },
+        "buyTicketsURL": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this row's data was last successfully fetched. Never refreshed on a carried-over row."
+        },
+        "stale": {
+          "type": "boolean",
+          "description": "true when the row is carried over from a previous successful scrub."
+        },
+        "sourceReportedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The source's own 'last updated' text, as printed. Display only."
+        },
+        "statusNote": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Plain-language reason a row is not reported or partial."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ticketPriceType": {
+                "const": "unverified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ticketPriceUSD": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ticketPriceUSD": {
+                "type": "number"
+              },
+              "ticketPriceCheckedDate": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "discount": {
+      "description": "A plain string (as in the spec), or an object when the deal has conditions, an end date, or its own source page.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "conditions": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "endDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "Deal is dropped from the board after this date."
+            },
+            "sourceURL": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

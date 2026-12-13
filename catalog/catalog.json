@@ -1,0 +1,1587 @@
+{
+  "catalogVerifiedDate": "2026-12-13",
+  "coverageNote": "86 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season",
+  "areas": [
+    {
+      "id": "killington-vt",
+      "name": "Killington",
+      "town": "Killington",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://killington.com/mountain-report",
+      "ticketsURL": "https://killington.com/lift-tickets",
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://killington.com/press-releases/killington-resort-opens-november-17-kicking-off-winter-202627-in-new-england"
+      ],
+      "notes": "Opened Nov 17, 2026.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "pico-vt",
+      "name": "Pico Mountain",
+      "town": "Killington",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://picomountain.com/mountain-report",
+      "ticketsURL": "https://picomountain.com/lift-tickets",
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Same owner as Killington. Historically closed some midweek days.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "stowe-vt",
+      "name": "Stowe",
+      "town": "Stowe",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": null,
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": "Ticket-page URL not confirmed.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "okemo-vt",
+      "name": "Okemo",
+      "town": "Ludlow",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": "https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx"
+      ],
+      "notes": null,
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "mount-snow-vt",
+      "name": "Mount Snow",
+      "town": "West Dover",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx",
+      "ticketsURL": "https://www.mountsnow.com/plan-your-trip/lift-access/tickets.aspx",
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx"
+      ],
+      "notes": null,
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "stratton-vt",
+      "name": "Stratton",
+      "town": "Stratton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.stratton.com/the-mountain/mountain-report",
+      "ticketsURL": "https://www.stratton.com/plan-your-trip/lift-tickets-season-pass",
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://www.stratton.com/things-to-do/events/opening-day"
+      ],
+      "notes": null,
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "sugarbush-vt",
+      "name": "Sugarbush",
+      "town": "Warren",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.sugarbush.com/mountain/conditions",
+      "ticketsURL": "https://www.sugarbush.com/plan-your-trip/lift-tickets",
+      "passAffiliation": "Ikon",
+      "verified": true,
+      "evidence": [
+        "https://www.sugarbush.com/mountain/conditions"
+      ],
+      "notes": "Lincoln Peak and Mt. Ellen tracked as one area.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "jay-peak-vt",
+      "name": "Jay Peak",
+      "town": "Jay",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://digital.jaypeakresort.com/conditions/snow-report/",
+      "ticketsURL": "https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Ticket URL is season-specific.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "smugglers-notch-vt",
+      "name": "Smugglers' Notch",
+      "town": "Jeffersonville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.smuggs.com/conditions/winter-report/",
+      "ticketsURL": "https://www.smuggs.com/tickets-passes/lift-tickets/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.wcax.com/2026/09/08/smugglers-notch-joins-indy-pass-ski-resorts/"
+      ],
+      "notes": "Joined Indy Sept 2026. Opened Dec 4, 2026.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "mad-river-glen-vt",
+      "name": "Mad River Glen",
+      "town": "Waitsfield",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.madriverglen.com/conditions/",
+      "ticketsURL": "https://www.madriverglen.com/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Skiers only. Projected opening Dec 18.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "bolton-valley-vt",
+      "name": "Bolton Valley",
+      "town": "Bolton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/",
+      "ticketsURL": "https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Live feed also at snow.boltonvalley.com.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "burke-vt",
+      "name": "Burke Mountain",
+      "town": "East Burke",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skiburke.com/the-mountain/weather-conditions",
+      "ticketsURL": "https://www.skiburke.com/tickets-passes/winter-day-tickets",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skiburke.com/the-mountain/weather-conditions"
+      ],
+      "notes": "Same owner as Smugglers' Notch.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "bromley-vt",
+      "name": "Bromley",
+      "town": "Peru",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://bromley.com/snow-report",
+      "ticketsURL": "https://bromley.com/lift-tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://bromley.com/snow-report"
+      ],
+      "notes": "Not yet open as of Dec 9.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "magic-vt",
+      "name": "Magic Mountain",
+      "town": "Londonderry",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.magicmtn.com/snow-report",
+      "ticketsURL": "https://www.magicmtn.com/lift-ticket-info",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Opening date TBD. Not open every weekday.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "middlebury-snowbowl-vt",
+      "name": "Middlebury Snowbowl",
+      "town": "Hancock",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://middleburysnowbowl.com/mountain-info/",
+      "ticketsURL": "https://middleburysnowbowl.com/lift-tickets/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "No dedicated snow-report page found.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "saskadena-six-vt",
+      "name": "Saskadena Six",
+      "town": "South Pomfret",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://saskadenasix.com/the-mountain/conditions",
+      "ticketsURL": "https://www.saskadenasix.com/winter/lift-tickets-passes",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Formerly Suicide Six. Projected opening Dec 19.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "cochrans-vt",
+      "name": "Cochran's Ski Area",
+      "town": "Richmond",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://cochranskiarea.com/schedule-2/",
+      "ticketsURL": "https://cochranskiarea.com/tickets-passes/tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Nonprofit. No dedicated snow report.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "northeast-slopes-vt",
+      "name": "Northeast Slopes",
+      "town": "East Corinth",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://northeastslopes.org/",
+      "ticketsURL": "https://northeastslopes.org/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://unofficialnetworks.com/2026/12/04/northeast-slopes-vermont-rope-tow-model-a-ford/"
+      ],
+      "notes": "Volunteer nonprofit, natural snow, limited days.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "lyndon-outing-club-vt",
+      "name": "Lyndon Outing Club",
+      "town": "Lyndonville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.skilyndon.com/",
+      "ticketsURL": "http://www.skilyndon.com/skiing-and-riding/tickets-and-passes/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Volunteer nonprofit. Homepage showed a spam title in one search result; check site before linking.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "quechee-vt",
+      "name": "Quechee Ski Area",
+      "town": "Quechee",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://quecheeclub.com/web/pages/skiquechee",
+      "ticketsURL": "https://quecheeclub.com/season-passes-and-daily-rates",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Club-owned, public day tickets. Projected opening Dec 26.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "brattleboro-ski-hill-vt",
+      "name": "Brattleboro Ski Hill (Living Memorial Park)",
+      "town": "Brattleboro",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://brattleboro.gov/snow-sports",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/brattleboro-ski-hill"
+      ],
+      "notes": "Volunteer T-bar, $5 tickets. Hill's own site not confirmed.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "hermitage-club-vt",
+      "name": "The Hermitage Club at Haystack",
+      "town": "Wilmington",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://www.hermitageclub.com/mountain",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://skivermont.com/opening-dates"
+      ],
+      "notes": "Members only; no public tickets.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "ascutney-outdoors-vt",
+      "name": "Ascutney Outdoors",
+      "town": "Brownsville",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://www.ascutneyoutdoors.org/skiing/",
+      "ticketsURL": "https://www.ascutneyoutdoors.org/skiing/",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.ascutneyoutdoors.org/skiing/"
+      ],
+      "notes": "Nonprofit T-bar/rope tow, natural snow. No 2026-27 announcement found.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "hardack-vt",
+      "name": "Hard'Ack Recreation Area",
+      "town": "St. Albans",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://stalbansvt.myrec.com/info/activities/program_details.aspx?ProgramID=21613",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.neverquitskiing.com/blog/a-look-back-at-the-2025-2026-ski-season"
+      ],
+      "notes": "City rope tow, free. Ran Jan 2026; no 2026-27 announcement found.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "bellows-falls-ski-tow-vt",
+      "name": "Bellows Falls Ski Tow",
+      "town": "Bellows Falls",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://rockbf.org/recreation-1",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://unofficialnetworks.com/2026/02/06/bellow-falls-ski-tow/"
+      ],
+      "notes": "Town free rope tow. Ran winter 2026; no 2026-27 schedule found.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "harrington-hill-vt",
+      "name": "Harrington Hill (Strafford Lions rope tow)",
+      "town": "South Strafford",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://newenglandskihistory.com/Vermont/harringtonhill.php"
+      ],
+      "notes": "Free volunteer tow. No official URL; newest evidence is years old.",
+      "proposed": "track",
+      "state": "VT"
+    },
+    {
+      "id": "twin-farms-vt",
+      "name": "Twin Farms (inn guests only)",
+      "town": "Barnard",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": "https://www.twinfarms.com/vermonts-winter-playground/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.twinfarms.com/vermonts-winter-playground/"
+      ],
+      "notes": "Luxury inn's private hill; lift service not confirmed.",
+      "proposed": "drop",
+      "state": "VT"
+    },
+    {
+      "id": "wachusett-ma",
+      "name": "Wachusett Mountain",
+      "town": "Princeton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.wachusett.com/the-mountain/your-visit/snow-report/",
+      "ticketsURL": "https://www.wachusett.com/tickets-passes/lift-tickets/daily-lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027"
+      ],
+      "notes": "Not yet open as of Dec 9-10.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "jiminy-peak-ma",
+      "name": "Jiminy Peak",
+      "town": "Hancock",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.jiminypeak.com/",
+      "ticketsURL": "https://www.jiminypeak.com/skiing-riding/tickets-passes/lift-tickets/",
+      "passAffiliation": "Ikon (bonus mountain, 2 days)",
+      "verified": true,
+      "evidence": [
+        "https://www.jiminypeak.com/skiing-riding/tickets-passes/jiminy-peak-ikon-pass-bonus-mountain/"
+      ],
+      "notes": "Dedicated snow-report URL not confirmed.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "berkshire-east-ma",
+      "name": "Berkshire East",
+      "town": "Charlemont",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://berkshireeast.com/winter/mountain-conditions",
+      "ticketsURL": "https://berkshireeast.com/winter/lift-tickets",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://berkshireeast.com/winter/lift-tickets"
+      ],
+      "notes": "Dynamic ticket pricing.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "butternut-ma",
+      "name": "Ski Butternut",
+      "town": "Great Barrington",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skibutternut.com/the-mountain/trails-conditions/condition-report",
+      "ticketsURL": "https://skibutternut.com/tickets-passes/lift-tickets",
+      "passAffiliation": "Ikon (bonus mountain, 2 days)",
+      "verified": true,
+      "evidence": [
+        "https://skibutternut.com/tickets-passes/season-passes/ikon-pass-perks"
+      ],
+      "notes": "0 trails open as of Dec 9.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "bousquet-ma",
+      "name": "Bousquet Mountain",
+      "town": "Pittsfield",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://bousquetmountain.com/",
+      "ticketsURL": "https://bousquetmountain.com/lift-tickets/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://bousquetmountain.com/indy-pass/"
+      ],
+      "notes": "Dedicated snow-report URL not confirmed.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "nashoba-valley-ma",
+      "name": "Nashoba Valley",
+      "town": "Westford",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skinashoba.com/snow_report/",
+      "ticketsURL": "https://skinashoba.com/product-category/tickets/ski-lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027"
+      ],
+      "notes": "Tickets sold by 2- and 4-hour session.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "blue-hills-ma",
+      "name": "Blue Hills Ski Area",
+      "town": "Canton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://bluehillsboston.com/know-before-you-go/",
+      "ticketsURL": "https://bluehillsboston.com/season-passes/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://unofficialnetworks.com/2026/08/25/blue-hills-2026-upgrades/"
+      ],
+      "notes": "Exact conditions-page URL not confirmed.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "ski-bradford-ma",
+      "name": "Ski Bradford",
+      "town": "Haverhill",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skibradford.com/snow-report/",
+      "ticketsURL": "https://skibradford.com/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027"
+      ],
+      "notes": "Projected opening Dec 19.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "ski-ward-ma",
+      "name": "Ski Ward",
+      "town": "Shrewsbury",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skiward.com/mountain-info/conditions/",
+      "ticketsURL": "https://skiward.com/tickets-rentals/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://unofficialnetworks.com/2026/10/24/ski-ward-opening-2026/"
+      ],
+      "notes": "Online tickets must be bought 24 hours ahead.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "otis-ridge-ma",
+      "name": "Otis Ridge",
+      "town": "Otis",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://otisridge.com/conditions/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://otisridge.com/night-program/"
+      ],
+      "notes": "Daily ticket page not found. Projected opening Dec 18.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "mount-greylock-ski-club-ma",
+      "name": "Mount Greylock Ski Club",
+      "town": "Williamstown",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.newenglandskihistory.com/Massachusetts/mtgreylockskiclub.php"
+      ],
+      "notes": "Members-only rope tows, natural snow. No official site found.",
+      "proposed": "track",
+      "state": "MA"
+    },
+    {
+      "id": "easton-eaglebrook-ma",
+      "name": "Easton Ski Area (Eaglebrook School)",
+      "town": "Deerfield",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.eaglebrook.org/about-us/history"
+      ],
+      "notes": "School campus hill; no public access.",
+      "proposed": "drop",
+      "state": "MA"
+    },
+    {
+      "id": "whiteface-ny",
+      "name": "Whiteface",
+      "town": "Wilmington",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.whiteface.com/mountain/conditions",
+      "ticketsURL": "https://whiteface.com/tickets/lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://snowbrains.com/whiteface-gore-first-new-york-ski-areas-open-2026-27/"
+      ],
+      "notes": "Opened Nov 28, 2026. Indy Allied: 25% discount only, not a pass partner.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "gore-ny",
+      "name": "Gore Mountain",
+      "town": "North Creek",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://goremountain.com/",
+      "ticketsURL": "https://goremountain.com/tickets-passes/winter-lift-tickets/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://snowbrains.com/whiteface-gore-first-new-york-ski-areas-open-2026-27/"
+      ],
+      "notes": "Includes North Creek Ski Bowl. Indy Allied discount only. Conditions-page URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "belleayre-ny",
+      "name": "Belleayre",
+      "town": "Highmount",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.belleayre.com/mountain/conditions-1/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across"
+      ],
+      "notes": "Indy Allied discount only. Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "hunter-ny",
+      "name": "Hunter Mountain",
+      "town": "Hunter",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+      "ticketsURL": null,
+      "passAffiliation": "Epic",
+      "verified": true,
+      "evidence": [
+        "https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across"
+      ],
+      "notes": "Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "windham-ny",
+      "name": "Windham Mountain Club",
+      "town": "Windham",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://windhammountain.com/home",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.stormskiing.com/p/ikon-pass-2025-26-ischgl-joins-jiminy"
+      ],
+      "notes": "Off Ikon since 2025-26. Capacity-limited public tickets. Snow-report and ticket URLs not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "plattekill-ny",
+      "name": "Plattekill",
+      "town": "Roxbury",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://plattekill.com/trail-report",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://plattekill.com/trail-report"
+      ],
+      "notes": "Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "holiday-mountain-ny",
+      "name": "Holiday Mountain",
+      "town": "Monticello",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://skiholidaymtn.com/events/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.iskiny.com/2026-27-ski-ny-passport-program-participating-ski-areas/"
+      ],
+      "notes": "Conditions page not confirmed. Projected opening Dec 19.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "catamount-ny",
+      "name": "Catamount",
+      "town": "Hillsdale",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://catamountski.com/winter/mountain-conditions",
+      "ticketsURL": "https://catamountski.com/winter/lift-tickets",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://catamountski.com/the-resort/getting-here"
+      ],
+      "notes": "Straddles the NY/MA line; address is Hillsdale, NY. Indy lists it under MA. Ticket URL also seen as /winter/tickets-passes/lift-tickets.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "mount-peter-ny",
+      "name": "Mount Peter",
+      "town": "Warwick",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://mtpeter.com/rates-pricing/",
+      "ticketsURL": "https://shop.mtpeter.com/lifttickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://shop.mtpeter.com/seasonpasses"
+      ],
+      "notes": "Conditions-page URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "thunder-ridge-ny",
+      "name": "Thunder Ridge",
+      "town": "Patterson",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://thunderridgeski.com/the-mountain/hours-of-operation/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://thunderridgeski.com/plan-your-trip/season-passes/"
+      ],
+      "notes": "Projected opening Dec 26.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "victor-constant-ny",
+      "name": "Victor Constant Ski Area",
+      "town": "West Point",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://westpoint.armymwr.com/programs/victor-constant-ski-area",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://westpoint.armymwr.com/programs/victor-constant-ski-area"
+      ],
+      "notes": "Army MWR hill, open to the public. No 2026-27 announcement found.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "villa-roma-ny",
+      "name": "Villa Roma",
+      "town": "Callicoon",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://villaroma.com/ski-snowboard",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://villaroma.com/ski-snowboard"
+      ],
+      "notes": "Hotel hill selling public day tickets. No 2026-27 confirmation.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "rocking-horse-ranch-ny",
+      "name": "Rocking Horse Ranch (guests only)",
+      "town": "Highland",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://skiresort.info/ski-resort/rocking-horse-ranch"
+      ],
+      "notes": "Beginner slope for overnight guests; no public tickets.",
+      "proposed": "drop",
+      "state": "NY"
+    },
+    {
+      "id": "polar-peak-ny",
+      "name": "Polar Peak Ski Bowl",
+      "town": "Ancram",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://nyskiblog.com/?p=24779"
+      ],
+      "notes": "Private family rope tow, not open to the public.",
+      "proposed": "drop",
+      "state": "NY"
+    },
+    {
+      "id": "west-mountain-ny",
+      "name": "West Mountain",
+      "town": "Queensbury",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.indyskipass.com/our-resorts/west-mountain"
+      ],
+      "notes": "Official site URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "willard-ny",
+      "name": "Willard Mountain",
+      "town": "Greenwich",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.willardmountain.com/faq",
+      "ticketsURL": "https://www.willardmountain.com/season-special-passes",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.iskiny.com/ski-ny-gold-pass/"
+      ],
+      "notes": "Operation inferred from 2026-27 Gold Pass list only.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "maple-ski-ridge-ny",
+      "name": "Maple Ski Ridge",
+      "town": "Rotterdam",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://www.mapleskiridge.com/season-passes",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Conditions page not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "ski-venture-ny",
+      "name": "Ski Venture",
+      "town": "Glenville",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.nelsap.org/ny/venture.html"
+      ],
+      "notes": "Member co-op rope tows. No current source or official site.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "royal-mountain-ny",
+      "name": "Royal Mountain",
+      "town": "Caroga Lake",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.iskiny.com/mountains/royal-mt",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across"
+      ],
+      "notes": "Official site URL not confirmed; SKI NY page used.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "oak-mountain-ny",
+      "name": "Oak Mountain",
+      "town": "Speculator",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.adktaste.com/blog/adirondack-ski-season-outlook"
+      ],
+      "notes": "Official site URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "mccauley-ny",
+      "name": "McCauley Mountain",
+      "town": "Old Forge",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://mccauleyny.com/",
+      "ticketsURL": "https://mccauleyny.com/tickets.html",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.iskiny.com/ski-ny-gold-pass/"
+      ],
+      "notes": "Operation inferred from 2026-27 Gold Pass list only.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "titus-ny",
+      "name": "Titus Mountain",
+      "town": "Malone",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.iskiny.com/mountains/titus-mt/",
+      "ticketsURL": "https://www.titusmountain.com/rates",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Official conditions page not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "mt-pisgah-ny",
+      "name": "Mt. Pisgah",
+      "town": "Saranac Lake",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://saranaclakeny.gov/mt-pisgah/",
+      "ticketsURL": "https://saranaclakeny.gov/mt-pisgah/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://saranaclakeny.gov/mt-pisgah/"
+      ],
+      "notes": "Village-owned T-bar. Possible Indy listing not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "beartown-ny",
+      "name": "Beartown Ski Area",
+      "town": "West Chazy",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.beartownskiarea.com/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.beartownskiarea.com/"
+      ],
+      "notes": "Nonprofit.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "otis-mountain-ny",
+      "name": "Otis Mountain",
+      "town": "Elizabethtown",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.lakechamplainregion.com/cycling/otis-mountain-ski-and-bike-trail"
+      ],
+      "notes": "Private-land volunteer tow, reportedly not open to the public.",
+      "proposed": "drop",
+      "state": "NY"
+    },
+    {
+      "id": "dynamite-hill-ny",
+      "name": "Dynamite Hill",
+      "town": "Chestertown",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.chesterwcny.gov/dynamite-hill",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.adktaste.com/blog/adirondack-ski-season-outlook"
+      ],
+      "notes": "Free town rope tow, natural snow, weekends.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "schroon-lake-ny",
+      "name": "Schroon Lake Ski Center",
+      "town": "Schroon Lake",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.adksports.com/2025-11-alpine-skiing-and-riding"
+      ],
+      "notes": "Free town tow. Nothing found for 2026-27.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "newcomb-ny",
+      "name": "Newcomb Ski Slope",
+      "town": "Newcomb",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://newcombny.gov/newcomb-ski-slope",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://newcombny.gov/newcomb-ski-slope"
+      ],
+      "notes": "Free town hill. No 2026-27 confirmation.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "indian-lake-ny",
+      "name": "Indian Lake Ski Hill",
+      "town": "Indian Lake",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.skibum.net/new-england/new-york-ski-areas/"
+      ],
+      "notes": "Free town hill. 2026-27 status not confirmed; no official page found.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "hickory-ny",
+      "name": "Hickory Ski Center",
+      "town": "Warrensburg",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://snowbrains.com/hickory-ski-center-ny-will-not-operate-for-the-2025-26-season/"
+      ],
+      "notes": "Did not operate 2025-26; no 2026-27 announcement. Likely not operating.",
+      "proposed": "drop",
+      "state": "NY"
+    },
+    {
+      "id": "snow-ridge-ny",
+      "name": "Snow Ridge",
+      "town": "Turin",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://snowridge.com",
+      "ticketsURL": null,
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://indyskipass.com/our-resorts/snow-ridge"
+      ],
+      "notes": "Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "woods-valley-ny",
+      "name": "Woods Valley",
+      "town": "Westernville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://woodsvalleyskiarea.com/",
+      "ticketsURL": "https://woodsvalleyskiarea.com/?p=1152",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.iskiny.com/ski-ny-gold-pass/"
+      ],
+      "notes": "Operation inferred from Gold Pass list. Indy status not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "val-bialas-ny",
+      "name": "Val Bialas Ski Center",
+      "town": "Utica",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.wktv.com/news/entertainment/uticas-val-bialas-ski-hill-and-ice-rink-dates-hours-for-upcoming-season/article_00e5ac2e-5623-48f4-8dbf-d0c2afa7759d.html"
+      ],
+      "notes": "City-owned. Targeting about Dec 16; chairlift work could delay. No conditions page found.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "dry-hill-ny",
+      "name": "Dry Hill",
+      "town": "Watertown",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.skidryhill.com/season-passes",
+      "ticketsURL": "https://www.skidryhill.com/season-passes",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Conditions page not confirmed. Full Indy partner vs. Allied not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "greek-peak-ny",
+      "name": "Greek Peak",
+      "town": "Virgil",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.greekpeak.net/ski-ride/current-conditions",
+      "ticketsURL": null,
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.greekpeak.net/ski-ride/indy-pass/"
+      ],
+      "notes": "Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "song-mountain-ny",
+      "name": "Song Mountain",
+      "town": "Tully",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://www.skicny.com/daily-lift-tickets",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.skicny.com/daily-lift-tickets"
+      ],
+      "notes": "Shares site and pass with Labrador. Official page still showed 2025-26.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "labrador-ny",
+      "name": "Labrador Mountain",
+      "town": "Truxton",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": null,
+      "ticketsURL": "https://www.skicny.com/daily-lift-tickets",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.skicny.com/daily-lift-tickets"
+      ],
+      "notes": "Sister area to Song.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "cazenovia-ski-club-ny",
+      "name": "Cazenovia Ski Club",
+      "town": "Cazenovia",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://skicaz.com/membership/",
+      "ticketsURL": "https://skicaz.com/indy-pass/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://skicaz.com/indy-pass/"
+      ],
+      "notes": "Members club; Indy holders admitted.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "skaneateles-ski-club-ny",
+      "name": "Skaneateles Ski Club",
+      "town": "Skaneateles",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://www.indyskipass.com/our-resorts/skaneateles-ski-club",
+      "ticketsURL": null,
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.indyskipass.com/our-resorts/skaneateles-ski-club"
+      ],
+      "notes": "Member-owned; official site URL not found.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "camillus-ny",
+      "name": "Camillus Ski Association",
+      "town": "Camillus",
+      "access": "private",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.iskiny.com/mountains/"
+      ],
+      "notes": "SKI NY member; no official site or current info found. 'Private' is an assumption.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "bristol-ny",
+      "name": "Bristol Mountain",
+      "town": "Canandaigua",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.bristolmountain.com/operating-hours/",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.bristolmountain.com/operating-hours/"
+      ],
+      "notes": "Dedicated snow-report and ticket URLs not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "hunt-hollow-ny",
+      "name": "Hunt Hollow Ski Club",
+      "town": "Naples",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass",
+      "ticketsURL": "https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Private on weekends; limited public/pass access.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "swain-ny",
+      "name": "Swain",
+      "town": "Swain",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://swain.com/lift-tickets",
+      "ticketsURL": "https://swain.com/lift-tickets",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://swain.com/lift-tickets"
+      ],
+      "notes": "Conditions page not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "brantling-ny",
+      "name": "Brantling Ski Slopes",
+      "town": "Sodus",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www.onthesnow.com/new-york/brantling-ski-slopes/ski-resort"
+      ],
+      "notes": "Ran 2025-26. Only a third-party projected opening (Dec 19); official site not found.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "powder-mills-ny",
+      "name": "Powder Mills Park",
+      "town": "Pittsford",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://swain.com/powder-mills/",
+      "ticketsURL": "https://swain.com/powder-mills/",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://swain.com/powder-mills/"
+      ],
+      "notes": "County rope tow run by Swain. Opens Jan 2, 2027, weekends.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "northampton-park-ny",
+      "name": "Northampton Park",
+      "town": "Brockport",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://swain.com/northampton",
+      "ticketsURL": "https://swain.com/northampton",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://swain.com/northampton"
+      ],
+      "notes": "County rope tow run by Swain. No 2026-27 dates posted.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "holiday-valley-ny",
+      "name": "Holiday Valley",
+      "town": "Ellicottville",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://holidayvalley.com/lift-tickets",
+      "ticketsURL": "https://holidayvalley.com/lift-tickets",
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across"
+      ],
+      "notes": "Snow-report URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "holimont-ny",
+      "name": "HoliMont",
+      "town": "Ellicottville",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://holimont.com/resources/snow-report/",
+      "ticketsURL": "https://holimont.com/explore/tickets-and-passes/",
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://holimont.com/faq/"
+      ],
+      "notes": "Private club; public tickets non-holiday weekdays only.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "kissing-bridge-ny",
+      "name": "Kissing Bridge",
+      "town": "Glenwood",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://kbski.com/snow-report",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": true,
+      "evidence": [
+        "https://kbski.com/snow-report"
+      ],
+      "notes": "New ownership. Ticket URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "buffalo-ski-center-ny",
+      "name": "Buffalo Ski Center",
+      "town": "Colden",
+      "access": "private",
+      "operating": "yes",
+      "conditionsURL": "https://www.buffaloskicenter.com/history/",
+      "ticketsURL": null,
+      "passAffiliation": "Indy",
+      "verified": false,
+      "evidence": [
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ],
+      "notes": "Member-owned, sells public tickets. Conditions page not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "peek-n-peak-ny",
+      "name": "Peek'n Peak",
+      "town": "Clymer",
+      "access": "public",
+      "operating": "yes",
+      "conditionsURL": "https://www.pknpk.com/winter-adventures/winter-rates/",
+      "ticketsURL": "https://www.pknpk.com/winter-adventures/winter-rates/",
+      "passAffiliation": "Indy",
+      "verified": true,
+      "evidence": [
+        "https://www.pknpk.com/winter-adventures/winter-rates/"
+      ],
+      "notes": "Snow-report URL not confirmed.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "emery-park-ny",
+      "name": "Emery Park",
+      "town": "South Wales",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://www3.erie.gov/parks/winter-sports-activities",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www3.erie.gov/parks/emery-park"
+      ],
+      "notes": "Free county hill, natural snow.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "chestnut-ridge-ny",
+      "name": "Chestnut Ridge Park",
+      "town": "Orchard Park",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": "https://www3.erie.gov/parks/chestnut-ridge-winter-activities",
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://www3.erie.gov/parks/chestnut-ridge-winter-activities"
+      ],
+      "notes": "Free county rope tow, natural snow.",
+      "proposed": "track",
+      "state": "NY"
+    },
+    {
+      "id": "cockaigne-ny",
+      "name": "Cockaigne",
+      "town": "Cherry Creek",
+      "access": "public",
+      "operating": "unknown",
+      "conditionsURL": null,
+      "ticketsURL": null,
+      "passAffiliation": null,
+      "verified": false,
+      "evidence": [
+        "https://nyskiblog.com/directory/ny-ski-areas/western-ny/cockaigne/"
+      ],
+      "notes": "Did not operate 2023-24 or 2025-26; no 2026-27 plan found.",
+      "proposed": "drop",
+      "state": "NY"
+    }
+  ]
+}

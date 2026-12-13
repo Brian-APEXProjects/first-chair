@@ -1,0 +1,126 @@
+# Resort catalog: VT / MA / NY, 2026-27
+
+**Coverage:** 86 areas tracked; catalog checked 2026-12-13 from search results; 23 could not be confirmed as operating this season.
+
+Checked from current-season search results; pages were not loaded. "Confirmed" = a 2026-27 source shows the area operating or planning to.
+
+## VT (27)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Killington | Killington | public | yes | Ikon | [page](https://killington.com/mountain-report) | [page](https://killington.com/lift-tickets) | track | Opened Nov 17, 2026. |
+| Pico Mountain | Killington | public | yes | Ikon | [page](https://picomountain.com/mountain-report) | [page](https://picomountain.com/lift-tickets) | track | Same owner as Killington. Historically closed some midweek days. |
+| Stowe | Stowe | public | yes | Epic | [page](https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | not found | track | Ticket-page URL not confirmed. |
+| Okemo | Ludlow | public | yes | Epic | [page](https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | [page](https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx) | track |  |
+| Mount Snow | West Dover | public | yes | Epic | [page](https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx) | [page](https://www.mountsnow.com/plan-your-trip/lift-access/tickets.aspx) | track |  |
+| Stratton | Stratton | public | yes | Ikon | [page](https://www.stratton.com/the-mountain/mountain-report) | [page](https://www.stratton.com/plan-your-trip/lift-tickets-season-pass) | track |  |
+| Sugarbush | Warren | public | yes | Ikon | [page](https://www.sugarbush.com/mountain/conditions) | [page](https://www.sugarbush.com/plan-your-trip/lift-tickets) | track | Lincoln Peak and Mt. Ellen tracked as one area. |
+| Jay Peak | Jay | public | yes | Indy | [page](https://digital.jaypeakresort.com/conditions/snow-report/) | [page](https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets) | track | Ticket URL is season-specific. |
+| Smugglers' Notch | Jeffersonville | public | yes | Indy | [page](https://www.smuggs.com/conditions/winter-report/) | [page](https://www.smuggs.com/tickets-passes/lift-tickets/) | track | Joined Indy Sept 2026. Opened Dec 4, 2026. |
+| Mad River Glen | Waitsfield | public | yes | none | [page](https://www.madriverglen.com/conditions/) | [page](https://www.madriverglen.com/lift-tickets/) | track | Skiers only. Projected opening Dec 18. |
+| Bolton Valley | Bolton | public | yes | Indy | [page](https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/) | [page](https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/) | track | Live feed also at snow.boltonvalley.com. |
+| Burke Mountain | East Burke | public | yes | Indy | [page](https://skiburke.com/the-mountain/weather-conditions) | [page](https://www.skiburke.com/tickets-passes/winter-day-tickets) | track | Same owner as Smugglers' Notch. |
+| Bromley | Peru | public | yes | none | [page](https://bromley.com/snow-report) | [page](https://bromley.com/lift-tickets) | track | Not yet open as of Dec 9. |
+| Magic Mountain | Londonderry | public | yes | Indy | [page](https://www.magicmtn.com/snow-report) | [page](https://www.magicmtn.com/lift-ticket-info) | track | Opening date TBD. Not open every weekday. |
+| Middlebury Snowbowl | Hancock | public | yes | Indy | [page](https://middleburysnowbowl.com/mountain-info/) | [page](https://middleburysnowbowl.com/lift-tickets/) | track | No dedicated snow-report page found. |
+| Saskadena Six | South Pomfret | public | yes | Indy | [page](https://saskadenasix.com/the-mountain/conditions) | [page](https://www.saskadenasix.com/winter/lift-tickets-passes) | track | Formerly Suicide Six. Projected opening Dec 19. |
+| Cochran's Ski Area | Richmond | public | yes | none | [page](https://cochranskiarea.com/schedule-2/) | [page](https://cochranskiarea.com/tickets-passes/tickets/) | track | Nonprofit. No dedicated snow report. |
+| Northeast Slopes | East Corinth | public | yes | none | [page](https://northeastslopes.org/) | [page](https://northeastslopes.org/) | track | Volunteer nonprofit, natural snow, limited days. |
+| Lyndon Outing Club | Lyndonville | public | yes | none | [page](https://www.skilyndon.com/) | [page](http://www.skilyndon.com/skiing-and-riding/tickets-and-passes/) | track | Volunteer nonprofit. Homepage showed a spam title in one search result; check site before linking. |
+| Quechee Ski Area | Quechee | public | yes | none | [page](https://quecheeclub.com/web/pages/skiquechee) | [page](https://quecheeclub.com/season-passes-and-daily-rates) | track | Club-owned, public day tickets. Projected opening Dec 26. |
+| Brattleboro Ski Hill (Living Memorial Park) | Brattleboro | public | yes | none | [page](https://brattleboro.gov/snow-sports) | not found | track | Volunteer T-bar, $5 tickets. Hill's own site not confirmed. |
+| The Hermitage Club at Haystack | Wilmington | private | yes | none | [page](https://www.hermitageclub.com/mountain) | not found | track | Members only; no public tickets. |
+| Ascutney Outdoors | Brownsville | public | no | none | [page](https://www.ascutneyoutdoors.org/skiing/) | [page](https://www.ascutneyoutdoors.org/skiing/) | track | Nonprofit T-bar/rope tow, natural snow. No 2026-27 announcement found. |
+| Hard'Ack Recreation Area | St. Albans | public | no | none | [page](https://stalbansvt.myrec.com/info/activities/program_details.aspx?ProgramID=21613) | not found | track | City rope tow, free. Ran Jan 2026; no 2026-27 announcement found. |
+| Bellows Falls Ski Tow | Bellows Falls | public | no | none | [page](https://rockbf.org/recreation-1) | not found | track | Town free rope tow. Ran winter 2026; no 2026-27 schedule found. |
+| Harrington Hill (Strafford Lions rope tow) | South Strafford | public | no | none | not found | not found | track | Free volunteer tow. No official URL; newest evidence is years old. |
+| Twin Farms (inn guests only) | Barnard | private | no | none | [page](https://www.twinfarms.com/vermonts-winter-playground/) | not found | drop | Luxury inn's private hill; lift service not confirmed. |
+
+## MA (12)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Wachusett Mountain | Princeton | public | yes | none | [page](https://www.wachusett.com/the-mountain/your-visit/snow-report/) | [page](https://www.wachusett.com/tickets-passes/lift-tickets/daily-lift-tickets/) | track | Not yet open as of Dec 9-10. |
+| Jiminy Peak | Hancock | public | yes | Ikon (bonus mountain, 2 days) | [page](https://www.jiminypeak.com/) | [page](https://www.jiminypeak.com/skiing-riding/tickets-passes/lift-tickets/) | track | Dedicated snow-report URL not confirmed. |
+| Berkshire East | Charlemont | public | yes | Indy | [page](https://berkshireeast.com/winter/mountain-conditions) | [page](https://berkshireeast.com/winter/lift-tickets) | track | Dynamic ticket pricing. |
+| Ski Butternut | Great Barrington | public | yes | Ikon (bonus mountain, 2 days) | [page](https://skibutternut.com/the-mountain/trails-conditions/condition-report) | [page](https://skibutternut.com/tickets-passes/lift-tickets) | track | 0 trails open as of Dec 9. |
+| Bousquet Mountain | Pittsfield | public | yes | Indy | [page](https://bousquetmountain.com/) | [page](https://bousquetmountain.com/lift-tickets/) | track | Dedicated snow-report URL not confirmed. |
+| Nashoba Valley | Westford | public | yes | none | [page](https://skinashoba.com/snow_report/) | [page](https://skinashoba.com/product-category/tickets/ski-lift-tickets/) | track | Tickets sold by 2- and 4-hour session. |
+| Blue Hills Ski Area | Canton | public | yes | none | [page](https://bluehillsboston.com/know-before-you-go/) | [page](https://bluehillsboston.com/season-passes/) | track | Exact conditions-page URL not confirmed. |
+| Ski Bradford | Haverhill | public | yes | none | [page](https://skibradford.com/snow-report/) | [page](https://skibradford.com/lift-tickets/) | track | Projected opening Dec 19. |
+| Ski Ward | Shrewsbury | public | yes | none | [page](https://skiward.com/mountain-info/conditions/) | [page](https://skiward.com/tickets-rentals/lift-tickets/) | track | Online tickets must be bought 24 hours ahead. |
+| Otis Ridge | Otis | public | yes | none | [page](https://otisridge.com/conditions/) | not found | track | Daily ticket page not found. Projected opening Dec 18. |
+| Mount Greylock Ski Club | Williamstown | private | no | none | not found | not found | track | Members-only rope tows, natural snow. No official site found. |
+| Easton Ski Area (Eaglebrook School) | Deerfield | private | no | none | not found | not found | drop | School campus hill; no public access. |
+
+## NY (54)
+
+| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Proposed | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Whiteface | Wilmington | public | yes | none | [page](https://www.whiteface.com/mountain/conditions) | [page](https://whiteface.com/tickets/lift-tickets/) | track | Opened Nov 28, 2026. Indy Allied: 25% discount only, not a pass partner. |
+| Gore Mountain | North Creek | public | yes | none | [page](https://goremountain.com/) | [page](https://goremountain.com/tickets-passes/winter-lift-tickets/) | track | Includes North Creek Ski Bowl. Indy Allied discount only. Conditions-page URL not confirmed. |
+| Belleayre | Highmount | public | yes | none | [page](https://www.belleayre.com/mountain/conditions-1/) | not found | track | Indy Allied discount only. Ticket URL not confirmed. |
+| Hunter Mountain | Hunter | public | yes | Epic | [page](https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx) | not found | track | Ticket URL not confirmed. |
+| Windham Mountain Club | Windham | public | yes | none | [page](https://windhammountain.com/home) | not found | track | Off Ikon since 2025-26. Capacity-limited public tickets. Snow-report and ticket URLs not confirmed. |
+| Plattekill | Roxbury | public | yes | none | [page](https://plattekill.com/trail-report) | not found | track | Ticket URL not confirmed. |
+| Holiday Mountain | Monticello | public | yes | none | [page](https://skiholidaymtn.com/events/) | not found | track | Conditions page not confirmed. Projected opening Dec 19. |
+| Catamount | Hillsdale | public | yes | Indy | [page](https://catamountski.com/winter/mountain-conditions) | [page](https://catamountski.com/winter/lift-tickets) | track | Straddles the NY/MA line; address is Hillsdale, NY. Indy lists it under MA. Ticket URL also seen as /winter/tickets-passes/lift-tickets. |
+| Mount Peter | Warwick | public | yes | none | [page](https://mtpeter.com/rates-pricing/) | [page](https://shop.mtpeter.com/lifttickets) | track | Conditions-page URL not confirmed. |
+| Thunder Ridge | Patterson | public | yes | none | [page](https://thunderridgeski.com/the-mountain/hours-of-operation/) | not found | track | Projected opening Dec 26. |
+| Victor Constant Ski Area | West Point | public | no | none | [page](https://westpoint.armymwr.com/programs/victor-constant-ski-area) | not found | track | Army MWR hill, open to the public. No 2026-27 announcement found. |
+| Villa Roma | Callicoon | public | no | none | [page](https://villaroma.com/ski-snowboard) | not found | track | Hotel hill selling public day tickets. No 2026-27 confirmation. |
+| Rocking Horse Ranch (guests only) | Highland | private | no | none | not found | not found | drop | Beginner slope for overnight guests; no public tickets. |
+| Polar Peak Ski Bowl | Ancram | private | no | none | not found | not found | drop | Private family rope tow, not open to the public. |
+| West Mountain | Queensbury | public | yes | Indy | not found | not found | track | Official site URL not confirmed. |
+| Willard Mountain | Greenwich | public | no | none | [page](https://www.willardmountain.com/faq) | [page](https://www.willardmountain.com/season-special-passes) | track | Operation inferred from 2026-27 Gold Pass list only. |
+| Maple Ski Ridge | Rotterdam | public | yes | Indy | not found | [page](https://www.mapleskiridge.com/season-passes) | track | Conditions page not confirmed. |
+| Ski Venture | Glenville | private | no | none | not found | not found | track | Member co-op rope tows. No current source or official site. |
+| Royal Mountain | Caroga Lake | public | yes | none | [page](https://www.iskiny.com/mountains/royal-mt) | not found | track | Official site URL not confirmed; SKI NY page used. |
+| Oak Mountain | Speculator | public | yes | none | not found | not found | track | Official site URL not confirmed. |
+| McCauley Mountain | Old Forge | public | no | none | [page](https://mccauleyny.com/) | [page](https://mccauleyny.com/tickets.html) | track | Operation inferred from 2026-27 Gold Pass list only. |
+| Titus Mountain | Malone | public | yes | Indy | [page](https://www.iskiny.com/mountains/titus-mt/) | [page](https://www.titusmountain.com/rates) | track | Official conditions page not confirmed. |
+| Mt. Pisgah | Saranac Lake | public | yes | none | [page](https://saranaclakeny.gov/mt-pisgah/) | [page](https://saranaclakeny.gov/mt-pisgah/) | track | Village-owned T-bar. Possible Indy listing not confirmed. |
+| Beartown Ski Area | West Chazy | public | yes | none | [page](https://www.beartownskiarea.com/) | not found | track | Nonprofit. |
+| Otis Mountain | Elizabethtown | private | no | none | not found | not found | drop | Private-land volunteer tow, reportedly not open to the public. |
+| Dynamite Hill | Chestertown | public | yes | none | [page](https://www.chesterwcny.gov/dynamite-hill) | not found | track | Free town rope tow, natural snow, weekends. |
+| Schroon Lake Ski Center | Schroon Lake | public | no | none | not found | not found | track | Free town tow. Nothing found for 2026-27. |
+| Newcomb Ski Slope | Newcomb | public | no | none | [page](https://newcombny.gov/newcomb-ski-slope) | not found | track | Free town hill. No 2026-27 confirmation. |
+| Indian Lake Ski Hill | Indian Lake | public | no | none | [page](https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/) | not found | track | Free town hill. 2026-27 status not confirmed; no official page found. |
+| Hickory Ski Center | Warrensburg | public | no | none | not found | not found | drop | Did not operate 2025-26; no 2026-27 announcement. Likely not operating. |
+| Snow Ridge | Turin | public | yes | Indy | [page](https://snowridge.com) | not found | track | Ticket URL not confirmed. |
+| Woods Valley | Westernville | public | no | none | [page](https://woodsvalleyskiarea.com/) | [page](https://woodsvalleyskiarea.com/?p=1152) | track | Operation inferred from Gold Pass list. Indy status not confirmed. |
+| Val Bialas Ski Center | Utica | public | yes | none | not found | not found | track | City-owned. Targeting about Dec 16; chairlift work could delay. No conditions page found. |
+| Dry Hill | Watertown | public | yes | Indy | [page](https://www.skidryhill.com/season-passes) | [page](https://www.skidryhill.com/season-passes) | track | Conditions page not confirmed. Full Indy partner vs. Allied not confirmed. |
+| Greek Peak | Virgil | public | yes | Indy | [page](https://www.greekpeak.net/ski-ride/current-conditions) | not found | track | Ticket URL not confirmed. |
+| Song Mountain | Tully | public | no | none | not found | [page](https://www.skicny.com/daily-lift-tickets) | track | Shares site and pass with Labrador. Official page still showed 2025-26. |
+| Labrador Mountain | Truxton | public | no | none | not found | [page](https://www.skicny.com/daily-lift-tickets) | track | Sister area to Song. |
+| Cazenovia Ski Club | Cazenovia | private | yes | Indy | [page](https://skicaz.com/membership/) | [page](https://skicaz.com/indy-pass/) | track | Members club; Indy holders admitted. |
+| Skaneateles Ski Club | Skaneateles | private | yes | Indy | [page](https://www.indyskipass.com/our-resorts/skaneateles-ski-club) | not found | track | Member-owned; official site URL not found. |
+| Camillus Ski Association | Camillus | private | no | none | not found | not found | track | SKI NY member; no official site or current info found. 'Private' is an assumption. |
+| Bristol Mountain | Canandaigua | public | yes | none | [page](https://www.bristolmountain.com/operating-hours/) | not found | track | Dedicated snow-report and ticket URLs not confirmed. |
+| Hunt Hollow Ski Club | Naples | private | yes | Indy | [page](https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass) | [page](https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass) | track | Private on weekends; limited public/pass access. |
+| Swain | Swain | public | yes | Indy | [page](https://swain.com/lift-tickets) | [page](https://swain.com/lift-tickets) | track | Conditions page not confirmed. |
+| Brantling Ski Slopes | Sodus | public | no | none | not found | not found | track | Ran 2025-26. Only a third-party projected opening (Dec 19); official site not found. |
+| Powder Mills Park | Pittsford | public | yes | none | [page](https://swain.com/powder-mills/) | [page](https://swain.com/powder-mills/) | track | County rope tow run by Swain. Opens Jan 2, 2027, weekends. |
+| Northampton Park | Brockport | public | no | none | [page](https://swain.com/northampton) | [page](https://swain.com/northampton) | track | County rope tow run by Swain. No 2026-27 dates posted. |
+| Holiday Valley | Ellicottville | public | yes | none | [page](https://holidayvalley.com/lift-tickets) | [page](https://holidayvalley.com/lift-tickets) | track | Snow-report URL not confirmed. |
+| HoliMont | Ellicottville | private | no | none | [page](https://holimont.com/resources/snow-report/) | [page](https://holimont.com/explore/tickets-and-passes/) | track | Private club; public tickets non-holiday weekdays only. |
+| Kissing Bridge | Glenwood | public | yes | none | [page](https://kbski.com/snow-report) | not found | track | New ownership. Ticket URL not confirmed. |
+| Buffalo Ski Center | Colden | private | no | Indy | [page](https://www.buffaloskicenter.com/history/) | not found | track | Member-owned, sells public tickets. Conditions page not confirmed. |
+| Peek'n Peak | Clymer | public | yes | Indy | [page](https://www.pknpk.com/winter-adventures/winter-rates/) | [page](https://www.pknpk.com/winter-adventures/winter-rates/) | track | Snow-report URL not confirmed. |
+| Emery Park | South Wales | public | no | none | [page](https://www3.erie.gov/parks/winter-sports-activities) | not found | track | Free county hill, natural snow. |
+| Chestnut Ridge Park | Orchard Park | public | no | none | [page](https://www3.erie.gov/parks/chestnut-ridge-winter-activities) | not found | track | Free county rope tow, natural snow. |
+| Cockaigne | Cherry Creek | public | no | none | not found | not found | drop | Did not operate 2023-24 or 2025-26; no 2026-27 plan found. |
+
+## Left out
+
+| Area | State | Why |
+|---|---|---|
+| Bear Creek / Plymouth Notch | VT | Has not operated since 2017-18 |
+| Blandford | MA | Permanently closed in 2020 |
+| Four Seasons (Fayetteville) | NY | Permanently closed Nov 2025 |
+| Toggenburg | NY | Closed since 2021; reopening planned for 2027-28, re-add next season |
+| Big Tupper | NY | Not operating; no reopening plan |
+| Tuxedo Ridge | NY | Has not operated since 2014-15 |
+| Sawkill Family Ski Center | NY | Listed as permanently closed |
+| North Creek Ski Bowl | NY | Part of Gore, not a separate area |

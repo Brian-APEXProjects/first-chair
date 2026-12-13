@@ -1,0 +1,35 @@
+"""One module per source family. A parser takes a get(url) function and returns a dict of
+whatever fields it could read; anything it leaves out is reported as null ("not reported").
+Each parser is run in isolation by run.py, so one site's redesign only breaks its own row."""
+import html, re
+
+def text(page):
+    """Visible text of an HTML page, whitespace-collapsed."""
+    page = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).replace("″", '"').replace("”", '"')
+
+def num(s):
+    if s is None or str(s).strip() == "": return None
+    v = float(s)
+    return int(v) if v == int(v) else v
+
+def grab(pattern, s, *groups, flags=re.I):
+    """Return the numbered groups as numbers, or Nones if the pattern is absent."""
+    m = re.search(pattern, s, flags)
+    return tuple(num(m.group(g)) for g in groups) if m else tuple(None for _ in groups)
+
+from . import vail, killington, jay, bromley, madriverglen, wachusett, smuggs
+
+REGISTRY = {
+    "stowe-vt":      lambda get: vail.parse(get, "https://www.stowe.com", "terrain-and-lift-status.aspx"),
+    "okemo-vt":      lambda get: vail.parse(get, "https://www.okemo.com", "lift-and-terrain-status.aspx"),
+    "mount-snow-vt": lambda get: vail.parse(get, "https://www.mountsnow.com", "lift-and-terrain-status.aspx", snow_page="weather-report.aspx"),
+    "hunter-ny":     lambda get: vail.parse(get, "https://www.huntermtn.com", "lift-and-terrain-status.aspx"),
+    "killington-vt": lambda get: killington.parse(get, "https://killington.com/mountain-report"),
+    "pico-vt":       lambda get: killington.parse(get, "https://picomountain.com/mountain-report"),
+    "jay-peak-vt":   jay.parse,
+    "bromley-vt":    bromley.parse,
+    "mad-river-glen-vt": madriverglen.parse,
+    "wachusett-ma":  wachusett.parse,
+    "smugglers-notch-vt": smuggs.parse,
+}

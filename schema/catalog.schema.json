@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "Resort catalog (static reference data the scrubber runs against)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalogVerifiedDate", "coverageNote", "areas"],
+  "properties": {
+    "catalogVerifiedDate": { "type": "string", "format": "date" },
+    "coverageNote": { "type": "string" },
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "town", "state", "access", "operating", "conditionsURL", "ticketsURL", "passAffiliation", "verified", "evidence", "notes", "proposed"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+-(vt|ma|ny)$" },
+          "name": { "type": "string" },
+          "town": { "type": "string" },
+          "state": { "enum": ["VT", "MA", "NY"] },
+          "access": { "enum": ["public", "private"] },
+          "operating": { "enum": ["yes", "no", "unknown"], "description": "Operating or planning to operate in the 2026-27 season." },
+          "conditionsURL": { "type": ["string", "null"], "format": "uri" },
+          "ticketsURL": { "type": ["string", "null"], "format": "uri" },
+          "passAffiliation": { "type": ["string", "null"] },
+          "verified": { "type": "boolean", "description": "Existence and operation confirmed from a current source." },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": ["string", "null"] },
+          "proposed": { "enum": ["track", "drop"], "description": "Whether the area is proposed for the daily board." }
+        }
+      }
+    }
+  }
+}

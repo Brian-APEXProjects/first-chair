@@ -1,0 +1,518 @@
+[
+  {
+    "id": "killington-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "pico-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "stowe-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "okemo-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "mount-snow-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "stratton-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "sugarbush-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "jay-peak-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "smugglers-notch-vt",
+    "outcome": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "mad-river-glen-vt",
+    "outcome": "ok",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "bolton-valley-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "burke-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "bromley-vt",
+    "outcome": "ok",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "magic-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "middlebury-snowbowl-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "saskadena-six-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "cochrans-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "northeast-slopes-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "lyndon-outing-club-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "quechee-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "brattleboro-ski-hill-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hermitage-club-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ascutney-outdoors-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hardack-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "bellows-falls-ski-tow-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "harrington-hill-vt",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "wachusett-ma",
+    "outcome": "ok",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "jiminy-peak-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "berkshire-east-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "butternut-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "bousquet-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "nashoba-valley-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "blue-hills-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ski-bradford-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ski-ward-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "otis-ridge-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mount-greylock-ski-club-ma",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "whiteface-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "gore-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "belleayre-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hunter-ny",
+    "outcome": "ok",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "windham-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "plattekill-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "holiday-mountain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "catamount-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mount-peter-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "thunder-ridge-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "victor-constant-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "villa-roma-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "west-mountain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "willard-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "maple-ski-ridge-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ski-venture-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "royal-mountain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "oak-mountain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mccauley-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "titus-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mt-pisgah-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "beartown-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "dynamite-hill-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "schroon-lake-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "newcomb-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "indian-lake-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "snow-ridge-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "woods-valley-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "val-bialas-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "dry-hill-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "greek-peak-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "song-mountain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "labrador-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "cazenovia-ski-club-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "skaneateles-ski-club-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "camillus-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "bristol-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hunt-hollow-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "swain-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "brantling-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "powder-mills-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "northampton-park-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "holiday-valley-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "holimont-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "kissing-bridge-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "buffalo-ski-center-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "peek-n-peak-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "emery-park-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "chestnut-ridge-ny",
+    "outcome": "noParser",
+    "status": "notReported",
+    "stale": false
+  }
+]

@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Builds catalog/catalog.json and catalog/CATALOG.md from the reviewed rows below.
+
+Row: (id, name, town, access, operating, conditionsURL, ticketsURL, pass, verified, evidence, notes, proposed)
+Verification method (2026-12-13): current-season web-search results only; pages were NOT loaded.
+"""
+import json, pathlib
+
+N = None
+Y, U, NO = "yes", "unknown", "no"
+T, D = "track", "drop"
+
+VT = [
+ ("killington-vt","Killington","Killington","public",Y,"https://killington.com/mountain-report","https://killington.com/lift-tickets","Ikon",True,"https://killington.com/press-releases/killington-resort-opens-november-17-kicking-off-winter-202627-in-new-england","Opened Nov 17, 2026.",T),
+ ("pico-vt","Pico Mountain","Killington","public",Y,"https://picomountain.com/mountain-report","https://picomountain.com/lift-tickets","Ikon",True,"https://skivermont.com/opening-dates","Same owner as Killington. Historically closed some midweek days.",T),
+ ("stowe-vt","Stowe","Stowe","public",Y,"https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",N,"Epic",True,"https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx","Ticket-page URL not confirmed.",T),
+ ("okemo-vt","Okemo","Ludlow","public",Y,"https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx","https://www.okemo.com/plan-your-trip/lift-access/tickets.aspx","Epic",True,"https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",N,T),
+ ("mount-snow-vt","Mount Snow","West Dover","public",Y,"https://www.mountsnow.com/the-mountain/mountain-conditions/weather-report.aspx","https://www.mountsnow.com/plan-your-trip/lift-access/tickets.aspx","Epic",True,"https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",N,T),
+ ("stratton-vt","Stratton","Stratton","public",Y,"https://www.stratton.com/the-mountain/mountain-report","https://www.stratton.com/plan-your-trip/lift-tickets-season-pass","Ikon",True,"https://www.stratton.com/things-to-do/events/opening-day",N,T),
+ ("sugarbush-vt","Sugarbush","Warren","public",Y,"https://www.sugarbush.com/mountain/conditions","https://www.sugarbush.com/plan-your-trip/lift-tickets","Ikon",True,"https://www.sugarbush.com/mountain/conditions","Lincoln Peak and Mt. Ellen tracked as one area.",T),
+ ("jay-peak-vt","Jay Peak","Jay","public",Y,"https://digital.jaypeakresort.com/conditions/snow-report/","https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets","Indy",True,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Ticket URL is season-specific.",T),
+ ("smugglers-notch-vt","Smugglers' Notch","Jeffersonville","public",Y,"https://www.smuggs.com/conditions/winter-report/","https://www.smuggs.com/tickets-passes/lift-tickets/","Indy",True,"https://www.wcax.com/2026/09/08/smugglers-notch-joins-indy-pass-ski-resorts/","Joined Indy Sept 2026. Opened Dec 4, 2026.",T),
+ ("mad-river-glen-vt","Mad River Glen","Waitsfield","public",Y,"https://www.madriverglen.com/conditions/","https://www.madriverglen.com/lift-tickets/",N,True,"https://skivermont.com/opening-dates","Skiers only. Projected opening Dec 18.",T),
+ ("bolton-valley-vt","Bolton Valley","Bolton","public",Y,"https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/","https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/","Indy",True,"https://skivermont.com/opening-dates","Live feed also at snow.boltonvalley.com.",T),
+ ("burke-vt","Burke Mountain","East Burke","public",Y,"https://skiburke.com/the-mountain/weather-conditions","https://www.skiburke.com/tickets-passes/winter-day-tickets","Indy",True,"https://skiburke.com/the-mountain/weather-conditions","Same owner as Smugglers' Notch.",T),
+ ("bromley-vt","Bromley","Peru","public",Y,"https://bromley.com/snow-report","https://bromley.com/lift-tickets",N,True,"https://bromley.com/snow-report","Not yet open as of Dec 9.",T),
+ ("magic-vt","Magic Mountain","Londonderry","public",Y,"https://www.magicmtn.com/snow-report","https://www.magicmtn.com/lift-ticket-info","Indy",True,"https://skivermont.com/opening-dates","Opening date TBD. Not open every weekday.",T),
+ ("middlebury-snowbowl-vt","Middlebury Snowbowl","Hancock","public",Y,"https://middleburysnowbowl.com/mountain-info/","https://middleburysnowbowl.com/lift-tickets/","Indy",True,"https://skivermont.com/opening-dates","No dedicated snow-report page found.",T),
+ ("saskadena-six-vt","Saskadena Six","South Pomfret","public",Y,"https://saskadenasix.com/the-mountain/conditions","https://www.saskadenasix.com/winter/lift-tickets-passes","Indy",True,"https://skivermont.com/opening-dates","Formerly Suicide Six. Projected opening Dec 19.",T),
+ ("cochrans-vt","Cochran's Ski Area","Richmond","public",Y,"https://cochranskiarea.com/schedule-2/","https://cochranskiarea.com/tickets-passes/tickets/",N,True,"https://skivermont.com/opening-dates","Nonprofit. No dedicated snow report.",T),
+ ("northeast-slopes-vt","Northeast Slopes","East Corinth","public",Y,"https://northeastslopes.org/","https://northeastslopes.org/",N,True,"https://unofficialnetworks.com/2026/12/04/northeast-slopes-vermont-rope-tow-model-a-ford/","Volunteer nonprofit, natural snow, limited days.",T),
+ ("lyndon-outing-club-vt","Lyndon Outing Club","Lyndonville","public",Y,"https://www.skilyndon.com/","http://www.skilyndon.com/skiing-and-riding/tickets-and-passes/",N,True,"https://skivermont.com/opening-dates","Volunteer nonprofit. Homepage showed a spam title in one search result; check site before linking.",T),
+ ("quechee-vt","Quechee Ski Area","Quechee","public",Y,"https://quecheeclub.com/web/pages/skiquechee","https://quecheeclub.com/season-passes-and-daily-rates",N,True,"https://skivermont.com/opening-dates","Club-owned, public day tickets. Projected opening Dec 26.",T),
+ ("brattleboro-ski-hill-vt","Brattleboro Ski Hill (Living Memorial Park)","Brattleboro","public",Y,"https://brattleboro.gov/snow-sports",N,N,True,"https://skivermont.com/brattleboro-ski-hill","Volunteer T-bar, $5 tickets. Hill's own site not confirmed.",T),
+ ("hermitage-club-vt","The Hermitage Club at Haystack","Wilmington","private",Y,"https://www.hermitageclub.com/mountain",N,N,True,"https://skivermont.com/opening-dates","Members only; no public tickets.",T),
+ ("ascutney-outdoors-vt","Ascutney Outdoors","Brownsville","public",U,"https://www.ascutneyoutdoors.org/skiing/","https://www.ascutneyoutdoors.org/skiing/",N,False,"https://www.ascutneyoutdoors.org/skiing/","Nonprofit T-bar/rope tow, natural snow. No 2026-27 announcement found.",T),
+ ("hardack-vt","Hard'Ack Recreation Area","St. Albans","public",U,"https://stalbansvt.myrec.com/info/activities/program_details.aspx?ProgramID=21613",N,N,False,"https://www.neverquitskiing.com/blog/a-look-back-at-the-2025-2026-ski-season","City rope tow, free. Ran Jan 2026; no 2026-27 announcement found.",T),
+ ("bellows-falls-ski-tow-vt","Bellows Falls Ski Tow","Bellows Falls","public",U,"https://rockbf.org/recreation-1",N,N,False,"https://unofficialnetworks.com/2026/02/06/bellow-falls-ski-tow/","Town free rope tow. Ran winter 2026; no 2026-27 schedule found.",T),
+ ("harrington-hill-vt","Harrington Hill (Strafford Lions rope tow)","South Strafford","public",U,N,N,N,False,"https://newenglandskihistory.com/Vermont/harringtonhill.php","Free volunteer tow. No official URL; newest evidence is years old.",T),
+ ("twin-farms-vt","Twin Farms (inn guests only)","Barnard","private",U,"https://www.twinfarms.com/vermonts-winter-playground/",N,N,False,"https://www.twinfarms.com/vermonts-winter-playground/","Luxury inn's private hill; lift service not confirmed.",D),
+]
+
+MA = [
+ ("wachusett-ma","Wachusett Mountain","Princeton","public",Y,"https://www.wachusett.com/the-mountain/your-visit/snow-report/","https://www.wachusett.com/tickets-passes/lift-tickets/daily-lift-tickets/",N,True,"https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027","Not yet open as of Dec 9-10.",T),
+ ("jiminy-peak-ma","Jiminy Peak","Hancock","public",Y,"https://www.jiminypeak.com/","https://www.jiminypeak.com/skiing-riding/tickets-passes/lift-tickets/","Ikon (bonus mountain, 2 days)",True,"https://www.jiminypeak.com/skiing-riding/tickets-passes/jiminy-peak-ikon-pass-bonus-mountain/","Dedicated snow-report URL not confirmed.",T),
+ ("berkshire-east-ma","Berkshire East","Charlemont","public",Y,"https://berkshireeast.com/winter/mountain-conditions","https://berkshireeast.com/winter/lift-tickets","Indy",True,"https://berkshireeast.com/winter/lift-tickets","Dynamic ticket pricing.",T),
+ ("butternut-ma","Ski Butternut","Great Barrington","public",Y,"https://skibutternut.com/the-mountain/trails-conditions/condition-report","https://skibutternut.com/tickets-passes/lift-tickets","Ikon (bonus mountain, 2 days)",True,"https://skibutternut.com/tickets-passes/season-passes/ikon-pass-perks","0 trails open as of Dec 9.",T),
+ ("bousquet-ma","Bousquet Mountain","Pittsfield","public",Y,"https://bousquetmountain.com/","https://bousquetmountain.com/lift-tickets/","Indy",True,"https://bousquetmountain.com/indy-pass/","Dedicated snow-report URL not confirmed.",T),
+ ("nashoba-valley-ma","Nashoba Valley","Westford","public",Y,"https://skinashoba.com/snow_report/","https://skinashoba.com/product-category/tickets/ski-lift-tickets/",N,True,"https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027","Tickets sold by 2- and 4-hour session.",T),
+ ("blue-hills-ma","Blue Hills Ski Area","Canton","public",Y,"https://bluehillsboston.com/know-before-you-go/","https://bluehillsboston.com/season-passes/",N,True,"https://unofficialnetworks.com/2026/08/25/blue-hills-2026-upgrades/","Exact conditions-page URL not confirmed.",T),
+ ("ski-bradford-ma","Ski Bradford","Haverhill","public",Y,"https://skibradford.com/snow-report/","https://skibradford.com/lift-tickets/",N,True,"https://www.boston.com/travel/skiing/2026/12/09/new-england-ski-guide-2027","Projected opening Dec 19.",T),
+ ("ski-ward-ma","Ski Ward","Shrewsbury","public",Y,"https://skiward.com/mountain-info/conditions/","https://skiward.com/tickets-rentals/lift-tickets/",N,True,"https://unofficialnetworks.com/2026/10/24/ski-ward-opening-2026/","Online tickets must be bought 24 hours ahead.",T),
+ ("otis-ridge-ma","Otis Ridge","Otis","public",Y,"https://otisridge.com/conditions/",N,N,True,"https://otisridge.com/night-program/","Daily ticket page not found. Projected opening Dec 18.",T),
+ ("mount-greylock-ski-club-ma","Mount Greylock Ski Club","Williamstown","private",U,N,N,N,False,"https://www.newenglandskihistory.com/Massachusetts/mtgreylockskiclub.php","Members-only rope tows, natural snow. No official site found.",T),
+ ("easton-eaglebrook-ma","Easton Ski Area (Eaglebrook School)","Deerfield","private",U,N,N,N,False,"https://www.eaglebrook.org/about-us/history","School campus hill; no public access.",D),
+]
+
+NY = [
+ ("whiteface-ny","Whiteface","Wilmington","public",Y,"https://www.whiteface.com/mountain/conditions","https://whiteface.com/tickets/lift-tickets/",N,True,"https://snowbrains.com/whiteface-gore-first-new-york-ski-areas-open-2026-27/","Opened Nov 28, 2026. Indy Allied: 25% discount only, not a pass partner.",T),
+ ("gore-ny","Gore Mountain","North Creek","public",Y,"https://goremountain.com/","https://goremountain.com/tickets-passes/winter-lift-tickets/",N,True,"https://snowbrains.com/whiteface-gore-first-new-york-ski-areas-open-2026-27/","Includes North Creek Ski Bowl. Indy Allied discount only. Conditions-page URL not confirmed.",T),
+ ("belleayre-ny","Belleayre","Highmount","public",Y,"https://www.belleayre.com/mountain/conditions-1/",N,N,True,"https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across","Indy Allied discount only. Ticket URL not confirmed.",T),
+ ("hunter-ny","Hunter Mountain","Hunter","public",Y,"https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",N,"Epic",True,"https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across","Ticket URL not confirmed.",T),
+ ("windham-ny","Windham Mountain Club","Windham","public",Y,"https://windhammountain.com/home",N,N,True,"https://www.stormskiing.com/p/ikon-pass-2025-26-ischgl-joins-jiminy","Off Ikon since 2025-26. Capacity-limited public tickets. Snow-report and ticket URLs not confirmed.",T),
+ ("plattekill-ny","Plattekill","Roxbury","public",Y,"https://plattekill.com/trail-report",N,N,True,"https://plattekill.com/trail-report","Ticket URL not confirmed.",T),
+ ("holiday-mountain-ny","Holiday Mountain","Monticello","public",Y,"https://skiholidaymtn.com/events/",N,N,True,"https://www.iskiny.com/2026-27-ski-ny-passport-program-participating-ski-areas/","Conditions page not confirmed. Projected opening Dec 19.",T),
+ ("catamount-ny","Catamount","Hillsdale","public",Y,"https://catamountski.com/winter/mountain-conditions","https://catamountski.com/winter/lift-tickets","Indy",True,"https://catamountski.com/the-resort/getting-here","Straddles the NY/MA line; address is Hillsdale, NY. Indy lists it under MA. Ticket URL also seen as /winter/tickets-passes/lift-tickets.",T),
+ ("mount-peter-ny","Mount Peter","Warwick","public",Y,"https://mtpeter.com/rates-pricing/","https://shop.mtpeter.com/lifttickets",N,True,"https://shop.mtpeter.com/seasonpasses","Conditions-page URL not confirmed.",T),
+ ("thunder-ridge-ny","Thunder Ridge","Patterson","public",Y,"https://thunderridgeski.com/the-mountain/hours-of-operation/",N,N,True,"https://thunderridgeski.com/plan-your-trip/season-passes/","Projected opening Dec 26.",T),
+ ("victor-constant-ny","Victor Constant Ski Area","West Point","public",U,"https://westpoint.armymwr.com/programs/victor-constant-ski-area",N,N,False,"https://westpoint.armymwr.com/programs/victor-constant-ski-area","Army MWR hill, open to the public. No 2026-27 announcement found.",T),
+ ("villa-roma-ny","Villa Roma","Callicoon","public",U,"https://villaroma.com/ski-snowboard",N,N,False,"https://villaroma.com/ski-snowboard","Hotel hill selling public day tickets. No 2026-27 confirmation.",T),
+ ("rocking-horse-ranch-ny","Rocking Horse Ranch (guests only)","Highland","private",U,N,N,N,False,"https://skiresort.info/ski-resort/rocking-horse-ranch","Beginner slope for overnight guests; no public tickets.",D),
+ ("polar-peak-ny","Polar Peak Ski Bowl","Ancram","private",U,N,N,N,False,"https://nyskiblog.com/?p=24779","Private family rope tow, not open to the public.",D),
+ ("west-mountain-ny","West Mountain","Queensbury","public",Y,N,N,"Indy",True,"https://www.indyskipass.com/our-resorts/west-mountain","Official site URL not confirmed.",T),
+ ("willard-ny","Willard Mountain","Greenwich","public",Y,"https://www.willardmountain.com/faq","https://www.willardmountain.com/season-special-passes",N,False,"https://www.iskiny.com/ski-ny-gold-pass/","Operation inferred from 2026-27 Gold Pass list only.",T),
+ ("maple-ski-ridge-ny","Maple Ski Ridge","Rotterdam","public",Y,N,"https://www.mapleskiridge.com/season-passes","Indy",True,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Conditions page not confirmed.",T),
+ ("ski-venture-ny","Ski Venture","Glenville","private",U,N,N,N,False,"https://www.nelsap.org/ny/venture.html","Member co-op rope tows. No current source or official site.",T),
+ ("royal-mountain-ny","Royal Mountain","Caroga Lake","public",Y,"https://www.iskiny.com/mountains/royal-mt",N,N,True,"https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across","Official site URL not confirmed; SKI NY page used.",T),
+ ("oak-mountain-ny","Oak Mountain","Speculator","public",Y,N,N,N,True,"https://www.adktaste.com/blog/adirondack-ski-season-outlook","Official site URL not confirmed.",T),
+ ("mccauley-ny","McCauley Mountain","Old Forge","public",Y,"https://mccauleyny.com/","https://mccauleyny.com/tickets.html",N,False,"https://www.iskiny.com/ski-ny-gold-pass/","Operation inferred from 2026-27 Gold Pass list only.",T),
+ ("titus-ny","Titus Mountain","Malone","public",Y,"https://www.iskiny.com/mountains/titus-mt/","https://www.titusmountain.com/rates","Indy",True,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Official conditions page not confirmed.",T),
+ ("mt-pisgah-ny","Mt. Pisgah","Saranac Lake","public",Y,"https://saranaclakeny.gov/mt-pisgah/","https://saranaclakeny.gov/mt-pisgah/",N,True,"https://saranaclakeny.gov/mt-pisgah/","Village-owned T-bar. Possible Indy listing not confirmed.",T),
+ ("beartown-ny","Beartown Ski Area","West Chazy","public",Y,"https://www.beartownskiarea.com/",N,N,True,"https://www.beartownskiarea.com/","Nonprofit.",T),
+ ("otis-mountain-ny","Otis Mountain","Elizabethtown","private",U,N,N,N,False,"https://www.lakechamplainregion.com/cycling/otis-mountain-ski-and-bike-trail","Private-land volunteer tow, reportedly not open to the public.",D),
+ ("dynamite-hill-ny","Dynamite Hill","Chestertown","public",Y,"https://www.chesterwcny.gov/dynamite-hill",N,N,True,"https://www.adktaste.com/blog/adirondack-ski-season-outlook","Free town rope tow, natural snow, weekends.",T),
+ ("schroon-lake-ny","Schroon Lake Ski Center","Schroon Lake","public",U,N,N,N,False,"https://www.adksports.com/2025-11-alpine-skiing-and-riding","Free town tow. Nothing found for 2026-27.",T),
+ ("newcomb-ny","Newcomb Ski Slope","Newcomb","public",U,"https://newcombny.gov/newcomb-ski-slope",N,N,False,"https://newcombny.gov/newcomb-ski-slope","Free town hill. No 2026-27 confirmation.",T),
+ ("indian-lake-ny","Indian Lake Ski Hill","Indian Lake","public",U,"https://www.iloveny.com/listing/indian-lake-ski-hill-%26-skating-park/125910/",N,N,False,"https://www.skibum.net/new-england/new-york-ski-areas/","Free town hill. 2026-27 status not confirmed; no official page found.",T),
+ ("hickory-ny","Hickory Ski Center","Warrensburg","public",U,N,N,N,False,"https://snowbrains.com/hickory-ski-center-ny-will-not-operate-for-the-2025-26-season/","Did not operate 2025-26; no 2026-27 announcement. Likely not operating.",D),
+ ("snow-ridge-ny","Snow Ridge","Turin","public",Y,"https://snowridge.com",N,"Indy",True,"https://indyskipass.com/our-resorts/snow-ridge","Ticket URL not confirmed.",T),
+ ("woods-valley-ny","Woods Valley","Westernville","public",Y,"https://woodsvalleyskiarea.com/","https://woodsvalleyskiarea.com/?p=1152",N,False,"https://www.iskiny.com/ski-ny-gold-pass/","Operation inferred from Gold Pass list. Indy status not confirmed.",T),
+ ("val-bialas-ny","Val Bialas Ski Center","Utica","public",Y,N,N,N,True,"https://www.wktv.com/news/entertainment/uticas-val-bialas-ski-hill-and-ice-rink-dates-hours-for-upcoming-season/article_00e5ac2e-5623-48f4-8dbf-d0c2afa7759d.html","City-owned. Targeting about Dec 16; chairlift work could delay. No conditions page found.",T),
+ ("dry-hill-ny","Dry Hill","Watertown","public",Y,"https://www.skidryhill.com/season-passes","https://www.skidryhill.com/season-passes","Indy",True,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Conditions page not confirmed. Full Indy partner vs. Allied not confirmed.",T),
+ ("greek-peak-ny","Greek Peak","Virgil","public",Y,"https://www.greekpeak.net/ski-ride/current-conditions",N,"Indy",True,"https://www.greekpeak.net/ski-ride/indy-pass/","Ticket URL not confirmed.",T),
+ ("song-mountain-ny","Song Mountain","Tully","public",Y,N,"https://www.skicny.com/daily-lift-tickets",N,False,"https://www.skicny.com/daily-lift-tickets","Shares site and pass with Labrador. Official page still showed 2025-26.",T),
+ ("labrador-ny","Labrador Mountain","Truxton","public",Y,N,"https://www.skicny.com/daily-lift-tickets",N,False,"https://www.skicny.com/daily-lift-tickets","Sister area to Song.",T),
+ ("cazenovia-ski-club-ny","Cazenovia Ski Club","Cazenovia","private",Y,"https://skicaz.com/membership/","https://skicaz.com/indy-pass/","Indy",True,"https://skicaz.com/indy-pass/","Members club; Indy holders admitted.",T),
+ ("skaneateles-ski-club-ny","Skaneateles Ski Club","Skaneateles","private",Y,"https://www.indyskipass.com/our-resorts/skaneateles-ski-club",N,"Indy",True,"https://www.indyskipass.com/our-resorts/skaneateles-ski-club","Member-owned; official site URL not found.",T),
+ ("camillus-ny","Camillus Ski Association","Camillus","private",U,N,N,N,False,"https://www.iskiny.com/mountains/","SKI NY member; no official site or current info found. 'Private' is an assumption.",T),
+ ("bristol-ny","Bristol Mountain","Canandaigua","public",Y,"https://www.bristolmountain.com/operating-hours/",N,N,True,"https://www.bristolmountain.com/operating-hours/","Dedicated snow-report and ticket URLs not confirmed.",T),
+ ("hunt-hollow-ny","Hunt Hollow Ski Club","Naples","private",Y,"https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass","https://hunthollow.clubhouseonline-e3.com/The_Mountain/Passes_Ticketing/IndyPass","Indy",True,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Private on weekends; limited public/pass access.",T),
+ ("swain-ny","Swain","Swain","public",Y,"https://swain.com/lift-tickets","https://swain.com/lift-tickets","Indy",True,"https://swain.com/lift-tickets","Conditions page not confirmed.",T),
+ ("brantling-ny","Brantling Ski Slopes","Sodus","public",U,N,N,N,False,"https://www.onthesnow.com/new-york/brantling-ski-slopes/ski-resort","Ran 2025-26. Only a third-party projected opening (Dec 19); official site not found.",T),
+ ("powder-mills-ny","Powder Mills Park","Pittsford","public",Y,"https://swain.com/powder-mills/","https://swain.com/powder-mills/",N,True,"https://swain.com/powder-mills/","County rope tow run by Swain. Opens Jan 2, 2027, weekends.",T),
+ ("northampton-park-ny","Northampton Park","Brockport","public",U,"https://swain.com/northampton","https://swain.com/northampton",N,False,"https://swain.com/northampton","County rope tow run by Swain. No 2026-27 dates posted.",T),
+ ("holiday-valley-ny","Holiday Valley","Ellicottville","public",Y,"https://holidayvalley.com/lift-tickets","https://holidayvalley.com/lift-tickets",N,True,"https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across","Snow-report URL not confirmed.",T),
+ ("holimont-ny","HoliMont","Ellicottville","private",Y,"https://holimont.com/resources/snow-report/","https://holimont.com/explore/tickets-and-passes/",N,False,"https://holimont.com/faq/","Private club; public tickets non-holiday weekdays only.",T),
+ ("kissing-bridge-ny","Kissing Bridge","Glenwood","public",Y,"https://kbski.com/snow-report",N,N,True,"https://kbski.com/snow-report","New ownership. Ticket URL not confirmed.",T),
+ ("buffalo-ski-center-ny","Buffalo Ski Center","Colden","private",Y,"https://www.buffaloskicenter.com/history/",N,"Indy",False,"https://www.onthesnow.com/news/indy-pass-buyers-guide/","Member-owned, sells public tickets. Conditions page not confirmed.",T),
+ ("peek-n-peak-ny","Peek'n Peak","Clymer","public",Y,"https://www.pknpk.com/winter-adventures/winter-rates/","https://www.pknpk.com/winter-adventures/winter-rates/","Indy",True,"https://www.pknpk.com/winter-adventures/winter-rates/","Snow-report URL not confirmed.",T),
+ ("emery-park-ny","Emery Park","South Wales","public",U,"https://www3.erie.gov/parks/winter-sports-activities",N,N,False,"https://www3.erie.gov/parks/emery-park","Free county hill, natural snow.",T),
+ ("chestnut-ridge-ny","Chestnut Ridge Park","Orchard Park","public",U,"https://www3.erie.gov/parks/chestnut-ridge-winter-activities",N,N,False,"https://www3.erie.gov/parks/chestnut-ridge-winter-activities","Free county rope tow, natural snow.",T),
+ ("cockaigne-ny","Cockaigne","Cherry Creek","public",U,N,N,N,False,"https://nyskiblog.com/directory/ny-ski-areas/western-ny/cockaigne/","Did not operate 2023-24 or 2025-26; no 2026-27 plan found.",D),
+]
+
+EXCLUDED = [
+ ("Bear Creek / Plymouth Notch", "VT", "Has not operated since 2017-18"),
+ ("Blandford", "MA", "Permanently closed in 2020"),
+ ("Four Seasons (Fayetteville)", "NY", "Permanently closed Nov 2025"),
+ ("Toggenburg", "NY", "Closed since 2021; reopening planned for 2027-28, re-add next season"),
+ ("Big Tupper", "NY", "Not operating; no reopening plan"),
+ ("Tuxedo Ridge", "NY", "Has not operated since 2014-15"),
+ ("Sawkill Family Ski Center", "NY", "Listed as permanently closed"),
+ ("North Creek Ski Bowl", "NY", "Part of Gore, not a separate area"),
+]
+
+keys = ["id","name","town","access","operating","conditionsURL","ticketsURL","passAffiliation","verified","evidence","notes","proposed"]
+areas = []
+for state, rows in (("VT", VT), ("MA", MA), ("NY", NY)):
+    for r in rows:
+        a = dict(zip(keys, r)); a["state"] = state; a["evidence"] = [a["evidence"]]
+        areas.append(a)
+assert len({a["id"] for a in areas}) == len(areas)
+
+tracked = [a for a in areas if a["proposed"] == "track"]
+ver = sum(a["verified"] for a in tracked)
+note = (f"{len(tracked)} areas tracked; catalog checked 2026-12-13 from search results; "
+        f"{len(tracked)-ver} could not be confirmed as operating this season")
+root = pathlib.Path(__file__).resolve().parent.parent / "catalog"
+root.mkdir(exist_ok=True)
+(root / "catalog.json").write_text(json.dumps(
+    {"catalogVerifiedDate": "2026-12-13", "coverageNote": note, "areas": areas}, indent=2) + "\n")
+
+def link(u, label): return f"[{label}]({u})" if u else "not found"
+md = ["# Resort catalog: VT / MA / NY, 2026-27", "", f"**Coverage:** {note}.", "",
+      "Checked from current-season search results; pages were not loaded. \"Confirmed\" = a 2026-27 source shows the area operating or planning to.", ""]
+for state in ("VT", "MA", "NY"):
+    rows = [a for a in areas if a["state"] == state]
+    md += [f"## {state} ({len(rows)})", "", "| Area | Town | Access | Confirmed | Pass | Conditions | Tickets | Proposed | Notes |", "|---|---|---|---|---|---|---|---|---|"]
+    for a in rows:
+        md.append(f"| {a['name']} | {a['town']} | {a['access']} | {'yes' if a['verified'] else 'no'} | {a['passAffiliation'] or 'none'} | "
+                  f"{link(a['conditionsURL'],'page')} | {link(a['ticketsURL'],'page')} | {a['proposed']} | {a['notes'] or ''} |")
+    md.append("")
+md += ["## Left out", "", "| Area | State | Why |", "|---|---|---|"] + [f"| {n} | {s} | {w} |" for n, s, w in EXCLUDED] + [""]
+(root / "CATALOG.md").write_text("\n".join(md))
+
+for s in ("VT", "MA", "NY"):
+    rs = [a for a in areas if a["state"] == s]
+    print(s, len(rs), "track", sum(a["proposed"]=="track" for a in rs), "confirmed", sum(a["verified"] and a["proposed"]=="track" for a in rs))
+print(note)
+print("no conditionsURL (tracked):", sum(a["conditionsURL"] is None for a in tracked), "| no ticketsURL:", sum(a["ticketsURL"] is None for a in tracked))
