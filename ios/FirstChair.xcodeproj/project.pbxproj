@@ -18,6 +18,7 @@
 		90BE57B461519AD72ABC856C /* BoardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0276D7DEC095109A8558C530 /* BoardStore.swift */; };
 		988A728BD3B92CF12EBD2E34 /* BoardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0276D7DEC095109A8558C530 /* BoardStore.swift */; };
 		9EF1C395F54D722039904444 /* FirstChairWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B2D8FD710DE9A926896C3C67 /* PowderAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DAC34F2940C74105361C8A5 /* PowderAlerts.swift */; };
 		C4C663FBC50177828D403998 /* BoardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 929B3C9BC713CBE206913449 /* BoardTests.swift */; };
 		C5C75B52D5A8149200971542 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */; };
 		C82B16F54F84E81FCE2CED98 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49947D1287016002364E5FA9 /* RootView.swift */; };
@@ -27,7 +28,9 @@
 		D3A3708A324FB878EE6D11ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */; };
 		D409934EEF6ECBF0197F3029 /* FirstChairWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */; };
 		D4717C9EC5FA7AA7F57E82A1 /* BoardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */; };
+		DD4D3823B910A7AE36F87C2E /* PowderAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FA800531A3F7652B1A8B18 /* PowderAlert.swift */; };
 		E918246B33EEE71CDFAB7858 /* BoardQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 447370D8186277032F869B0F /* BoardQuery.swift */; };
+		F085C2813085D206E4AAAD5D /* PowderAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FA800531A3F7652B1A8B18 /* PowderAlert.swift */; };
 		F5649F8192E3FE9B2B5975E9 /* Board.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E5F0DACEC9E16615ABC206 /* Board.swift */; };
 /* End PBXBuildFile section */
 
@@ -76,12 +79,14 @@
 		4DDA481A3D64F3172C4B75C0 /* TrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMapView.swift; sourceTree = "<group>"; };
 		60F068B3CD44BC97C34EA918 /* FirstChairApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairApp.swift; sourceTree = "<group>"; };
 		7AA1CD1ED3583DCD989DC01D /* FirstChairWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstChairWidget.swift; sourceTree = "<group>"; };
+		7DAC34F2940C74105361C8A5 /* PowderAlerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderAlerts.swift; sourceTree = "<group>"; };
 		86BBB4E53D8CD445205C20D6 /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
 		929B3C9BC713CBE206913449 /* BoardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardTests.swift; sourceTree = "<group>"; };
 		9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardViewModel.swift; sourceTree = "<group>"; };
 		B0F38417E57568300D2C09CA /* FirstChairTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FirstChairTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BF0F932E83A4DC0F5A83AF48 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C0D80C0F2B821A3D5C878894 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		C0FA800531A3F7652B1A8B18 /* PowderAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowderAlert.swift; sourceTree = "<group>"; };
 		E9E5F0DACEC9E16615ABC206 /* Board.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Board.swift; sourceTree = "<group>"; };
 		EFCF8F5EE3C466A4D55F8110 /* FirstChairWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FirstChairWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F09AD27FE74932E61519F160 /* FirstChairWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = FirstChairWidget.entitlements; sourceTree = "<group>"; };
@@ -106,6 +111,7 @@
 				9BEC037BA3C91A89BE63BE81 /* BoardViewModel.swift */,
 				24D43D01A6AC7A48669438C6 /* Components.swift */,
 				86BBB4E53D8CD445205C20D6 /* LocationProvider.swift */,
+				7DAC34F2940C74105361C8A5 /* PowderAlerts.swift */,
 				39C07F27F0E5F204C36DCFE6 /* ResortDetailView.swift */,
 				35DF435A173666BEA04E8533 /* ResortRow.swift */,
 				49947D1287016002364E5FA9 /* RootView.swift */,
@@ -153,6 +159,7 @@
 			children = (
 				E9E5F0DACEC9E16615ABC206 /* Board.swift */,
 				447370D8186277032F869B0F /* BoardQuery.swift */,
+				C0FA800531A3F7652B1A8B18 /* PowderAlert.swift */,
 				47C1D82822DAEB5374FA4184 /* ResortDisplay.swift */,
 			);
 			path = Models;
@@ -310,6 +317,7 @@
 				E918246B33EEE71CDFAB7858 /* BoardQuery.swift in Sources */,
 				988A728BD3B92CF12EBD2E34 /* BoardStore.swift in Sources */,
 				D409934EEF6ECBF0197F3029 /* FirstChairWidget.swift in Sources */,
+				DD4D3823B910A7AE36F87C2E /* PowderAlert.swift in Sources */,
 				36E4C9420C7C965AA9C878D9 /* ResortDisplay.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -326,6 +334,8 @@
 				6E7DC0E4E0D15FA585195F24 /* Components.swift in Sources */,
 				C9C4D024E3BD259B576726B6 /* FirstChairApp.swift in Sources */,
 				388002E2198592432C1CC3FC /* LocationProvider.swift in Sources */,
+				F085C2813085D206E4AAAD5D /* PowderAlert.swift in Sources */,
+				B2D8FD710DE9A926896C3C67 /* PowderAlerts.swift in Sources */,
 				0DE4E6E4BB5EC2D8A897254F /* ResortDetailView.swift in Sources */,
 				CD8926A869273DF3520BD202 /* ResortDisplay.swift in Sources */,
 				85FB620112210DC9CC20C9B8 /* ResortRow.swift in Sources */,
