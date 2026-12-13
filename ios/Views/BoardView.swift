@@ -2,17 +2,17 @@ import SwiftUI
 
 struct BoardView: View {
     @EnvironmentObject private var model: BoardViewModel
+    @State private var path: [String] = []
+    static let dealsRoute = "#deals"
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 if let board = model.board {
                     Section { header(board) }
                     Section("Top picks today") { TopPicksStrip(picks: model.topPicks) }
                     Section {
-                        NavigationLink {
-                            DealsView()
-                        } label: {
+                        NavigationLink(value: Self.dealsRoute) {
                             Label("Ways to pay less (\(model.deals.count))", systemImage: "tag")
                         }
                     }
@@ -48,7 +48,17 @@ struct BoardView: View {
             }
             .listStyle(.insetGrouped)
             .navigationTitle("First Chair")
-            .navigationDestination(for: String.self) { ResortDetailView(resortID: $0) }
+            .navigationDestination(for: String.self) { route in
+                if route == Self.dealsRoute { DealsView() } else { ResortDetailView(resortID: route) }
+            }
+            // firstchair://board (widget), firstchair://resort/<id>, firstchair://deals
+            .onOpenURL { url in
+                switch url.host {
+                case "resort": path = url.pathComponents.dropFirst().first.map { [$0] } ?? []
+                case "deals": path = [Self.dealsRoute]
+                default: path = []
+                }
+            }
             .searchable(text: $model.query.search, prompt: "Resort or town")
             .refreshable { await model.refresh() }
             .toolbar {

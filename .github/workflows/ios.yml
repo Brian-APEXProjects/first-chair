@@ -25,11 +25,28 @@ jobs:
           set -o pipefail
           xcrun simctl list devices available | grep iPhone | head -5
           DEST=$(xcrun simctl list devices available | grep iPhone | head -1 | grep -oE '[0-9A-F-]{36}')
-          cd ios && xcodebuild test -project FirstChair.xcodeproj -scheme FirstChair -destination "id=$DEST" CODE_SIGNING_ALLOWED=NO > ../build.log 2>&1
+          echo "DEST=$DEST" >> "$GITHUB_ENV"
+          cd ios && xcodebuild test -project FirstChair.xcodeproj -scheme FirstChair -destination "id=$DEST" -derivedDataPath DD CODE_SIGNING_ALLOWED=NO > ../build.log 2>&1
+      - name: Screenshots from the simulator
+        run: |
+          mkdir -p shots
+          xcrun simctl bootstatus "$DEST" -b
+          xcrun simctl install "$DEST" ios/DD/Build/Products/Debug-iphonesimulator/FirstChair.app
+          shot() { sleep "${2:-4}"; xcrun simctl io "$DEST" screenshot "shots/$1.png"; }
+          xcrun simctl ui "$DEST" appearance light
+          xcrun simctl launch "$DEST" com.firstchair.app; shot 1-board-light 15
+          xcrun simctl openurl "$DEST" "firstchair://resort/stowe-vt"; shot 2-detail-light 6
+          xcrun simctl openurl "$DEST" "firstchair://deals"; shot 3-deals-light 5
+          xcrun simctl ui "$DEST" appearance dark
+          xcrun simctl openurl "$DEST" "firstchair://board"; shot 4-board-dark 6
+          xcrun simctl openurl "$DEST" "firstchair://resort/jay-peak-vt"; shot 5-detail-dark 5
+          xcrun simctl ui "$DEST" appearance light
+          xcrun simctl ui "$DEST" content_size accessibility-extra-extra-extra-large
+          xcrun simctl terminate "$DEST" com.firstchair.app; xcrun simctl launch "$DEST" com.firstchair.app; shot 6-board-largest-type 12
       - name: Publish the build log to the "ci-logs" branch
         if: always()
         run: |
-          mkdir out
+          mkdir out; cp shots/*.png out/ 2>/dev/null || true
           { xcodebuild -version; ls -d /Applications/Xcode*.app; xcrun --sdk iphonesimulator --show-sdk-version
             echo "---- errors, warnings, tests ----"
             grep -E "error:|warning:|Test Case|Executed|\*\* (BUILD|TEST)" build.log | sort -u | head -200
