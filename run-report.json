@@ -1,0 +1,842 @@
+[
+  {
+    "id": "killington-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "pico-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "stowe-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "okemo-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "mount-snow-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "stratton-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "sugarbush-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "jay-peak-vt",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "smugglers-notch-vt",
+    "outcome": "ok",
+    "price": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "mad-river-glen-vt",
+    "outcome": "refused this run, carried over stale: HTTP 403 from https://www.madriverglen.com/conditions/",
+    "price": "blocked: HTTP 403 from https://www.madriverglen.com/lift-tickets/",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "bolton-valley-vt",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "burke-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "bromley-vt",
+    "outcome": "ok",
+    "price": "ok",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "magic-vt",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "ok",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "middlebury-snowbowl-vt",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "saskadena-six-vt",
+    "outcome": "ok",
+    "price": "ok, deals only",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "cochrans-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "northeast-slopes-vt",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "lyndon-outing-club-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "quechee-vt",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "brattleboro-ski-hill-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hermitage-club-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ascutney-outdoors-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hardack-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "bellows-falls-ski-tow-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "harrington-hill-vt",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "wachusett-ma",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "jiminy-peak-ma",
+    "outcome": "ok",
+    "price": "ok, no clear rate for this date",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "berkshire-east-ma",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "butternut-ma",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "bousquet-ma",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "nashoba-valley-ma",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "blue-hills-ma",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ski-bradford-ma",
+    "outcome": "source report dated 2026-12-22, treated as not reported",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "ski-ward-ma",
+    "outcome": "source report dated 2026-12-20, treated as not reported",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "otis-ridge-ma",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "mount-greylock-ski-club-ma",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "whiteface-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "gore-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "belleayre-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "hunter-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "windham-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "plattekill-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "holiday-mountain-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "catamount-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "mount-peter-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "thunder-ridge-ny",
+    "outcome": "ok",
+    "price": "ok, no clear rate for this date",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "victor-constant-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "villa-roma-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "west-mountain-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "willard-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "maple-ski-ridge-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "ok, no clear rate for this date",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "ski-venture-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "royal-mountain-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "oak-mountain-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "ok",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "mccauley-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "titus-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "ok, deals only",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "mt-pisgah-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "beartown-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "dynamite-hill-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "schroon-lake-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "newcomb-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "indian-lake-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "snow-ridge-ny",
+    "outcome": "refused this run, carried over stale: HTTP 403 from https://snowridge.com",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "woods-valley-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "val-bialas-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "dry-hill-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "greek-peak-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "song-mountain-ny",
+    "outcome": "source report dated 2026-12-20, treated as not reported",
+    "price": "ok",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "labrador-ny",
+    "outcome": "source report dated 2026-12-20, treated as not reported",
+    "price": "ok",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "cazenovia-ski-club-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "skaneateles-ski-club-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "camillus-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "bristol-ny",
+    "outcome": "source report dated 2026-12-18, treated as not reported",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "hunt-hollow-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "swain-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "brantling-ny",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "powder-mills-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "northampton-park-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "holiday-valley-ny",
+    "outcome": "ok",
+    "price": "ok, no clear rate for this date",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "holimont-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "blocked: robots.txt request refused (HTTP 403) at https://holimont.com",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "kissing-bridge-ny",
+    "outcome": "ok",
+    "price": "ok, no clear rate for this date",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "buffalo-ski-center-ny",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": true
+  },
+  {
+    "id": "peek-n-peak-ny",
+    "outcome": "refused this run, carried over stale: HTTP 403 from https://www.pknpk.com/winter-adventures/winter-rates/",
+    "price": "blocked: HTTP 403 from https://www.pknpk.com/winter-adventures/winter-rates/",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "emery-park-ny",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "chestnut-ridge-ny",
+    "outcome": "source report dated 2026-12-23, treated as not reported",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "attitash-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "wildcat-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "mount-sunapee-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "crotched-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "black-mountain-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "bretton-woods-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "open",
+    "stale": false
+  },
+  {
+    "id": "cannon-nh",
+    "outcome": "ok",
+    "price": "ok, deals only",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "cranmore-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "dartmouth-skiway-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "gunstock-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "failed: ValueError: page does not show this season's dates",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "loon-nh",
+    "outcome": "blocked: robots.txt disallows https://globalconditionsfeed.azurewebsites.net/lm/printablereports",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mcintyre-nh",
+    "outcome": "refused this run, carried over stale: robots.txt request refused (HTTP 403) at https://www.mcintyreskiarea.com",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "pats-peak-nh",
+    "outcome": "ok",
+    "price": "ok, no clear rate for this date",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "ragged-nh",
+    "outcome": "ok",
+    "price": "ok, deals only",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "tenney-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "waterville-valley-nh",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "open",
+    "stale": true
+  },
+  {
+    "id": "whaleback-nh",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "abenaki-nh",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mt-eustis-nh",
+    "outcome": "source report dated 2026-03-25, treated as not reported",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "sugarloaf-me",
+    "outcome": "blocked: robots.txt disallows https://globalconditionsfeed.azurewebsites.net/sl/printablereports",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "sunday-river-me",
+    "outcome": "blocked: robots.txt disallows https://globalconditionsfeed.azurewebsites.net/sr/printablereports",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "saddleback-me",
+    "outcome": "ok",
+    "price": "ok",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "pleasant-mountain-me",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "lost-valley-me",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "camden-snow-bowl-me",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "mt-abram-me",
+    "outcome": "parser found nothing (page changed?), carried over stale",
+    "price": "noParser",
+    "status": "closed",
+    "stale": true
+  },
+  {
+    "id": "hermon-me",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "black-mountain-me",
+    "outcome": "noParser",
+    "price": "ok, deals only",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "big-moose-me",
+    "outcome": "noParser",
+    "price": "noParser",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mohawk-ct",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "ski-sundown-ct",
+    "outcome": "source report dated 2026-12-16, treated as not reported",
+    "price": "ok, no clear rate for this date",
+    "status": "notReported",
+    "stale": false
+  },
+  {
+    "id": "mount-southington-ct",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "yawgoo-valley-ri",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "closed",
+    "stale": false
+  },
+  {
+    "id": "_forecast",
+    "outcome": "ok",
+    "price": "noParser",
+    "status": "n/a",
+    "stale": false
+  }
+]
